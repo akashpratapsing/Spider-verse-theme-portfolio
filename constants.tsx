@@ -3,6 +3,7 @@ import { Project, Education, Experience, SkillCategory, SuperheroThemeConfig } f
 import cvlab from './assets/Cvlab.png';
 import blog from './assets/BlogAPIs.png';
 import fitmeal from './assets/fitmeal.png';
+import youdemy from './assets/youdemy.png';
 
 import rawSkills from './data/skills.json';
 import rawProjects from './data/projects.json';
@@ -31,6 +32,8 @@ const IMAGE_MAP: Record<string, string> = {
   fitmeal,
   blog,
   cvlab,
+  youdemy,
+  '.assets/youdemy.png': youdemy,
   '/assets/fitmeal.png': fitmeal,
   '/assets/BlogAPIs.png': blog,
   '/assets/Cvlab.png': cvlab,

@@ -12,7 +12,25 @@
     "image": "fitmeal",
     "link": "https://fitmealx.netlify.app/",
     "liveDemoUrl": "https://fitmealx.netlify.app/",
-    "githubUrl": "",
+    "githubUrl": "https://github.com/akashpratapsing/AI-Meal-Planner",
+    "featured": true
+  },
+  {
+    "id": "not-ai",
+    "title": "YouDemy",
+    "description": "YouDemy is a YouTube playlist-based learning tracker that helps users organize their learning, track video completion, take notes, and monitor progress through an intuitive dashboard.",
+    "tags": [
+      "React",  
+      "Spring Boot", 
+      "PostgreSQL", 
+      "JWT", 
+      "YouTube API", 
+      "Docker"
+    ],
+    "image": "youdemy",
+    "link": "https://youdemy-zrrq.onrender.com/",
+    "liveDemoUrl": "https://youdemy-zrrq.onrender.com/",
+    "githubUrl": "https://github.com/akashpratapsing/YouDemy",
     "featured": true
   },
   {
