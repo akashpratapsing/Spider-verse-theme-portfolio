@@ -51,7 +51,19 @@ const Hero: React.FC<HeroProps> = ({ scroll }) => {
 
   const isLantern = theme === 'green-lantern';
   const isPanther = theme === 'black-panther';
-  const isBatman = theme === 'batman';
+  const isGotham = theme === 'batman-crimson';
+
+  const heroRainStreaks = React.useMemo(() => {
+    return Array.from({ length: 34 }).map((_, i) => ({
+      id: i,
+      left: (i * 2.95 + 1) % 98,
+      height: 30 + (i % 5) * 14,
+      duration: 1.9 + (i % 4) * 0.45,
+      delay: (i * 0.27) % 2.4,
+      crimson: i % 3 === 0 || i % 7 === 0,
+      opacity: i % 3 === 0 ? 0.5 : 0.22,
+    }));
+  }, []);
 
   // Spider-Man Cobweb Generator
   const radialLines = 24;
@@ -266,98 +278,143 @@ const Hero: React.FC<HeroProps> = ({ scroll }) => {
     );
   };
 
-  // Batman Bat-Signal & Wayne Enterprises Tactical Sonar Construct Generator
-  const renderBatmanConstruct = () => {
-    return (
-      <div className="relative w-full h-full flex items-center justify-center animate-bat-signal">
-        <svg
-          className="w-full h-full text-[#F5C542] opacity-80"
-          viewBox="0 0 500 500"
-          fill="none"
-          stroke="currentColor"
-        >
-          <defs>
-            <radialGradient id="batGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#F5C542" stopOpacity="0.32" />
-              <stop offset="45%" stopColor="#B99532" stopOpacity="0.12" />
-              <stop offset="100%" stopColor="transparent" stopOpacity="0" />
-            </radialGradient>
-            <filter id="batBlur" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="6" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-          </defs>
-
-          {/* Core Spotlight Beam Halo */}
-          <circle cx="250" cy="250" r="225" fill="url(#batGlow)" />
-
-          {/* Tactical Radar Concentric Circles */}
-          <circle cx="250" cy="250" r="215" stroke="#343B48" strokeWidth="1.5" strokeDasharray="6 8" className="opacity-60" />
-          <circle cx="250" cy="250" r="180" stroke="#F5C542" strokeWidth="2" strokeDasharray="30 15 10 15" className="opacity-70 animate-[spin_80s_linear_infinite]" />
-          <circle cx="250" cy="250" r="140" stroke="#65758B" strokeWidth="1.5" className="opacity-50" />
-          <circle cx="250" cy="250" r="100" stroke="#F5C542" strokeWidth="2" className="opacity-60" filter="url(#batBlur)" />
-
-          {/* Tactical Crosshairs & Bearing Marks */}
-          <line x1="25" y1="250" x2="475" y2="250" stroke="#343B48" strokeWidth="1" strokeDasharray="4 6" className="opacity-40" />
-          <line x1="250" y1="25" x2="250" y2="475" stroke="#343B48" strokeWidth="1" strokeDasharray="4 6" className="opacity-40" />
-
-          {/* Degree Ticks */}
-          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-            <line
-              key={deg}
-              x1={250 + 215 * Math.cos((deg * Math.PI) / 180)}
-              y1={250 + 215 * Math.sin((deg * Math.PI) / 180)}
-              x2={250 + 225 * Math.cos((deg * Math.PI) / 180)}
-              y2={250 + 225 * Math.sin((deg * Math.PI) / 180)}
-              stroke="#F5C542"
-              strokeWidth="2"
-              className="opacity-70"
-            />
-          ))}
-
-          {/* Central Bat-Signal Silhouette */}
-          <g transform="translate(165, 175) scale(7)" filter="url(#batBlur)">
-            <path
-              d="M12 5.5l1.3 2.2c1.7-.2 3.4.4 4.7 1.5-1.1 1.3-1.1 3.1-.3 4.5 2.1-.2 4.1.8 5.3 2.5-3.3 1.5-6.9.5-9-2.2-.4 1.2-1.3 2.1-2 2.2-.7-.1-1.6-1-2-2.2-2.1 2.7-5.7 3.7-9 2.2 1.2-1.7 3.2-2.7 5.3-2.5.8-1.4.8-3.2-.3-4.5 1.3-1.1 3-1.7 4.7-1.5L12 5.5z"
-              fill="#F5C542"
-              fillOpacity="0.85"
-            />
-          </g>
-        </svg>
-      </div>
-    );
-  };
-
-  const handleCtaClick = () => {
+  const scrollToSection = (selector: string) => {
     if (scroll) {
       try {
-        scroll.scrollTo('#experience');
+        scroll.scrollTo(selector);
         return;
       } catch (e) {}
     }
-    const target = document.querySelector('#experience');
+    const target = document.querySelector(selector);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
+  const handleCtaClick = () => {
+    scrollToSection('#experience');
+  };
+
+  if (isGotham) {
+    return (
+      <section
+        ref={sectionRef}
+        className="relative min-h-screen flex items-center px-6 md:px-12 lg:px-16 pt-24 pb-16 overflow-hidden bg-[#050507] transition-colors duration-400"
+      >
+        {/* Crimson Movie-Poster Backdrop & Atmospheric Fog */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `
+              radial-gradient(650px circle at 76% 48%, rgba(229, 9, 34, 0.34) 0%, rgba(118, 0, 15, 0.28) 38%, rgba(5, 5, 7, 0.92) 76%),
+              radial-gradient(500px circle at 18% 35%, rgba(118, 0, 15, 0.14) 0%, transparent 70%)
+            `,
+          }}
+        ></div>
+
+        {/* Distressed Scratches Overlay */}
+        <div className="absolute inset-0 gotham-scratches opacity-80 pointer-events-none"></div>
+
+        {/* Localized Hero Animated Rain Streaks */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
+          {heroRainStreaks.map((streak) => (
+            <div
+              key={streak.id}
+              className="crimson-rain-streak absolute top-0 w-[1px]"
+              style={{
+                left: `${streak.left}%`,
+                height: `${streak.height}px`,
+                opacity: streak.opacity,
+                animationDuration: `${streak.duration}s`,
+                animationDelay: `-${streak.delay}s`,
+                background: streak.crimson
+                  ? 'linear-gradient(to bottom, transparent, #E50922 60%, #FF5267)'
+                  : 'linear-gradient(to bottom, transparent, rgba(245, 241, 242, 0.45), transparent)',
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Subtle Dark Vignette */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_transparent_35%,_#050507_100%)] pointer-events-none z-10"></div>
+
+        {/* Single-Column Poster Composition */}
+        <div className="relative z-20 max-w-7xl mx-auto w-full">
+          <div className="max-w-4xl flex flex-col items-start">
+            {/* Classification Eyebrow */}
+            <div className="mb-3 space-y-1.5">
+              <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#100D12]/90 border border-[#38202A] rounded-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E50922] animate-pulse"></span>
+                <span className="font-mono text-[11px] sm:text-xs text-[#E50922] uppercase tracking-[0.22em] font-semibold">
+                  GOTHAM CITY SURVEILLANCE // DEVELOPER PROFILE
+                </span>
+              </div>
+              <p className="font-mono text-[11px] text-[#716970] uppercase tracking-[0.2em] pl-0.5">
+                WAYNE ENTERPRISES // SOFTWARE ENGINEERING DIVISION
+              </p>
+            </div>
+
+            {/* Name */}
+            <h1 className="font-gotham-display text-6xl sm:text-7xl md:text-8xl xl:text-[6.5rem] font-extrabold uppercase tracking-tight leading-[0.9] text-[#F5F1F2] crimson-text-glow [text-wrap:balance] mt-2">
+              <span className="block">Akash</span>
+              <span className="block text-[#F5F1F2]">
+                Pratap <span className="text-[#E50922]">Singh</span>
+              </span>
+            </h1>
+
+            {/* Supporting Tagline & Intro */}
+            <p className="mt-5 font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#FF5267]">
+              Every system has a weakness. I build stronger ones..
+            </p>
+            <p className="mt-3 font-gotham-body text-xl sm:text-2xl md:text-[1.65rem] font-semibold text-[#F5F1F2]/90 leading-snug max-w-2xl">
+              Engineering High-Performance Backend Systems &amp; Intelligent Applications.
+            </p>
+
+            {/* Primary & Secondary Actions */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                onClick={() => scrollToSection('#experience')}
+                className="group px-7 py-3.5 bg-[#E50922] hover:bg-[#FF1738] text-[#F5F1F2] font-gotham-display font-bold text-lg tracking-[0.14em] uppercase rounded-sm border border-[#FF5267]/50 shadow-[0_0_24px_rgba(229,9,34,0.4)] hover:shadow-[0_0_32px_rgba(255,23,56,0.65)] transition-all duration-300 cursor-pointer whitespace-nowrap flex items-center gap-2.5"
+              >
+                <span>ENTER THE BATCAVE</span>
+                <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+
+              <button
+                onClick={() => scrollToSection('#projects')}
+                className="px-7 py-3.5 bg-[#100D12]/90 hover:bg-[#171116] text-[#F5F1F2] hover:text-[#FF5267] font-gotham-display font-bold text-lg tracking-[0.14em] uppercase rounded-sm border border-[#38202A] hover:border-[#E50922] transition-all duration-300 cursor-pointer whitespace-nowrap"
+              >
+                VIEW MY PROJECTS
+              </button>
+            </div>
+
+            {/* Atmospheric Quote */}
+            <blockquote className="mt-8 pl-4 border-l-2 border-[#E50922]/70 font-gotham-body text-sm sm:text-base italic text-[#A7A0A4] max-w-xl">
+              &ldquo;Sometimes the darkness is where the strongest code is written.&rdquo;
+            </blockquote>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section 
       ref={sectionRef}
       className={`relative min-h-screen flex flex-col justify-center items-start px-6 md:px-20 pt-24 overflow-hidden transition-colors duration-400 ${
-        isBatman ? 'gotham-grid' : isPanther ? 'wakanda-grid' : isLantern ? 'construct-grid' : 'honeycomb'
+        isPanther ? 'wakanda-grid' : isLantern ? 'construct-grid' : 'honeycomb'
       }`}
     >
-      {/* Background Visual Pattern (Spidey Cobweb vs Green Lantern Ring vs Wakanda Vibranium Construct vs Bat-Signal) */}
+      {/* Background Visual Pattern (Spidey Cobweb vs Green Lantern Ring vs Wakanda Vibranium Construct) */}
       <div 
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110vw] h-[110vw] max-w-[1000px] max-h-[1000px] z-0 pointer-events-none transition-transform duration-300 ease-out"
         style={{
-          transform: `translate(calc(-50% + ${mousePos.x * (isBatman ? 25 : isPanther ? 30 : isLantern ? 25 : 40)}px), calc(-50% + ${mousePos.y * (isBatman ? 25 : isPanther ? 30 : isLantern ? 25 : 40)}px))`,
-          opacity: isBatman ? 0.9 : isPanther ? 0.85 : isLantern ? 0.85 : 0.6,
+          transform: `translate(calc(-50% + ${mousePos.x * (isPanther ? 30 : isLantern ? 25 : 40)}px), calc(-50% + ${mousePos.y * (isPanther ? 30 : isLantern ? 25 : 40)}px))`,
+          opacity: isPanther ? 0.85 : isLantern ? 0.85 : 0.6,
         }}
       >
         <div className="w-full h-full">
-          {isBatman ? renderBatmanConstruct() : isPanther ? renderPantherConstruct() : isLantern ? renderLanternConstruct() : (
+          {isPanther ? renderPantherConstruct() : isLantern ? renderLanternConstruct() : (
             <div className="w-full h-full animate-float-slow">
               {renderCobweb()}
             </div>
@@ -368,9 +425,7 @@ const Hero: React.FC<HeroProps> = ({ scroll }) => {
       {/* Atmospheric Ambient Glow Overlay */}
       <div 
         className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${
-          isBatman
-            ? 'bg-[radial-gradient(circle_at_45%_50%,_rgba(245,197,66,0.12)_0%,_rgba(101,117,139,0.06)_50%,_transparent_75%)]'
-            : isPanther
+          isPanther
             ? 'bg-[radial-gradient(circle_at_45%_50%,_rgba(123,44,255,0.15)_0%,_rgba(0,229,255,0.06)_50%,_transparent_75%)]'
             : isLantern
             ? 'bg-[radial-gradient(circle_at_45%_50%,_rgba(0,255,102,0.12)_0%,_transparent_75%)]'
@@ -381,85 +436,7 @@ const Hero: React.FC<HeroProps> = ({ scroll }) => {
 
       {/* Hero Content */}
       <div className="relative z-10 max-w-4xl">
-        {isBatman ? (
-          /* ================= BATMAN / THE DARK KNIGHT HERO ================= */
-          <div>
-            {/* Top Diagnostics & Wayne Tactical Telemetry */}
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-lg bg-[#11151D]/90 border border-[#343B48] shadow-[0_0_15px_rgba(0,0,0,0.6)]">
-                <span className="w-2 h-2 rounded-full bg-[#F5C542] animate-ping"></span>
-                <h2 className="font-orbitron text-[#F5C542] text-xs sm:text-sm md:text-base font-bold tracking-[0.25em] uppercase">
-                  Gotham City Surveillance // Wayne Enterprises R&D
-                </h2>
-              </div>
-
-              {/* Batcomputer Tactical Link */}
-              <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#11151D]/90 border border-[#343B48] text-[11px] font-mono text-[#A7AFBC]">
-                <span className="text-[#F5C542] font-bold">BATCOMPUTER:</span>
-                <span>FREQ: 462.8 MHz</span>
-                <span className="text-[#65758B] mx-1">|</span>
-                <span className="text-[#F5C542]">RSA-4096 ENCRYPTED</span>
-              </div>
-            </div>
-
-            {/* Akash Pratap Singh Illuminated Name */}
-            <div className="my-2">
-              <h1 className="font-orbitron text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[#F4F5F7] uppercase tracking-tight batman-gold-glow leading-none">
-                Akash
-              </h1>
-              <h1 className="font-orbitron text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[#F5C542] uppercase tracking-tight batman-gold-glow leading-none mt-2 flex flex-wrap items-center gap-3">
-                <span>Pratap Singh</span>
-                <span className="text-[#B99532] text-3xl sm:text-5xl md:text-6xl inline-block drop-shadow-[0_0_12px_#F5C542]">🦇</span>
-              </h1>
-            </div>
-
-            {/* Gotham Cinematic Headline */}
-            <p className="mt-6 font-rajdhani text-2xl md:text-3xl font-bold text-[#F4F5F7] flex flex-wrap gap-x-3 items-center">
-              Engineering 
-              <span className="bg-[#171C26] text-[#F5C542] px-3.5 py-0.5 rounded font-bold shadow-[0_0_18px_rgba(245,197,66,0.25)] border border-[#F5C542]/50">
-                High-Performance Microservices
-              </span> 
-              & Resilient Distributed Cloud Infrastructure
-            </p>
-
-            {/* Batcomputer Forensic Systems Gauge */}
-            <div className="mt-6 p-3.5 rounded-xl bg-[#11151D]/90 border border-[#343B48] max-w-xl shadow-[0_0_20px_rgba(0,0,0,0.5)]">
-              <div className="flex items-center justify-between text-xs font-orbitron font-bold uppercase tracking-wider text-[#A7AFBC] mb-2">
-                <span className="flex items-center gap-2">
-                  <span className="text-[#F5C542]">◈</span>
-                  <span>Batcomputer Core Operational Readiness</span>
-                </span>
-                <span className="text-[#F5C542] font-mono">99.8% OPTIMAL</span>
-              </div>
-              {/* Segmented Gold & Steel-Blue Gauge */}
-              <div className="w-full bg-[#080A0F] h-2.5 rounded-sm overflow-hidden p-0.5 flex gap-1 border border-[#343B48]">
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#B99532] to-[#F5C542] rounded-xs shadow-[0_0_6px_#F5C542]"></div>
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#B99532] to-[#F5C542] rounded-xs shadow-[0_0_6px_#F5C542]"></div>
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#B99532] to-[#F5C542] rounded-xs shadow-[0_0_6px_#F5C542]"></div>
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#65758B] to-[#F5C542] rounded-xs animate-pulse shadow-[0_0_10px_#F5C542]"></div>
-              </div>
-              <div className="flex justify-between items-center text-[10px] font-mono text-[#A7AFBC]/70 uppercase tracking-widest mt-2">
-                <span>WAYNE ENTERPRISES // ADVANCED DEFENSE</span>
-                <span className="text-[#F5C542]">SURVEILLANCE GRID: ONLINE</span>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-5 items-start sm:items-center">
-              <button 
-                onClick={handleCtaClick}
-                className="group relative px-8 py-3.5 bg-[#F5C542] hover:bg-[#FCD34D] text-[#080A0F] font-orbitron font-bold text-lg rounded-xl shadow-[0_0_20px_rgba(245,197,66,0.35)] hover:shadow-[0_0_35px_rgba(245,197,66,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer flex items-center gap-3 border border-[#B99532]"
-              >
-                <span>Access Classified Dossier</span>
-                <span className="group-hover:translate-x-1 transition-transform text-[#080A0F]">⚡</span>
-              </button>
-
-              <div className="flex items-center text-lg md:text-xl font-rajdhani text-[#A7AFBC] italic tracking-wide">
-                "It's not who I am underneath, but what I do that defines me."
-              </div>
-            </div>
-          </div>
-        ) : isPanther ? (
+        {isPanther ? (
           /* ================= BLACK PANTHER HERO ================= */
           <div>
             {/* Top Diagnostics & Kimoyo Beads HUD */}

@@ -6,29 +6,32 @@ const ProjectsGrid: React.FC = () => {
   const { theme } = useTheme();
   const isLantern = theme === "green-lantern";
   const isPanther = theme === "black-panther";
-  const isBatman = theme === "batman";
+  const isGotham = theme === "batman-crimson";
 
   return (
     <section 
       id="projects" 
       className={`py-24 px-6 md:px-12 transition-colors duration-400 ${
-        isBatman ? "bg-[#080A0F] gotham-grid" : isPanther ? "bg-[#08090D] wakanda-grid" : isLantern ? "bg-[#050D0A] construct-grid" : "bg-[#0A0B1E]"
+        isGotham ? "bg-[#050507]" : isPanther ? "bg-[#08090D] wakanda-grid" : isLantern ? "bg-[#050D0A] construct-grid" : "bg-[#0A0B1E]"
       }`}
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-16 gap-6">
-          {isBatman ? (
+          {isGotham ? (
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#11151D] border border-[#343B48] shadow-[0_0_12px_rgba(0,0,0,0.5)] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F5C542] animate-pulse"></span>
-                <span className="font-orbitron text-xs text-[#F5C542] uppercase tracking-[0.25em]">
-                  Wayne Enterprises R&D // Active Investigations
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-sm bg-[#100D12] border border-[#38202A] mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E50922] animate-pulse"></span>
+                <span className="font-mono text-xs text-[#E50922] uppercase tracking-[0.25em]">
+                  DARK KNIGHT DETECTIVE // EVIDENCE ARCHIVE
                 </span>
               </div>
-              <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F4F5F7] uppercase tracking-wider font-extrabold batman-gold-glow">
-                Gotham Case Files
+              <h3 className="font-gotham-display text-4xl sm:text-5xl md:text-6xl text-[#F5F1F2] uppercase tracking-wide font-extrabold crimson-text-glow">
+                GOTHAM CASE FILES
               </h3>
+              <p className="font-gotham-body text-[#A7A0A4] text-lg md:text-xl font-medium mt-2">
+                Investigations into Software, AI &amp; Engineering
+              </p>
             </div>
           ) : isPanther ? (
             <div>
@@ -60,10 +63,10 @@ const ProjectsGrid: React.FC = () => {
             </h3>
           )}
 
-          {isBatman ? (
-            <div className="bg-[#11151D] border-2 border-[#343B48] text-[#F5C542] px-5 py-2 rounded-xl font-orbitron text-sm font-bold uppercase tracking-widest shadow-[0_0_15px_rgba(0,0,0,0.5)] flex items-center gap-2">
-              <span>Classified Evidence Dossier</span>
-              <span className="text-[#F5C542]">🦇</span>
+          {isGotham ? (
+            <div className="bg-[#100D12] border border-[#38202A] text-[#FF5267] px-4 py-2 rounded-sm font-mono text-xs uppercase tracking-[0.2em] flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#E50922]"></span>
+              <span>CLASSIFIED // CASE INDEX</span>
             </div>
           ) : isPanther ? (
             <div className="bg-[#0e0f18] border-2 border-[#7B2CFF] text-[#00E5FF] px-5 py-2 rounded-xl font-orbitron text-sm font-bold uppercase tracking-widest shadow-[0_0_15px_rgba(123,44,255,0.35)] flex items-center gap-2">
@@ -84,71 +87,59 @@ const ProjectsGrid: React.FC = () => {
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {PROJECTS.map((project, pIdx) => {
-            if (isBatman) {
+            if (isGotham) {
               return (
                 <div
                   key={project.id}
-                  className="group relative bg-[#171C26]/90 border border-[#343B48] p-5 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-[#F5C542] shadow-[0_0_20px_rgba(0,0,0,0.6)] hover:shadow-[0_0_35px_rgba(245,197,66,0.25)] backdrop-blur-sm flex flex-col justify-between overflow-hidden"
+                  className="group relative bg-[#100D12]/95 border border-[#38202A] p-5 rounded-md transition-all duration-300 hover:-translate-y-1 hover:border-[#E50922] shadow-[0_12px_32px_rgba(0,0,0,0.7)] hover:shadow-[0_12px_36px_rgba(229,9,34,0.18)] flex flex-col justify-between overflow-hidden"
                 >
-                  {/* Corner Bracket Details */}
+                  {/* Angular Crimson Corner Accent */}
                   <div className="absolute top-0 right-0 w-6 h-6 pointer-events-none">
-                    <div className="absolute top-0 right-0 w-full h-0.5 bg-[#F5C542]"></div>
-                    <div className="absolute top-0 right-0 h-full w-0.5 bg-[#F5C542]"></div>
-                  </div>
-                  <div className="absolute bottom-0 left-0 w-6 h-6 pointer-events-none">
-                    <div className="absolute bottom-0 left-0 w-full h-0.5 bg-[#65758B]/50"></div>
-                    <div className="absolute bottom-0 left-0 h-full w-0.5 bg-[#65758B]/50"></div>
+                    <div className="absolute top-0 right-0 w-full h-0.5 bg-[#E50922]"></div>
+                    <div className="absolute top-0 right-0 h-full w-0.5 bg-[#E50922]"></div>
                   </div>
 
                   <div>
-                    {/* Image Panel */}
-                    <div className="relative overflow-hidden h-52 rounded-xl border border-[#343B48] group-hover:border-[#F5C542] transition-colors">
+                    {/* Case File Header Strip */}
+                    <div className="flex items-center justify-between mb-3 text-[10px] font-mono uppercase tracking-[0.2em]">
+                      <span className="text-[#E50922] flex items-center gap-1.5 font-semibold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#E50922]"></span>
+                        CASE FILE #00{pIdx + 1}
+                      </span>
+                      <span className="text-[#716970]">CLASSIFIED</span>
+                    </div>
+
+                    {/* Unobstructed Project Image */}
+                    <div className="relative overflow-hidden h-52 rounded-sm border border-[#38202A] group-hover:border-[#E50922]/70 transition-colors">
                       <img
                         src={project.image}
                         alt={project.title}
-                        className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#080A0F] via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity"></div>
-
-                      {/* Case File Badge */}
-                      <div className="absolute top-3 left-3 bg-[#080A0F]/90 border border-[#343B48] px-2.5 py-0.5 rounded-md text-[10px] font-orbitron font-bold text-[#F5C542] uppercase tracking-wider shadow-[0_0_8px_rgba(0,0,0,0.6)] flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#F5C542] animate-pulse"></span>
-                        <span>CASE FILE #00{pIdx + 1}</span>
-                      </div>
-
-                      {/* Status Stamp */}
-                      <div className="absolute top-3 right-3 bg-[#11151D]/90 border border-[#343B48] px-2 py-0.5 rounded text-[9px] font-mono text-[#A7AFBC] uppercase tracking-wider">
-                        CLASSIFIED
-                      </div>
                     </div>
 
-                    {/* Tags */}
+                    {/* Technology Tags */}
                     <div className="flex flex-wrap gap-2 mt-5">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="font-rajdhani text-xs font-bold uppercase bg-[#11151D] border border-[#343B48] text-[#F5C542] px-2.5 py-0.5 rounded-md tracking-wider group-hover:border-[#F5C542]/40"
+                          className="font-mono text-[11px] uppercase bg-[#171116] border border-[#38202A] text-[#A7A0A4] group-hover:border-[#A3152A] px-2.5 py-0.5 rounded-sm tracking-wider transition-colors"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    <h4 className="font-orbitron text-2xl font-bold mt-4 mb-2 text-[#F4F5F7] group-hover:text-[#F5C542] transition-colors">
+                    <h4 className="font-gotham-display text-2xl font-bold uppercase tracking-wide mt-4 mb-2 text-[#F5F1F2] group-hover:text-[#FF5267] transition-colors">
                       {project.title}
                     </h4>
-                    <p className="font-rajdhani text-base font-medium text-[#A7AFBC] leading-relaxed">
+                    <p className="font-gotham-body text-sm sm:text-base text-[#A7A0A4] leading-relaxed">
                       {project.description}
                     </p>
                   </div>
 
-                  {/* Actions & Forensic Status */}
-                  <div>
-                    <div className="mt-4 pt-3 border-t border-[#343B48]/60 flex items-center justify-between text-[11px] font-mono text-[#A7AFBC]/70 uppercase tracking-widest mb-3">
-                      <span>SECURITY CLEARANCE:</span>
-                      <span className="text-[#F5C542] font-semibold">LEVEL 5 VERIFIED</span>
-                    </div>
-
+                  {/* Actions */}
+                  <div className="mt-6 pt-4 border-t border-[#38202A]/80">
                     <div className="flex gap-2.5">
                       {(project.link || project.liveDemoUrl) ? (
                         <a
@@ -158,10 +149,10 @@ const ProjectsGrid: React.FC = () => {
                           className="flex-1"
                         >
                           <button
-                            className="w-full py-2.5 bg-[#F5C542] hover:bg-[#FCD34D] text-[#080A0F] font-orbitron font-bold text-sm uppercase tracking-wider rounded-lg shadow-[0_0_12px_rgba(245,197,66,0.3)] hover:shadow-[0_0_20px_rgba(245,197,66,0.6)] transition-all cursor-pointer flex items-center justify-center gap-2 border border-[#B99532]"
+                            className="w-full py-2.5 px-4 bg-[#E50922] hover:bg-[#FF1738] text-[#F5F1F2] font-gotham-display font-bold text-base uppercase tracking-[0.12em] rounded-sm border border-[#FF5267]/40 shadow-[0_0_16px_rgba(229,9,34,0.3)] hover:shadow-[0_0_24px_rgba(255,23,56,0.55)] transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap"
                           >
-                            <span>Inspect Evidence</span>
-                            <span className="text-xs">⚡</span>
+                            <span>INSPECT FILE</span>
+                            <span>→</span>
                           </button>
                         </a>
                       ) : null}
@@ -170,8 +161,8 @@ const ProjectsGrid: React.FC = () => {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3.5 py-2.5 bg-[#11151D] border border-[#343B48] hover:border-[#F5C542] text-[#A7AFBC] hover:text-[#F5C542] rounded-lg flex items-center justify-center transition-all cursor-pointer shadow-[0_0_10px_rgba(0,0,0,0.5)]"
-                          title="Source Archive"
+                          className="px-3.5 py-2.5 bg-[#0A080B] border border-[#38202A] hover:border-[#E50922] text-[#A7A0A4] hover:text-[#FF5267] rounded-sm flex items-center justify-center transition-all cursor-pointer"
+                          title="Source Repository"
                         >
                           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                             <path fillRule="evenodd" clipRule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />

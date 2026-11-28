@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { SUPERHERO_THEMES } from '../constants';
 import { SuperheroThemeConfig } from '../types';
 
-export type Theme = 'spiderman' | 'green-lantern' | 'black-panther' | 'batman' | string;
+export type Theme = 'spiderman' | 'green-lantern' | 'black-panther' | 'batman-crimson' | string;
 
 interface ThemeContextType {
   theme: Theme;
@@ -16,18 +16,25 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const THEME_STORAGE_KEY = 'portfolio_theme';
+const THEME_INIT_KEY = 'portfolio_theme_crimson_init';
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
       try {
+        const initialized = localStorage.getItem(THEME_INIT_KEY);
         const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (!initialized) {
+          localStorage.setItem(THEME_STORAGE_KEY, 'batman-crimson');
+          localStorage.setItem(THEME_INIT_KEY, '1');
+          return 'batman-crimson';
+        }
         if (saved && SUPERHERO_THEMES.some(t => t.id === saved && t.status === 'active')) {
           return saved;
         }
       } catch (e) {}
     }
-    return 'spiderman';
+    return 'batman-crimson';
   });
 
   const playThemeSound = (type: 'click' | 'switch' = 'click') => {
@@ -36,24 +43,23 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (!AudioCtx) return;
       const audioCtx = new AudioCtx();
 
-      if (theme === 'batman') {
-        // Gotham Tactical Wayne Enterprises sonar ping & grapple deployment sound
+      if (theme === 'batman-crimson') {
+        // Deep Cinematic Gotham Noir sub-bass pulse & tactical click
         const osc = audioCtx.createOscillator();
         const osc2 = audioCtx.createOscillator();
         const gainNode = audioCtx.createGain();
 
-        osc.type = 'sine';
-        osc2.type = 'sawtooth';
+        osc.type = 'triangle';
+        osc2.type = 'sine';
 
         const now = audioCtx.currentTime;
-        const duration = type === 'switch' ? 0.35 : 0.18;
+        const duration = type === 'switch' ? 0.42 : 0.16;
 
-        // Tactical sonar high-tech click & drop
-        osc.frequency.setValueAtTime(type === 'switch' ? 950 : 800, now);
-        osc.frequency.exponentialRampToValueAtTime(type === 'switch' ? 240 : 180, now + duration);
+        osc.frequency.setValueAtTime(type === 'switch' ? 140 : 190, now);
+        osc.frequency.exponentialRampToValueAtTime(48, now + duration);
 
-        osc2.frequency.setValueAtTime(type === 'switch' ? 320 : 220, now);
-        osc2.frequency.exponentialRampToValueAtTime(80, now + duration);
+        osc2.frequency.setValueAtTime(type === 'switch' ? 420 : 620, now);
+        osc2.frequency.exponentialRampToValueAtTime(110, now + duration * 0.6);
 
         gainNode.gain.setValueAtTime(0.18, now);
         gainNode.gain.exponentialRampToValueAtTime(0.001, now + duration);

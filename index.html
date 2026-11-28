@@ -5,13 +5,19 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/assets/spider-man-comic-new-seeklogo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Akash Pratap Singh | Superhero Portfolio (Spider-Man, Green Lantern, Black Panther, Batman)</title>
+    <title>Akash Pratap Singh | Developer Portfolio</title>
     <!-- Prevent Theme Flash (FOUC) -->
     <script>
       (function() {
         try {
+          var initialized = localStorage.getItem('portfolio_theme_crimson_init');
           var saved = localStorage.getItem('portfolio_theme');
-          var theme = (saved === 'green-lantern' || saved === 'black-panther' || saved === 'batman') ? saved : 'spiderman';
+          var valid = (saved === 'spiderman' || saved === 'green-lantern' || saved === 'black-panther' || saved === 'batman-crimson');
+          var theme = (!initialized || !valid) ? 'batman-crimson' : saved;
+          if (!initialized) {
+            localStorage.setItem('portfolio_theme', 'batman-crimson');
+            localStorage.setItem('portfolio_theme_crimson_init', '1');
+          }
           document.documentElement.setAttribute('data-theme', theme);
           document.documentElement.classList.add('theme-' + theme);
         } catch(e) {}
@@ -19,7 +25,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Permanent+Marker&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
       @import "tailwindcss";
 
@@ -51,15 +57,20 @@
         --theme-border: #7B2CFF;
       }
 
-      :root[data-theme="batman"] {
-        --theme-bg: #080A0F;
-        --theme-text: #F4F5F7;
-        --batman-gold: #F5C542;
-        --batman-gold-muted: #B99532;
-        --batman-steel: #65758B;
-        --batman-card: #171C26;
-        --batman-border: #343B48;
-        --theme-border: #343B48;
+      :root[data-theme="batman-crimson"] {
+        --theme-bg: #050507;
+        --theme-bg-secondary: #0A080B;
+        --theme-card: #100D12;
+        --theme-elevated: #171116;
+        --theme-primary: #E50922;
+        --theme-glow: #FF1738;
+        --theme-blood: #76000F;
+        --theme-muted-crimson: #A3152A;
+        --theme-text: #F5F1F2;
+        --theme-text-secondary: #A7A0A4;
+        --theme-text-muted: #716970;
+        --theme-border: #38202A;
+        --theme-highlight: #FF5267;
       }
 
       body {
@@ -81,15 +92,18 @@
         color: #F5F5F5;
       }
 
-      :root[data-theme="batman"] body {
-        background-color: #080A0F;
-        color: #F4F5F7;
+      :root[data-theme="batman-crimson"] body {
+        background-color: #050507;
+        color: #F5F1F2;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       }
 
       .font-comic { font-family: 'Bangers', cursive; }
-      .font-marker { font-family: 'Permanent+Marker', cursive; }
+      .font-marker { font-family: 'Permanent Marker', cursive; }
       .font-orbitron { font-family: 'Orbitron', sans-serif; }
       .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
+      .font-gotham-display { font-family: 'Barlow Condensed', sans-serif; }
+      .font-gotham-body { font-family: 'Plus Jakarta Sans', sans-serif; }
       
       /* Halftone Pattern - Refined & Subtle */
       .halftone {
@@ -145,13 +159,64 @@
         );
       }
 
-      /* Gotham Noir Tactical Grid & Surveillance Grid */
-      .gotham-grid {
-        background-image: 
-          radial-gradient(circle at 50% 50%, rgba(245, 197, 66, 0.05) 1px, transparent 1px),
-          linear-gradient(rgba(52, 59, 72, 0.35) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(52, 59, 72, 0.35) 1px, transparent 1px);
-        background-size: 32px 32px, 64px 64px, 64px 64px;
+      /* Crimson Gotham Distressed Film Scratches */
+      .gotham-scratches {
+        background-image:
+          linear-gradient(108deg, transparent 0%, transparent 49.8%, rgba(255, 82, 103, 0.04) 50%, transparent 50.2%),
+          linear-gradient(76deg, transparent 0%, transparent 64.8%, rgba(245, 241, 242, 0.025) 65%, transparent 65.1%),
+          linear-gradient(115deg, transparent 0%, transparent 22.9%, rgba(229, 9, 34, 0.035) 23%, transparent 23.15%);
+        background-size: 420px 420px, 680px 680px, 540px 540px;
+      }
+
+      /* Crimson Rain Diagonal Falling Animation */
+      @keyframes crimson-rain-fall {
+        0% {
+          transform: translate3d(20px, -120px, 0) rotate(12deg);
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+        }
+        85% {
+          opacity: 1;
+        }
+        100% {
+          transform: translate3d(-110px, 110vh, 0) rotate(12deg);
+          opacity: 0;
+        }
+      }
+
+      .crimson-rain-streak {
+        animation: crimson-rain-fall linear infinite;
+        will-change: transform, opacity;
+      }
+
+      @keyframes crimson-fog-drift {
+        0%, 100% {
+          transform: translate3d(-4%, 0, 0) scale(1);
+          opacity: 0.45;
+        }
+        50% {
+          transform: translate3d(4%, -2%, 0) scale(1.06);
+          opacity: 0.65;
+        }
+      }
+
+      .animate-crimson-fog {
+        animation: crimson-fog-drift 18s ease-in-out infinite;
+      }
+
+      @keyframes crimson-emblem-pulse {
+        0%, 100% {
+          filter: drop-shadow(0 0 12px rgba(229, 9, 34, 0.7)) drop-shadow(0 0 28px rgba(255, 23, 56, 0.45));
+        }
+        50% {
+          filter: drop-shadow(0 0 20px rgba(255, 23, 56, 0.95)) drop-shadow(0 0 42px rgba(229, 9, 34, 0.65));
+        }
+      }
+
+      .animate-crimson-emblem {
+        animation: crimson-emblem-pulse 4.5s ease-in-out infinite;
       }
 
       /* Spidey Sense Alert Animation */
@@ -206,15 +271,9 @@
         box-shadow: 0 0 35px rgba(123, 44, 255, 0.4), 0 0 15px rgba(0, 229, 255, 0.25);
       }
 
-      /* Batman Gotham Gold & Noir Glow Helpers */
-      .batman-gold-glow {
-        text-shadow: 0 0 12px rgba(245, 197, 66, 0.65), 0 0 28px rgba(185, 149, 50, 0.4);
-      }
-      .batman-box-glow {
-        box-shadow: 0 0 20px rgba(245, 197, 66, 0.18), inset 0 0 15px rgba(245, 197, 66, 0.05);
-      }
-      .batman-box-glow-lg {
-        box-shadow: 0 0 35px rgba(245, 197, 66, 0.25), 0 0 15px rgba(101, 117, 139, 0.2);
+      /* Crimson Gotham Noir Glow Helpers */
+      .crimson-text-glow {
+        text-shadow: 0 0 20px rgba(229, 9, 34, 0.45), 0 0 40px rgba(118, 0, 15, 0.35);
       }
 
       /* Power Ring Pulsing Construct Animation */
@@ -247,31 +306,6 @@
         animation: vibranium-pulse 5s ease-in-out infinite;
       }
 
-      /* Bat-Signal Subtle Sweep Animation */
-      @keyframes bat-signal-sweep {
-        0%, 100% {
-          transform: rotate(-10deg) scale(1);
-          opacity: 0.75;
-        }
-        50% {
-          transform: rotate(6deg) scale(1.05);
-          opacity: 0.95;
-        }
-      }
-      .animate-bat-signal {
-        animation: bat-signal-sweep 14s ease-in-out infinite;
-      }
-
-      /* Gotham Atmospheric Fog Drift */
-      @keyframes gotham-fog {
-        0% { transform: translateX(-6%); }
-        50% { transform: translateX(6%); }
-        100% { transform: translateX(-6%); }
-      }
-      .animate-gotham-fog {
-        animation: gotham-fog 24s ease-in-out infinite;
-      }
-
       /* Emerald construct energy scanline */
       @keyframes construct-sweep {
         0% { transform: translateY(-100%); }
@@ -282,8 +316,9 @@
       @media (prefers-reduced-motion: reduce) {
         .animate-ring-pulse,
         .animate-vibranium-pulse,
-        .animate-bat-signal,
-        .animate-gotham-fog,
+        .animate-crimson-fog,
+        .animate-crimson-emblem,
+        .crimson-rain-streak,
         .animate-float-slow,
         .glitch::before,
         .glitch::after,

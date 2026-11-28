@@ -67,6 +67,20 @@ export const EDUCATION_DATA: Education[] = [
 
 export const SUPERHERO_THEMES: SuperheroThemeConfig[] = [
   {
+    id: 'batman-crimson',
+    name: 'Batman',
+    hero: 'Bruce Wayne',
+    universe: 'DC',
+    universeTag: 'GOTHAM MODE',
+    tagline: 'Sometimes the darkness is where the strongest code is written.',
+    primaryColor: '#E50922',
+    accentColor: '#76000F',
+    glowColor: '#FF1738',
+    bgDark: '#050507',
+    status: 'active',
+    description: 'Cinematic Gotham Noir crimson-rain detective aesthetic inspired by dark movie poster lighting and Wayne Enterprises tactical systems',
+  },
+  {
     id: 'spiderman',
     name: 'Spider-Man',
     hero: 'Peter Parker',
@@ -107,20 +121,6 @@ export const SUPERHERO_THEMES: SuperheroThemeConfig[] = [
     bgDark: '#08090D',
     status: 'active',
     description: 'Wakandan futuristic interface powered by vibranium nanotech, kinetic energy absorption, and royal African geometry',
-  },
-  {
-    id: 'batman',
-    name: 'Batman',
-    hero: 'Bruce Wayne',
-    universe: 'DC',
-    universeTag: 'Gotham City · The Dark Knight',
-    tagline: 'I am vengeance, I am the night',
-    primaryColor: '#F5C542',
-    accentColor: '#65758B',
-    glowColor: '#B99532',
-    bgDark: '#080A0F',
-    status: 'active',
-    description: 'Gotham Noir tactical detective interface powered by Wayne Enterprises R&D, classified case files, and Gotham skyline surveillance',
   },
   {
     id: 'ironman',

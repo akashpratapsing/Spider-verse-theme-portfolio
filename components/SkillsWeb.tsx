@@ -6,18 +6,72 @@ const SkillsWeb: React.FC = () => {
   const { theme } = useTheme();
   const isLantern = theme === 'green-lantern';
   const isPanther = theme === 'black-panther';
-  const isBatman = theme === 'batman';
+  const isGotham = theme === 'batman-crimson';
+
+  const renderGothamCategoryIcon = (title: string) => {
+    const key = title.toLowerCase();
+    if (key.includes('language')) {
+      return (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      );
+    }
+    if (key.includes('backend')) {
+      return (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="3" width="20" height="7" rx="1" />
+          <rect x="2" y="14" width="20" height="7" rx="1" />
+          <line x1="6" y1="6.5" x2="6.01" y2="6.5" />
+          <line x1="6" y1="17.5" x2="6.01" y2="17.5" />
+        </svg>
+      );
+    }
+    if (key.includes('ai')) {
+      return (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+        </svg>
+      );
+    }
+    if (key.includes('database')) {
+      return (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+        </svg>
+      );
+    }
+    if (key.includes('frontend')) {
+      return (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <line x1="3" y1="9" x2="21" y2="9" />
+          <line x1="9" y1="21" x2="9" y2="9" />
+        </svg>
+      );
+    }
+    return (
+      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="4 17 10 11 4 5" />
+        <line x1="12" y1="19" x2="20" y2="19" />
+      </svg>
+    );
+  };
 
   return (
     <section 
       id="skills" 
       className={`relative py-24 px-6 md:px-12 transition-colors duration-400 ${
-        isBatman ? 'bg-[#080A0F] gotham-grid' : isPanther ? 'bg-[#08090D] wakanda-grid' : isLantern ? 'bg-[#050D0A] construct-grid' : 'bg-[#0A0B1E]'
+        isGotham ? 'bg-[#0A080B]' : isPanther ? 'bg-[#08090D] wakanda-grid' : isLantern ? 'bg-[#050D0A] construct-grid' : 'bg-[#0A0B1E]'
       }`}
     >
       {/* Background Overlays */}
-      {isBatman ? (
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,_rgba(245,197,66,0.06)_0%,_rgba(101,117,139,0.03)_50%,_transparent_75%)] pointer-events-none"></div>
+      {isGotham ? (
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,_rgba(229,9,34,0.08)_0%,_rgba(118,0,15,0.04)_45%,_transparent_75%)] pointer-events-none"></div>
       ) : isPanther ? (
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,_rgba(123,44,255,0.08)_0%,_rgba(0,229,255,0.04)_50%,_transparent_75%)] pointer-events-none"></div>
       ) : isLantern ? (
@@ -29,19 +83,19 @@ const SkillsWeb: React.FC = () => {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Heading */}
         <div className="mb-16">
-          {isBatman ? (
+          {isGotham ? (
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#11151D] border border-[#343B48] shadow-[0_0_12px_rgba(0,0,0,0.5)] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F5C542] animate-pulse"></span>
-                <span className="font-orbitron text-xs text-[#F5C542] uppercase tracking-[0.25em]">
-                  Wayne Enterprises R&D // Tactical Capabilities
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-sm bg-[#100D12] border border-[#38202A] mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E50922] animate-pulse"></span>
+                <span className="font-mono text-xs text-[#E50922] uppercase tracking-[0.25em]">
+                  WAYNE ENTERPRISES R&amp;D // SYSTEMS MATRIX
                 </span>
               </div>
-              <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F4F5F7] uppercase tracking-wider font-extrabold batman-gold-glow">
-                Tactical Arsenal
+              <h3 className="font-gotham-display text-4xl sm:text-5xl md:text-6xl text-[#F5F1F2] uppercase tracking-wide font-extrabold crimson-text-glow">
+                TACTICAL ARSENAL
               </h3>
-              <p className="font-rajdhani text-[#A7AFBC] text-xl md:text-2xl font-bold mt-2 tracking-wide">
-                Distributed Architecture, Forensic Systems & Cloud Infrastructure
+              <p className="font-gotham-body text-[#A7A0A4] text-lg md:text-xl font-medium mt-2">
+                Engineering Capabilities &amp; Technical Systems
               </p>
             </div>
           ) : isPanther ? (
@@ -93,58 +147,54 @@ const SkillsWeb: React.FC = () => {
             const comicTags = ['THWIP!', 'BAM!', 'POW!', 'ZAP!', 'KAPOW!', 'WHAM!'];
             const comicTag = comicTags[idx % comicTags.length];
 
-            if (isBatman) {
+            if (isGotham) {
               return (
                 <div
                   key={idx}
-                  className="group relative bg-[#171C26]/90 border border-[#343B48] p-7 rounded-xl transition-all duration-300 hover:-translate-y-2 hover:border-[#F5C542] shadow-[0_0_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(245,197,66,0.25)] backdrop-blur-sm overflow-hidden"
+                  className="group relative bg-[#100D12]/95 border border-[#38202A] p-7 rounded-md transition-all duration-300 hover:-translate-y-1 hover:border-[#E50922] shadow-[0_10px_28px_rgba(0,0,0,0.65)] hover:shadow-[0_10px_32px_rgba(229,9,34,0.16)] overflow-hidden"
                 >
-                  {/* Tactical Corner Bracket Accents */}
-                  <div className="absolute top-0 right-0 w-8 h-8 pointer-events-none">
-                    <div className="absolute top-0 right-0 w-full h-0.5 bg-[#F5C542] shadow-[0_0_8px_#F5C542]"></div>
-                    <div className="absolute top-0 right-0 h-full w-0.5 bg-[#F5C542] shadow-[0_0_8px_#F5C542]"></div>
+                  {/* Angular Crimson Corner Detail */}
+                  <div className="absolute top-0 right-0 w-7 h-7 pointer-events-none">
+                    <div className="absolute top-0 right-0 w-full h-0.5 bg-[#E50922]"></div>
+                    <div className="absolute top-0 right-0 h-full w-0.5 bg-[#E50922]"></div>
                   </div>
-                  <div className="absolute bottom-0 left-0 w-8 h-8 pointer-events-none">
-                    <div className="absolute bottom-0 left-0 w-full h-0.5 bg-[#65758B]/60"></div>
-                    <div className="absolute bottom-0 left-0 h-full w-0.5 bg-[#65758B]/60"></div>
+                  <div className="absolute bottom-0 left-0 w-5 h-5 pointer-events-none">
+                    <div className="absolute bottom-0 left-0 w-full h-0.5 bg-[#76000F]"></div>
+                    <div className="absolute bottom-0 left-0 h-full w-0.5 bg-[#76000F]"></div>
                   </div>
 
-                  {/* Header with Bat-Insignia Badge */}
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-8 h-8 rounded-lg bg-[#11151D] border border-[#343B48] flex items-center justify-center text-[#F5C542] shadow-[0_0_10px_rgba(245,197,66,0.3)] group-hover:scale-110 group-hover:border-[#F5C542] transition-all">
-                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M12 5.5l1.3 2.2c1.7-.2 3.4.4 4.7 1.5-1.1 1.3-1.1 3.1-.3 4.5 2.1-.2 4.1.8 5.3 2.5-3.3 1.5-6.9.5-9-2.2-.4 1.2-1.3 2.1-2 2.2-.7-.1-1.6-1-2-2.2-2.1 2.7-5.7 3.7-9 2.2 1.2-1.7 3.2-2.7 5.3-2.5.8-1.4.8-3.2-.3-4.5 1.3-1.1 3-1.7 4.7-1.5L12 5.5z" />
-                        </svg>
+                  {/* Header */}
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-sm bg-[#171116] border border-[#38202A] group-hover:border-[#E50922] flex items-center justify-center text-[#E50922] transition-colors">
+                        {renderGothamCategoryIcon(cat.title)}
                       </div>
-                      <h4 className="font-orbitron text-xl md:text-2xl text-[#F4F5F7] uppercase font-bold tracking-wider group-hover:text-[#F5C542] transition-colors">
+                      <h4 className="font-gotham-display text-2xl text-[#F5F1F2] uppercase font-bold tracking-wider group-hover:text-[#FF5267] transition-colors">
                         {cat.title}
                       </h4>
                     </div>
-                    <span className="text-[10px] font-mono text-[#F5C542] border border-[#343B48] px-2 py-0.5 rounded bg-[#11151D] hidden sm:inline">
-                      DIV-0{idx + 1}
+                    <span className="text-[10px] font-mono text-[#716970] border border-[#38202A] px-2 py-0.5 rounded-sm bg-[#0A080B]">
+                      SYS-0{idx + 1}
                     </span>
                   </div>
 
-                  {/* Tactical Divider */}
-                  <div className="w-full h-0.5 bg-gradient-to-r from-[#F5C542] via-[#65758B]/60 to-transparent mb-5 rounded-full"></div>
+                  {/* Thin Crimson Separator */}
+                  <div className="w-full h-px bg-gradient-to-r from-[#E50922] via-[#76000F] to-transparent mb-5"></div>
 
-                  {/* Skills List */}
-                  <ul className="space-y-3.5">
+                  {/* Clean Skills List (zero fake percentages) */}
+                  <ul className="space-y-3">
                     {cat.skills.map((skill, sIdx) => (
-                      <li key={sIdx} className="flex items-center gap-3 font-rajdhani text-lg font-semibold text-[#F4F5F7]/90 tracking-wide group-hover:text-[#F4F5F7] transition-colors">
-                        <span className="text-[#F5C542] text-xs font-bold drop-shadow-[0_0_6px_#F5C542]">
-                          ◈
-                        </span>
+                      <li key={sIdx} className="flex items-center gap-3 font-gotham-body text-base font-medium text-[#F5F1F2]/90 group-hover:text-[#F5F1F2] transition-colors">
+                        <span className="text-[#E50922] text-xs font-bold">▸</span>
                         <span>{skill}</span>
                       </li>
                     ))}
                   </ul>
 
-                  {/* Card Footer Telemetry */}
-                  <div className="mt-6 pt-4 border-t border-[#343B48]/60 flex items-center justify-between text-xs font-mono text-[#A7AFBC]/60 uppercase tracking-widest">
-                    <span>WAYNE ARCHIVE // SEC-0{idx + 1}</span>
-                    <span className="text-[#F5C542]">STATUS: SECURE</span>
+                  {/* Small Classification Footer */}
+                  <div className="mt-6 pt-3 border-t border-[#38202A]/80 flex items-center justify-between text-[10px] font-mono text-[#716970] uppercase tracking-[0.18em]">
+                    <span>WAYNE R&amp;D // MODULE 0{idx + 1}</span>
+                    <span className="text-[#FF5267]">OPERATIONAL</span>
                   </div>
                 </div>
               );
@@ -334,17 +384,17 @@ const SkillsWeb: React.FC = () => {
         </div>
 
         {/* Footer info bar */}
-        <div className={`mt-16 pt-8 border-t flex justify-between items-center text-sm ${
-          isBatman
-            ? 'border-[#343B48] font-rajdhani text-[#A7AFBC] font-semibold uppercase tracking-wider'
+        <div className={`mt-16 pt-8 border-t flex flex-wrap gap-2 justify-between items-center text-sm ${
+          isGotham
+            ? 'border-[#38202A] font-mono text-xs text-[#716970] uppercase tracking-[0.18em]'
             : isPanther
             ? 'border-[#7B2CFF]/20 font-rajdhani text-[#A9B3C1] font-semibold uppercase tracking-wider'
             : isLantern 
             ? 'border-[#00FF66]/20 font-rajdhani text-[#7CFFB2]/70 font-semibold uppercase tracking-wider' 
             : 'border-white/5 font-marker text-[#2A7FFF]/60 italic'
         }`}>
-          <span>{isBatman ? '// Batcomputer Tactical Grid Synchronized' : isPanther ? '// Shuri Lab Mainframe Synchronized' : isLantern ? '// Oa Mainframe Synchronized' : '// Layered Service Architecture'}</span>
-          <span>{isBatman ? '// Wayne Tech Defensive Grid Ready' : isPanther ? '// Wakanda Prime Ready' : isLantern ? '// Sector 2814 Ready' : '// Multiverse Ready'}</span>
+          <span>{isGotham ? '// BATCOMPUTER ARSENAL SYNCHRONIZED' : isPanther ? '// Shuri Lab Mainframe Synchronized' : isLantern ? '// Oa Mainframe Synchronized' : '// Layered Service Architecture'}</span>
+          <span>{isGotham ? '// WAYNE ENTERPRISES DEFENSE GRID' : isPanther ? '// Wakanda Prime Ready' : isLantern ? '// Sector 2814 Ready' : '// Multiverse Ready'}</span>
         </div>
       </div>
     </section>

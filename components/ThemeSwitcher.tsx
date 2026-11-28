@@ -11,7 +11,7 @@ export const ThemeSwitcher: React.FC = () => {
 
   const isLantern = theme === 'green-lantern';
   const isPanther = theme === 'black-panther';
-  const isBatman = theme === 'batman';
+  const isGotham = theme === 'batman-crimson';
   const activeThemes = SUPERHERO_THEMES.filter(t => t.status === 'active');
   const upcomingThemes = SUPERHERO_THEMES.filter(t => t.status === 'upcoming');
   const currentThemeConfig = SUPERHERO_THEMES.find(t => t.id === theme) || SUPERHERO_THEMES[0];
@@ -129,10 +129,10 @@ export const ThemeSwitcher: React.FC = () => {
             <path d="M9 8.5L12 9.5L15 8.5" />
           </svg>
         );
-      case 'batman':
+      case 'batman-crimson':
         return (
           <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 5.5l1.3 2.2c1.7-.2 3.4.4 4.7 1.5-1.1 1.3-1.1 3.1-.3 4.5 2.1-.2 4.1.8 5.3 2.5-3.3 1.5-6.9.5-9-2.2-.4 1.2-1.3 2.1-2 2.2-.7-.1-1.6-1-2-2.2-2.1 2.7-5.7 3.7-9 2.2 1.2-1.7 3.2-2.7 5.3-2.5.8-1.4.8-3.2-.3-4.5 1.3-1.1 3-1.7 4.7-1.5L12 5.5z" />
+            <path d="M12 4.5L13.2 7.5L15 6.8C16.8 6.8 18.8 7.8 20.5 9.6C18.6 10.1 18.3 11.7 19.3 13.1C20.9 13.1 22.1 13.9 23 15.3C20.2 16.4 17 15.8 14.8 13.7C14 15.3 13 17.3 12 19.5C11 17.3 10 15.3 9.2 13.7C7 15.8 3.8 16.4 1 15.3C1.9 13.9 3.1 13.1 4.7 13.1C5.7 11.7 5.4 10.1 3.5 9.6C5.2 7.8 7.2 6.8 9 6.8L10.8 7.5L12 4.5Z" />
           </svg>
         );
       case 'ironman':
@@ -173,37 +173,37 @@ export const ThemeSwitcher: React.FC = () => {
         aria-haspopup="true"
         aria-label={`Superhero Theme Selector. Current theme: ${currentThemeConfig.name}`}
         onClick={handleToggleClick}
-        className={`group relative flex items-center gap-2 px-3 py-1.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
-          isBatman
-            ? 'bg-[#080A0F]/90 border-2 border-[#F5C542]/70 text-[#F4F5F7] shadow-[0_0_15px_rgba(245,197,66,0.3)] hover:shadow-[0_0_25px_rgba(245,197,66,0.6)] hover:border-[#F5C542] focus-visible:ring-[#F5C542]'
+        className={`group relative flex items-center gap-2 px-3 py-1.5 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
+          isGotham
+            ? 'rounded-lg bg-[#0A080B]/95 border border-[#38202A] text-[#F5F1F2] shadow-[0_0_18px_rgba(229,9,34,0.2)] hover:shadow-[0_0_24px_rgba(229,9,34,0.4)] hover:border-[#E50922] focus-visible:ring-[#E50922]'
             : isPanther
-            ? 'bg-[#0c0d14]/90 border-2 border-[#7B2CFF]/70 text-[#F5F5F5] shadow-[0_0_15px_rgba(123,44,255,0.35)] hover:shadow-[0_0_25px_rgba(0,229,255,0.5)] hover:border-[#00E5FF] focus-visible:ring-[#00E5FF]'
+            ? 'rounded-full bg-[#0c0d14]/90 border-2 border-[#7B2CFF]/70 text-[#F5F5F5] shadow-[0_0_15px_rgba(123,44,255,0.35)] hover:shadow-[0_0_25px_rgba(0,229,255,0.5)] hover:border-[#00E5FF] focus-visible:ring-[#00E5FF]'
             : isLantern
-            ? 'bg-[#05140d]/90 border-2 border-[#00FF66]/70 text-[#F5FFF8] shadow-[0_0_15px_rgba(0,255,102,0.3)] hover:shadow-[0_0_25px_rgba(0,255,102,0.6)] hover:border-[#00FF66] focus-visible:ring-[#00FF66]'
-            : 'bg-[#151735] border-2 border-black text-white shadow-[3px_3px_0px_0px_#FF375F] hover:shadow-[4px_4px_0px_0px_#FFDE00] hover:translate-x-[-1px] hover:translate-y-[-1px] focus-visible:ring-[#FFDE00]'
-        } ${isOpen ? (isBatman ? 'ring-2 ring-[#F5C542] shadow-[0_0_20px_rgba(245,197,66,0.6)]' : isPanther ? 'ring-2 ring-[#00E5FF] shadow-[0_0_20px_rgba(0,229,255,0.6)]' : isLantern ? 'ring-2 ring-[#00FF66] shadow-[0_0_20px_rgba(0,255,102,0.7)]' : 'translate-x-[1px] translate-y-[1px] shadow-[1px_1px_0px_0px_#FF375F]') : ''}`}
+            ? 'rounded-full bg-[#05140d]/90 border-2 border-[#00FF66]/70 text-[#F5FFF8] shadow-[0_0_15px_rgba(0,255,102,0.3)] hover:shadow-[0_0_25px_rgba(0,255,102,0.6)] hover:border-[#00FF66] focus-visible:ring-[#00FF66]'
+            : 'rounded-full bg-[#151735] border-2 border-black text-white shadow-[3px_3px_0px_0px_#FF375F] hover:shadow-[4px_4px_0px_0px_#FFDE00] hover:translate-x-[-1px] hover:translate-y-[-1px] focus-visible:ring-[#FFDE00]'
+        } ${isOpen ? (isGotham ? 'ring-1 ring-[#E50922] border-[#E50922]' : isPanther ? 'ring-2 ring-[#00E5FF] shadow-[0_0_20px_rgba(0,229,255,0.6)]' : isLantern ? 'ring-2 ring-[#00FF66] shadow-[0_0_20px_rgba(0,255,102,0.7)]' : 'translate-x-[1px] translate-y-[1px] shadow-[1px_1px_0px_0px_#FF375F]') : ''}`}
       >
         {/* Dynamic Superhero Icon with background halo */}
         <span
-          className={`relative flex items-center justify-center w-7 h-7 rounded-full transition-transform duration-300 group-hover:scale-110 ${
-            isBatman
-              ? 'bg-[#F5C542]/20 text-[#F5C542] border border-[#F5C542]/60 shadow-[0_0_10px_rgba(245,197,66,0.4)]'
+          className={`relative flex items-center justify-center w-7 h-7 transition-transform duration-300 group-hover:scale-110 ${
+            isGotham
+              ? 'rounded-md bg-[#E50922]/15 text-[#E50922] border border-[#E50922]/50 shadow-[0_0_10px_rgba(229,9,34,0.35)]'
               : isPanther
-              ? 'bg-[#7B2CFF]/25 text-[#00E5FF] border border-[#7B2CFF]/60 shadow-[0_0_10px_rgba(123,44,255,0.5)]'
+              ? 'rounded-full bg-[#7B2CFF]/25 text-[#00E5FF] border border-[#7B2CFF]/60 shadow-[0_0_10px_rgba(123,44,255,0.5)]'
               : isLantern
-              ? 'bg-[#00FF66]/20 text-[#00FF66] shadow-[0_0_10px_rgba(0,255,102,0.5)]'
-              : 'bg-[#FF375F] text-black shadow-[1px_1px_0px_#000]'
+              ? 'rounded-full bg-[#00FF66]/20 text-[#00FF66] shadow-[0_0_10px_rgba(0,255,102,0.5)]'
+              : 'rounded-full bg-[#FF375F] text-black shadow-[1px_1px_0px_#000]'
           }`}
         >
           {renderHeroIcon(theme, 'w-4 h-4')}
         </span>
 
         {/* Hero Label & Universe Tag */}
-        <div className="flex flex-col text-left leading-tight hidden sm:flex">
+        <div className="flex flex-col text-left leading-tight hidden sm:flex whitespace-nowrap">
           <span
             className={`text-xs font-bold uppercase tracking-wider ${
-              isBatman
-                ? 'font-orbitron text-[#F5C542]'
+              isGotham
+                ? 'font-gotham-display text-sm tracking-[0.14em] text-[#F5F1F2]'
                 : isPanther
                 ? 'font-orbitron text-[#00E5FF]'
                 : isLantern
@@ -215,8 +215,8 @@ export const ThemeSwitcher: React.FC = () => {
           </span>
           <span
             className={`text-[9px] uppercase tracking-widest ${
-              isBatman
-                ? 'font-rajdhani text-[#65758B]'
+              isGotham
+                ? 'font-gotham-body text-[#E50922] font-semibold'
                 : isPanther
                 ? 'font-rajdhani text-[#A9B3C1]'
                 : isLantern
@@ -224,7 +224,7 @@ export const ThemeSwitcher: React.FC = () => {
                 : 'font-mono text-gray-300'
             }`}
           >
-            {currentThemeConfig.universe} Universe
+            {isGotham ? currentThemeConfig.universeTag : `${currentThemeConfig.universe} Universe`}
           </span>
         </div>
 
@@ -232,7 +232,7 @@ export const ThemeSwitcher: React.FC = () => {
         <svg
           className={`w-3.5 h-3.5 ml-0.5 transition-transform duration-300 ${
             isOpen ? 'rotate-180' : 'rotate-0'
-          } ${isBatman ? 'text-[#F5C542]' : isPanther ? 'text-[#00E5FF]' : isLantern ? 'text-[#00FF66]' : 'text-[#FFDE00]'}`}
+          } ${isGotham ? 'text-[#E50922]' : isPanther ? 'text-[#00E5FF]' : isLantern ? 'text-[#00FF66]' : 'text-[#FFDE00]'}`}
           viewBox="0 0 20 20"
           fill="currentColor"
           aria-hidden="true"
@@ -244,13 +244,7 @@ export const ThemeSwitcher: React.FC = () => {
           />
         </svg>
 
-        {/* Glowing live construct ripple for Lantern / Vibranium pulse for Panther / Bat beacon for Batman */}
-        {isBatman && (
-          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F5C542] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F5C542]"></span>
-          </span>
-        )}
+        {/* Glowing live construct ripple for Lantern / Vibranium pulse for Panther */}
         {isLantern && (
           <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00FF66] opacity-75"></span>
@@ -275,8 +269,8 @@ export const ThemeSwitcher: React.FC = () => {
             ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
         } ${
-          isBatman
-            ? 'bg-[#080A0F]/95 backdrop-blur-xl border-2 border-[#343B48] shadow-[0_10px_35px_rgba(0,0,0,0.8)] text-[#F4F5F7]'
+          isGotham
+            ? 'bg-[#050507]/95 backdrop-blur-xl border border-[#38202A] shadow-[0_14px_45px_rgba(0,0,0,0.92)] text-[#F5F1F2]'
             : isPanther
             ? 'bg-[#08090D]/95 backdrop-blur-xl border-2 border-[#7B2CFF]/70 shadow-[0_10px_35px_rgba(123,44,255,0.3)] text-[#F5F5F5]'
             : isLantern
@@ -287,8 +281,8 @@ export const ThemeSwitcher: React.FC = () => {
         {/* Dropdown Header */}
         <div
           className={`px-4 py-3 border-b flex items-center justify-between ${
-            isBatman
-              ? 'border-[#343B48] bg-[#11151D]/80'
+            isGotham
+              ? 'border-[#38202A] bg-[#0A080B]/90'
               : isPanther
               ? 'border-[#7B2CFF]/30 bg-[#0c0d14]/70'
               : isLantern
@@ -299,8 +293,8 @@ export const ThemeSwitcher: React.FC = () => {
           <div className="flex items-center gap-2">
             <span
               className={`p-1.5 rounded-lg ${
-                isBatman
-                  ? 'bg-[#F5C542]/20 text-[#F5C542]'
+                isGotham
+                  ? 'bg-[#E50922]/15 text-[#E50922]'
                   : isPanther
                   ? 'bg-[#7B2CFF]/20 text-[#00E5FF]'
                   : isLantern
@@ -315,8 +309,8 @@ export const ThemeSwitcher: React.FC = () => {
             <div>
               <h3
                 className={`text-xs font-black uppercase tracking-wider ${
-                  isBatman
-                    ? 'font-orbitron text-[#F5C542]'
+                  isGotham
+                    ? 'font-gotham-display text-sm tracking-[0.14em] text-[#F5F1F2]'
                     : isPanther
                     ? 'font-orbitron text-[#00E5FF]'
                     : isLantern
@@ -328,8 +322,8 @@ export const ThemeSwitcher: React.FC = () => {
               </h3>
               <p
                 className={`text-[10px] ${
-                  isBatman
-                    ? 'font-rajdhani text-[#65758B]'
+                  isGotham
+                    ? 'font-gotham-body text-[#A7A0A4]'
                     : isPanther
                     ? 'font-rajdhani text-[#A9B3C1]'
                     : isLantern
@@ -344,8 +338,8 @@ export const ThemeSwitcher: React.FC = () => {
 
           <span
             className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
-              isBatman
-                ? 'bg-[#F5C542]/20 text-[#F5C542] border border-[#F5C542]/40'
+              isGotham
+                ? 'bg-[#E50922]/15 text-[#FF5267] border border-[#E50922]/40'
                 : isPanther
                 ? 'bg-[#7B2CFF]/20 text-[#00E5FF] border border-[#7B2CFF]/40'
                 : isLantern
@@ -358,11 +352,11 @@ export const ThemeSwitcher: React.FC = () => {
         </div>
 
         {/* Section: Available Superhero Themes */}
-        <div className="p-3 space-y-2">
+        <div className="p-3 space-y-2 max-h-[68vh] overflow-y-auto">
           <div
             className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 ${
-              isBatman
-                ? 'font-rajdhani text-[#F5C542]/80'
+              isGotham
+                ? 'font-gotham-body text-[#A7A0A4]'
                 : isPanther
                 ? 'font-rajdhani text-[#00E5FF]/80'
                 : isLantern
@@ -384,15 +378,15 @@ export const ThemeSwitcher: React.FC = () => {
                 onClick={() => handleSelectTheme(themeOption.id)}
                 className={`w-full group/card flex items-start gap-3 p-3 rounded-xl transition-all duration-200 cursor-pointer text-left border relative overflow-hidden ${
                   isSelected
-                    ? themeOption.id === 'batman'
-                      ? 'bg-[#F5C542]/15 border-[#F5C542] shadow-[0_0_15px_rgba(245,197,66,0.35)]'
+                    ? themeOption.id === 'batman-crimson'
+                      ? 'bg-[#E50922]/15 border-[#E50922] shadow-[0_0_18px_rgba(229,9,34,0.3)]'
                       : isPanther
                       ? 'bg-[#7B2CFF]/20 border-[#7B2CFF] shadow-[0_0_15px_rgba(123,44,255,0.35)]'
                       : isLantern
                       ? 'bg-[#00FF66]/15 border-[#00FF66] shadow-[0_0_15px_rgba(0,255,102,0.3)]'
                       : 'bg-[#FF375F]/20 border-[#FF375F] shadow-[3px_3px_0px_#000]'
-                    : isBatman
-                    ? 'bg-[#11151D]/60 border-[#343B48] hover:border-[#F5C542]/60 hover:bg-[#F5C542]/10'
+                    : isGotham
+                    ? 'bg-[#100D12]/80 border-[#38202A] hover:border-[#E50922]/70 hover:bg-[#171116]'
                     : isPanther
                     ? 'bg-[#0c0d14]/50 border-[#7B2CFF]/20 hover:border-[#7B2CFF]/60 hover:bg-[#7B2CFF]/10'
                     : isLantern
@@ -404,8 +398,8 @@ export const ThemeSwitcher: React.FC = () => {
                 {isSelected && (
                   <span
                     className={`absolute top-0 left-0 bottom-0 w-1 ${
-                      themeOption.id === 'batman'
-                        ? 'bg-[#F5C542]'
+                      themeOption.id === 'batman-crimson'
+                        ? 'bg-[#E50922]'
                         : themeOption.id === 'black-panther'
                         ? 'bg-[#7B2CFF]'
                         : themeOption.id === 'green-lantern'
@@ -418,8 +412,8 @@ export const ThemeSwitcher: React.FC = () => {
                 {/* Theme Hero Badge Icon */}
                 <div
                   className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover/card:scale-110 ${
-                    themeOption.id === 'batman'
-                      ? 'bg-[#F5C542]/20 text-[#F5C542] border border-[#F5C542]/60 shadow-[0_0_10px_rgba(245,197,66,0.4)]'
+                    themeOption.id === 'batman-crimson'
+                      ? 'bg-[#E50922]/20 text-[#E50922] border border-[#E50922]/60 shadow-[0_0_12px_rgba(229,9,34,0.4)]'
                       : themeOption.id === 'black-panther'
                       ? 'bg-[#7B2CFF]/25 text-[#00E5FF] border border-[#7B2CFF]/60 shadow-[0_0_10px_rgba(123,44,255,0.4)]'
                       : themeOption.id === 'spiderman'
@@ -435,13 +429,15 @@ export const ThemeSwitcher: React.FC = () => {
                   <div className="flex items-center justify-between gap-1">
                     <span
                       className={`text-sm font-bold tracking-wide ${
-                        isBatman || isPanther || isLantern
+                        themeOption.id === 'batman-crimson'
+                          ? 'font-gotham-display text-base tracking-[0.12em]'
+                          : isPanther || isLantern
                           ? 'font-orbitron'
                           : 'font-comic text-base tracking-wider'
                       } ${
                         isSelected
-                          ? themeOption.id === 'batman'
-                            ? 'text-[#F5C542]'
+                          ? themeOption.id === 'batman-crimson'
+                            ? 'text-[#FF5267]'
                             : isPanther
                             ? 'text-[#00E5FF]'
                             : isLantern
@@ -457,7 +453,9 @@ export const ThemeSwitcher: React.FC = () => {
                     <div className="flex items-center gap-1.5 shrink-0">
                       <span
                         className={`text-[9px] font-semibold px-1.5 py-0.5 rounded uppercase tracking-wider ${
-                          themeOption.universe === 'Marvel'
+                          themeOption.id === 'batman-crimson'
+                            ? 'bg-[#76000F]/60 text-[#F5F1F2] border border-[#E50922]/40'
+                            : themeOption.universe === 'Marvel'
                             ? 'bg-red-900/60 text-red-200 border border-red-500/40'
                             : 'bg-blue-900/60 text-blue-200 border border-blue-500/40'
                         }`}
@@ -467,8 +465,8 @@ export const ThemeSwitcher: React.FC = () => {
                       {isSelected && (
                         <span
                           className={`flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ${
-                            themeOption.id === 'batman'
-                              ? 'bg-[#F5C542] text-[#080A0F] shadow-[0_0_8px_rgba(245,197,66,0.6)]'
+                            themeOption.id === 'batman-crimson'
+                              ? 'bg-[#E50922] text-[#F5F1F2] shadow-[0_0_10px_rgba(229,9,34,0.6)]'
                               : themeOption.id === 'black-panther'
                               ? 'bg-[#7B2CFF] text-white shadow-[0_0_8px_rgba(123,44,255,0.6)]'
                               : isLantern
@@ -491,7 +489,9 @@ export const ThemeSwitcher: React.FC = () => {
 
                   <p
                     className={`text-[11px] mt-0.5 line-clamp-1 italic ${
-                      isPanther
+                      isGotham
+                        ? 'font-gotham-body text-[#A7A0A4]'
+                        : isPanther
                         ? 'font-rajdhani text-[#A9B3C1]'
                         : isLantern
                         ? 'font-rajdhani text-[#7CFFB2]/70'
@@ -524,8 +524,8 @@ export const ThemeSwitcher: React.FC = () => {
                     <span
                       className={`ml-auto text-[10px] font-mono ${
                         isSelected
-                          ? isBatman
-                            ? 'text-[#F5C542]'
+                          ? isGotham
+                            ? 'text-[#FF5267]'
                             : isPanther
                             ? 'text-[#00E5FF]'
                             : isLantern
@@ -546,8 +546,8 @@ export const ThemeSwitcher: React.FC = () => {
         {/* Section: Future Superhero Themes (Extensible Multiverse) */}
         <div
           className={`p-3 border-t ${
-            isBatman
-              ? 'border-[#343B48] bg-[#11151D]/60'
+            isGotham
+              ? 'border-[#38202A] bg-[#0A080B]/90'
               : isPanther
               ? 'border-[#7B2CFF]/20 bg-[#0c0d14]/40'
               : isLantern
@@ -558,8 +558,8 @@ export const ThemeSwitcher: React.FC = () => {
           <div className="flex items-center justify-between mb-2 px-1">
             <span
               className={`text-[10px] font-bold uppercase tracking-wider ${
-                isBatman
-                  ? 'font-rajdhani text-[#F5C542]/80'
+                isGotham
+                  ? 'font-gotham-body text-[#A7A0A4]'
                   : isPanther
                   ? 'font-rajdhani text-[#00E5FF]/80'
                   : isLantern
@@ -574,14 +574,14 @@ export const ThemeSwitcher: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             {upcomingThemes.map((upcoming: SuperheroThemeConfig) => (
               <div
                 key={upcoming.id}
                 title={`${upcoming.name} theme coming soon! Extensible theme slot.`}
                 className={`p-2 rounded-xl border flex flex-col items-center text-center transition-all opacity-70 hover:opacity-100 ${
-                  isBatman
-                    ? 'bg-[#080A0F]/70 border-[#343B48] hover:border-[#F5C542]/50 hover:shadow-[0_0_10px_rgba(245,197,66,0.25)]'
+                  isGotham
+                    ? 'bg-[#100D12] border-[#38202A] hover:border-[#E50922]/50'
                     : isPanther
                     ? 'bg-[#08090D]/70 border-[#7B2CFF]/20 hover:border-[#7B2CFF]/50 hover:shadow-[0_0_10px_rgba(123,44,255,0.25)]'
                     : isLantern
@@ -600,7 +600,9 @@ export const ThemeSwitcher: React.FC = () => {
                 </div>
                 <span
                   className={`text-[11px] font-bold leading-tight ${
-                    isPanther
+                    isGotham
+                      ? 'font-gotham-display tracking-wider'
+                      : isPanther
                       ? 'font-orbitron'
                       : isLantern
                       ? 'font-orbitron'
@@ -618,7 +620,7 @@ export const ThemeSwitcher: React.FC = () => {
 
           {/* Quick info footer */}
           <div className="mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] text-gray-400 font-mono">
-            <span>✨ Superhero Theme Registry</span>
+            <span>Theme Registry</span>
             <span className="text-[9px] text-gray-500">Persists in storage</span>
           </div>
         </div>
