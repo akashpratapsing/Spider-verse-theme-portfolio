@@ -62,20 +62,91 @@ const SkillsWeb: React.FC = () => {
     );
   };
 
+  const handleCardPointerMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
+  // Unique consistent geometric marker per category for Green Lantern & Black Panther
+  const renderThemedCategoryIcon = (title: string, mode: 'gl' | 'bp') => {
+    const key = title.toLowerCase();
+    const strokeMain = mode === 'gl' ? '#00FF66' : '#7B2CFF';
+    const strokeAccent = mode === 'gl' ? '#7CFFB2' : '#00E5FF';
+
+    if (key.includes('language')) {
+      return (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="square" aria-hidden="true">
+          <polyline points="9 6 3 12 9 18" stroke={strokeMain} />
+          <polyline points="15 6 21 12 15 18" stroke={strokeAccent} />
+          <line x1="13" y1="5" x2="11" y2="19" stroke={strokeMain} strokeOpacity="0.65" />
+        </svg>
+      );
+    }
+    if (key.includes('backend')) {
+      return (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" strokeWidth="1.8" aria-hidden="true">
+          <polygon points="12 2.5 21 7.5 12 12.5 3 7.5" stroke={strokeAccent} />
+          <polyline points="3 12.5 12 17.5 21 12.5" stroke={strokeMain} />
+          <polyline points="3 17 12 22 21 17" stroke={strokeMain} strokeOpacity="0.7" />
+        </svg>
+      );
+    }
+    if (key.includes('ai')) {
+      return (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" strokeWidth="1.8" aria-hidden="true">
+          <polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5" stroke={strokeMain} />
+          <circle cx="12" cy="12" r="2.8" fill={strokeAccent} stroke="none" />
+          <line x1="12" y1="3" x2="12" y2="9.2" stroke={strokeAccent} strokeOpacity="0.6" />
+          <line x1="20" y1="16.5" x2="14.5" y2="13.5" stroke={strokeAccent} strokeOpacity="0.6" />
+          <line x1="4" y1="16.5" x2="9.5" y2="13.5" stroke={strokeAccent} strokeOpacity="0.6" />
+        </svg>
+      );
+    }
+    if (key.includes('database') || key.includes('data')) {
+      return (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" strokeWidth="1.8" aria-hidden="true">
+          <ellipse cx="12" cy="6" rx="8" ry="3" stroke={strokeAccent} />
+          <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" stroke={strokeMain} />
+          <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" stroke={strokeMain} strokeOpacity="0.75" />
+        </svg>
+      );
+    }
+    if (key.includes('frontend')) {
+      return (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" strokeWidth="1.8" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" stroke={strokeMain} />
+          <line x1="3" y1="9.5" x2="21" y2="9.5" stroke={strokeAccent} />
+          <line x1="9" y1="9.5" x2="9" y2="20" stroke={strokeMain} strokeOpacity="0.7" />
+        </svg>
+      );
+    }
+    return (
+      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" strokeWidth="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" stroke={strokeMain} strokeDasharray="5 3" />
+        <polygon points="12 7 16 12 12 17 8 12" stroke={strokeAccent} />
+      </svg>
+    );
+  };
+
   return (
     <section 
       id="skills" 
-      className={`relative py-24 px-6 md:px-12 transition-colors duration-400 ${
-        isGotham ? 'bg-[#0A080B]' : isPanther ? 'bg-[#08090D] wakanda-grid' : isLantern ? 'bg-[#050D0A] construct-grid' : 'bg-[#0A0B1E]'
+      className={`relative py-24 px-6 md:px-12 overflow-hidden transition-colors duration-400 ${
+        isGotham ? 'bg-[#0A080B]' : isPanther ? 'bp-section-primary bp-wakanda-lattice' : isLantern ? 'gl-section-primary' : 'bg-[#0A0B1E]'
       }`}
     >
+      {/* Seamless top section transition hairline */}
+      {isPanther && <div aria-hidden="true" className="bp-divider-top absolute top-0 left-0 right-0 h-px"></div>}
+      {isLantern && <div aria-hidden="true" className="gl-divider-top absolute top-0 left-0 right-0 h-px"></div>}
+
       {/* Background Overlays */}
       {isGotham ? (
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,_rgba(229,9,34,0.08)_0%,_rgba(118,0,15,0.04)_45%,_transparent_75%)] pointer-events-none"></div>
       ) : isPanther ? (
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,_rgba(123,44,255,0.08)_0%,_rgba(0,229,255,0.04)_50%,_transparent_75%)] pointer-events-none"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_50%_40%,_rgba(123,44,255,0.09)_0%,_rgba(76,29,149,0.06)_40%,_rgba(0,229,255,0.035)_68%,_transparent_80%)] pointer-events-none"></div>
       ) : isLantern ? (
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,_rgba(0,255,102,0.06)_0%,_transparent_75%)] pointer-events-none"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_50%_40%,_rgba(0,255,102,0.065)_0%,_rgba(0,143,76,0.04)_45%,_transparent_78%)] pointer-events-none"></div>
       ) : (
         <div className="absolute inset-0 halftone opacity-[0.03] pointer-events-none"></div>
       )}
@@ -100,32 +171,26 @@ const SkillsWeb: React.FC = () => {
             </div>
           ) : isPanther ? (
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#0e0f18] border border-[#7B2CFF]/50 shadow-[0_0_12px_rgba(123,44,255,0.25)] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-pulse"></span>
-                <span className="font-orbitron text-xs text-[#00E5FF] uppercase tracking-[0.25em]">
-                  Wakanda Design Group · Nanotech
-                </span>
-              </div>
-              <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5F5F5] uppercase tracking-wider font-extrabold vibranium-text-glow">
-                Technical Arsenal
+              <p className="font-mono text-xs text-[#00E5FF] uppercase tracking-[0.28em] mb-3">
+                Wakandan Technology Matrix
+              </p>
+              <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5F5F5] uppercase tracking-wider font-extrabold">
+                Technical <span className="text-[#9A5CFF] drop-shadow-[0_0_20px_rgba(123,44,255,0.4)]">Arsenal</span>
               </h3>
-              <p className="font-rajdhani text-[#A9B3C1] text-xl md:text-2xl font-bold mt-2 tracking-wide">
-                Vibranium Protocols & Advanced Holographic Systems
+              <p className="font-rajdhani text-[#A7A5B5] text-xl md:text-2xl font-semibold mt-2 tracking-wide">
+                Vibranium Protocols &amp; Advanced Systems Architecture
               </p>
             </div>
           ) : isLantern ? (
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#05140d] border border-[#00FF66]/50 shadow-[0_0_12px_rgba(0,255,102,0.2)] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00FF66] animate-pulse"></span>
-                <span className="font-orbitron text-xs text-[#00FF66] uppercase tracking-[0.25em]">
-                  Sector 2814 Capabilities
-                </span>
-              </div>
-              <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5FFF8] uppercase tracking-wider font-extrabold emerald-text-glow">
-                Technical Arsenal
+              <p className="font-mono text-xs text-[#00FF66] uppercase tracking-[0.28em] mb-3">
+                Energy Construct Arsenal
+              </p>
+              <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5FFF8] uppercase tracking-wider font-extrabold">
+                Technical <span className="text-[#00FF66] emerald-text-glow">Arsenal</span>
               </h3>
-              <p className="font-rajdhani text-[#7CFFB2] text-xl md:text-2xl font-bold mt-2 tracking-wide">
-                Hard-Light Architecture & Ring Execution Layers
+              <p className="font-rajdhani text-[#A5B8AC] text-xl md:text-2xl font-semibold mt-2 tracking-wide">
+                Hard-Light Architecture &amp; Execution Layers
               </p>
             </div>
           ) : (
@@ -204,61 +269,49 @@ const SkillsWeb: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="group relative bg-[#0e0f18]/90 border border-[#7B2CFF]/40 p-7 rounded-xl transition-all duration-300 hover:-translate-y-2 hover:border-[#00E5FF] shadow-[0_0_20px_rgba(123,44,255,0.12)] hover:shadow-[0_0_35px_rgba(123,44,255,0.4)] backdrop-blur-sm overflow-hidden"
+                  className="group bp-chamfer-frame hover:-translate-y-1 transition-transform duration-200"
                 >
-                  {/* Wakandan Top Chevron Trim */}
-                  <div className="absolute top-0 left-0 w-full h-1 wakanda-chevron-strip opacity-70"></div>
+                  <div
+                    onMouseMove={handleCardPointerMove}
+                    className="bp-chamfer-inner p-7 flex flex-col justify-between"
+                  >
+                    <div>
+                      {/* Subtle Purple-to-Cyan Top Edge */}
+                      <div className="w-full h-px bg-gradient-to-r from-[#7B2CFF] via-[#00E5FF]/60 to-transparent mb-5"></div>
 
-                  {/* Wakandan Geometric Corner Teeth Accents */}
-                  <div className="absolute top-0 right-0 w-8 h-8 pointer-events-none">
-                    <div className="absolute top-0 right-0 w-full h-0.5 bg-[#7B2CFF] shadow-[0_0_8px_#7B2CFF]"></div>
-                    <div className="absolute top-0 right-0 h-full w-0.5 bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></div>
-                  </div>
-                  <div className="absolute bottom-0 left-0 w-8 h-8 pointer-events-none">
-                    <div className="absolute bottom-0 left-0 w-full h-0.5 bg-[#00E5FF]/60"></div>
-                    <div className="absolute bottom-0 left-0 h-full w-0.5 bg-[#7B2CFF]/60"></div>
-                  </div>
-
-                  {/* Header with Panther Motif & Kimoyo Bead */}
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-8 h-8 rounded-lg bg-[#7B2CFF]/20 border border-[#7B2CFF] flex items-center justify-center text-[#00E5FF] shadow-[0_0_10px_rgba(123,44,255,0.5)] group-hover:scale-110 transition-transform">
-                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M4 5L7 8V12L4 15L8 20L12 21L16 20L20 15L17 12V8L20 5L16 6L12 4L8 6L4 5Z" fill="#7B2CFF" fillOpacity="0.3" />
-                          <path d="M8 11L10 12L8 13Z" fill="#00E5FF" />
-                          <path d="M16 11L14 12L16 13Z" fill="#00E5FF" />
-                        </svg>
-                      </div>
-                      <h4 className="font-orbitron text-xl md:text-2xl text-[#F5F5F5] uppercase font-bold tracking-wider group-hover:text-[#00E5FF] transition-colors">
-                        {cat.title}
-                      </h4>
-                    </div>
-                    {/* Kimoyo Status Indicator */}
-                    <div className="flex items-center gap-1.5" title="Kimoyo Bead Online">
-                      <span className="w-2 h-2 rounded-full bg-[#00E5FF] animate-pulse"></span>
-                      <span className="text-[10px] font-mono text-[#00E5FF] tracking-widest hidden sm:inline">KIMOYO</span>
-                    </div>
-                  </div>
-
-                  {/* Glowing Vibranium Energy Divider */}
-                  <div className="w-full h-0.5 bg-gradient-to-r from-[#7B2CFF] via-[#00E5FF]/70 to-transparent mb-5 rounded-full"></div>
-
-                  {/* Skills List */}
-                  <ul className="space-y-3.5">
-                    {cat.skills.map((skill, sIdx) => (
-                      <li key={sIdx} className="flex items-center gap-3 font-rajdhani text-lg font-semibold text-[#F5F5F5]/90 tracking-wide group-hover:text-[#F5F5F5] transition-colors">
-                        <span className="text-[#00E5FF] text-xs font-bold drop-shadow-[0_0_6px_#00E5FF]">
-                          ◆
+                      {/* Header with Unique Geometric Category Marker */}
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 flex items-center justify-center border border-[#7B2CFF]/55 bg-[#7B2CFF]/10 group-hover:border-[#00E5FF] transition-colors">
+                            {renderThemedCategoryIcon(cat.title, 'bp')}
+                          </div>
+                          <h4 className="font-orbitron text-xl md:text-2xl text-[#F5F5F5] uppercase font-bold tracking-wider group-hover:text-[#00E5FF] transition-colors">
+                            {cat.title}
+                          </h4>
+                        </div>
+                        <span className="text-[11px] font-mono text-[#A9B3C1] tabular-nums">
+                          0{idx + 1}
                         </span>
-                        <span>{skill}</span>
-                      </li>
-                    ))}
-                  </ul>
+                      </div>
 
-                  {/* Card Footer Telemetry */}
-                  <div className="mt-6 pt-4 border-t border-[#7B2CFF]/15 flex items-center justify-between text-xs font-mono text-[#A9B3C1]/60 uppercase tracking-widest">
-                    <span>WDG // VIBRANIUM 99.8%</span>
-                    <span className="text-[#00E5FF]">ACTIVE // 100%</span>
+                      {/* Fine Geometric Separator */}
+                      <div className="w-full h-px bg-gradient-to-r from-[#7B2CFF]/65 via-[#4C1D95]/30 to-transparent mb-5"></div>
+
+                      {/* Skills List */}
+                      <ul className="space-y-3">
+                        {cat.skills.map((skill, sIdx) => (
+                          <li key={sIdx} className="flex items-center gap-3 font-rajdhani text-lg font-semibold text-[#F5F5F5]/90 tracking-wide group-hover:text-[#F5F5F5] transition-colors">
+                            <span className="text-[#9A5CFF] group-hover:text-[#00E5FF] transition-colors text-[10px]" aria-hidden="true">◆</span>
+                            <span>{skill}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-6 pt-3 border-t border-[#7B2CFF]/20 flex items-center justify-between text-[11px] font-mono text-[#A7A5B5] tracking-wider tabular-nums">
+                      <span>{cat.skills.length} items</span>
+                      <span className="text-[#00E5FF]">Matrix Module</span>
+                    </div>
                   </div>
                 </div>
               );
@@ -268,58 +321,52 @@ const SkillsWeb: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="group relative bg-[#071912]/90 border border-[#00FF66]/40 p-7 rounded-xl transition-all duration-300 hover:-translate-y-2 hover:border-[#00FF66] shadow-[0_0_20px_rgba(0,255,102,0.1)] hover:shadow-[0_0_30px_rgba(0,255,102,0.35)] backdrop-blur-sm overflow-hidden"
+                  onMouseMove={handleCardPointerMove}
+                  className="group gl-construct-card gl-border-trace p-7 flex flex-col justify-between hover:-translate-y-1 border-t-2 border-t-[#00FF66]/60"
                 >
-                  {/* Holographic Construct Corner Accents */}
-                  <div className="absolute top-0 right-0 w-8 h-8 pointer-events-none">
-                    <div className="absolute top-0 right-0 w-full h-0.5 bg-[#00FF66] shadow-[0_0_8px_#00FF66]"></div>
-                    <div className="absolute top-0 right-0 h-full w-0.5 bg-[#00FF66] shadow-[0_0_8px_#00FF66]"></div>
-                  </div>
-                  <div className="absolute bottom-0 left-0 w-8 h-8 pointer-events-none">
-                    <div className="absolute bottom-0 left-0 w-full h-0.5 bg-[#00FF66]/50"></div>
-                    <div className="absolute bottom-0 left-0 h-full w-0.5 bg-[#00FF66]/50"></div>
-                  </div>
-
-                  {/* Header with Power Ring Battery Motif & Hard-Light Frequency */}
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-8 h-8 rounded-lg bg-[#00FF66]/15 border border-[#00FF66] flex items-center justify-center text-[#00FF66] shadow-[0_0_10px_rgba(0,255,102,0.4)] group-hover:scale-110 transition-transform">
-                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                          <line x1="5" y1="4" x2="19" y2="4" />
-                          <line x1="5" y1="20" x2="19" y2="20" />
-                          <circle cx="12" cy="12" r="6" />
-                          <circle cx="12" cy="12" r="2.5" fill="#00FF66" />
-                        </svg>
-                      </div>
-                      <h4 className="font-orbitron text-xl md:text-2xl text-[#F5FFF8] uppercase font-bold tracking-wider">
-                        {cat.title}
-                      </h4>
+                  <div>
+                    {/* Subtle Construct Corner Brackets */}
+                    <div aria-hidden="true" className="absolute top-0 right-0 w-5 h-5 pointer-events-none">
+                      <div className="absolute top-0 right-0 w-full h-px bg-[#00FF66]/80"></div>
+                      <div className="absolute top-0 right-0 h-full w-px bg-[#00FF66]/80"></div>
                     </div>
-                    {/* Construct Frequency */}
-                    <span className="text-[10px] font-mono text-[#00FF66] border border-[#00FF66]/30 px-2 py-0.5 rounded bg-[#00FF66]/10 hidden sm:inline">
-                      520 THz
-                    </span>
+                    <div aria-hidden="true" className="absolute bottom-0 left-0 w-5 h-5 pointer-events-none">
+                      <div className="absolute bottom-0 left-0 w-full h-px bg-[#00FF66]/45"></div>
+                      <div className="absolute bottom-0 left-0 h-full w-px bg-[#00FF66]/45"></div>
+                    </div>
+
+                    {/* Header with Unique Geometric Category Marker */}
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 flex items-center justify-center bg-[#00FF66]/10 border border-[#00FF66]/45 group-hover:border-[#7CFFB2] group-hover:bg-[#00FF66]/18 transition-colors">
+                          {renderThemedCategoryIcon(cat.title, 'gl')}
+                        </div>
+                        <h4 className="font-orbitron text-xl md:text-2xl text-[#F5FFF8] uppercase font-bold tracking-wider group-hover:text-[#00FF66] transition-colors">
+                          {cat.title}
+                        </h4>
+                      </div>
+                      <span className="text-[11px] font-mono text-[#A5B8AC] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                    </div>
+
+                    {/* Emerald Construct Divider */}
+                    <div className="w-full h-px bg-gradient-to-r from-[#00FF66] via-[#7CFFB2]/40 to-transparent mb-5"></div>
+
+                    {/* Skills List */}
+                    <ul className="space-y-3">
+                      {cat.skills.map((skill, sIdx) => (
+                        <li key={sIdx} className="flex items-center gap-3 font-rajdhani text-lg font-semibold text-[#F5FFF8]/90 tracking-wide group-hover:text-[#F5FFF8] transition-colors">
+                          <span className="text-[#00FF66] text-[10px]" aria-hidden="true">◈</span>
+                          <span>{skill}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  {/* Glowing Emerald Energy Divider */}
-                  <div className="w-full h-0.5 bg-gradient-to-r from-[#00FF66] via-[#7CFFB2]/60 to-transparent mb-5 rounded-full"></div>
-
-                  {/* Skills List */}
-                  <ul className="space-y-3.5">
-                    {cat.skills.map((skill, sIdx) => (
-                      <li key={sIdx} className="flex items-center gap-3 font-rajdhani text-lg font-semibold text-[#F5FFF8]/90 tracking-wide group-hover:text-[#F5FFF8] transition-colors">
-                        <span className="text-[#00FF66] text-xs font-bold drop-shadow-[0_0_6px_#00FF66]">
-                          ◈
-                        </span>
-                        <span>{skill}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Subtle Construct Watermark */}
-                  <div className="mt-6 pt-4 border-t border-[#00FF66]/15 flex items-center justify-between text-xs font-mono text-[#7CFFB2]/50 uppercase tracking-widest">
-                    <span>CONSTRUCT MATRIX // SEC-2814</span>
-                    <span className="text-[#00FF66]">ACTIVE // 100%</span>
+                  <div className="mt-6 pt-3 border-t border-[#00FF66]/18 flex items-center justify-between text-[11px] font-mono text-[#A5B8AC] tracking-wider tabular-nums">
+                    <span>{cat.skills.length} items</span>
+                    <span className="text-[#7CFFB2]">Construct Layer</span>
                   </div>
                 </div>
               );
@@ -388,13 +435,13 @@ const SkillsWeb: React.FC = () => {
           isGotham
             ? 'border-[#38202A] font-mono text-xs text-[#716970] uppercase tracking-[0.18em]'
             : isPanther
-            ? 'border-[#7B2CFF]/20 font-rajdhani text-[#A9B3C1] font-semibold uppercase tracking-wider'
+            ? 'border-[#7B2CFF]/20 font-mono text-xs text-[#A7A5B5] uppercase tracking-[0.18em]'
             : isLantern 
-            ? 'border-[#00FF66]/20 font-rajdhani text-[#7CFFB2]/70 font-semibold uppercase tracking-wider' 
+            ? 'border-[#00FF66]/20 font-mono text-xs text-[#A5B8AC] uppercase tracking-[0.18em]' 
             : 'border-white/5 font-marker text-[#2A7FFF]/60 italic'
         }`}>
-          <span>{isGotham ? '// BATCOMPUTER ARSENAL SYNCHRONIZED' : isPanther ? '// Shuri Lab Mainframe Synchronized' : isLantern ? '// Oa Mainframe Synchronized' : '// Layered Service Architecture'}</span>
-          <span>{isGotham ? '// WAYNE ENTERPRISES DEFENSE GRID' : isPanther ? '// Wakanda Prime Ready' : isLantern ? '// Sector 2814 Ready' : '// Multiverse Ready'}</span>
+          <span>{isGotham ? '// BATCOMPUTER ARSENAL SYNCHRONIZED' : isPanther ? 'Wakanda Design Group · Technology Matrix' : isLantern ? 'Sector 2814 · Construct Matrix' : '// Layered Service Architecture'}</span>
+          <span>{isGotham ? '// WAYNE ENTERPRISES DEFENSE GRID' : isPanther ? 'Vibranium Architecture' : isLantern ? 'Hard-Light Systems' : '// Multiverse Ready'}</span>
         </div>
       </div>
     </section>

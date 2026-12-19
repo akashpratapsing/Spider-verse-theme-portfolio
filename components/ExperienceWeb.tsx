@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { EXPERIENCE_DATA } from '../constants';
 import { useTheme } from '../context/ThemeContext';
 
@@ -7,21 +7,63 @@ const ExperienceWeb: React.FC = () => {
   const isLantern = theme === 'green-lantern';
   const isPanther = theme === 'black-panther';
   const isGotham = theme === 'batman-crimson';
+  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [visibleMap, setVisibleMap] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (!isLantern && !isPanther) return;
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      const all: Record<string, boolean> = {};
+      EXPERIENCE_DATA.forEach(exp => { all[exp.id] = true; });
+      setVisibleMap(all);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('data-exp-id');
+            if (id) {
+              setVisibleMap(prev => (prev[id] ? prev : { ...prev, [id]: true }));
+            }
+          }
+        });
+      },
+      { threshold: 0.25, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    itemRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [isLantern, isPanther]);
+
+  const handleCardPointerMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
 
   return (
     <section 
       id="experience" 
       className={`py-24 px-6 md:px-12 relative overflow-hidden transition-colors duration-400 ${
-        isGotham ? 'bg-[#050507]' : isPanther ? 'bg-[#08090D] wakanda-grid' : isLantern ? 'bg-[#050D0A] construct-grid' : 'bg-[#0A0B1E]'
+        isGotham ? 'bg-[#050507]' : isPanther ? 'bp-section-secondary bp-wakanda-lattice' : isLantern ? 'gl-section-secondary' : 'bg-[#0A0B1E]'
       }`}
     >
+      {/* Seamless top section transition hairline */}
+      {isPanther && <div aria-hidden="true" className="bp-divider-top absolute top-0 left-0 right-0 h-px"></div>}
+      {isLantern && <div aria-hidden="true" className="gl-divider-top absolute top-0 left-0 right-0 h-px"></div>}
+
       {/* Background radial glow */}
       {isGotham ? (
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_40%,_rgba(229,9,34,0.07)_0%,_rgba(118,0,15,0.04)_45%,_transparent_75%)] pointer-events-none"></div>
       ) : isPanther ? (
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_50%,_rgba(123,44,255,0.08)_0%,_rgba(0,229,255,0.04)_50%,_transparent_75%)] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(ellipse_65%_55%_at_50%_50%,_rgba(123,44,255,0.1)_0%,_rgba(76,29,149,0.06)_38%,_rgba(0,229,255,0.035)_64%,_transparent_80%)] pointer-events-none"></div>
       ) : isLantern ? (
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_50%,_rgba(0,255,102,0.06)_0%,_transparent_75%)] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(ellipse_65%_55%_at_50%_50%,_rgba(0,255,102,0.07)_0%,_rgba(0,143,76,0.05)_44%,_transparent_78%)] pointer-events-none"></div>
       ) : (
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_50%,_rgba(255,55,95,0.06)_0%,_transparent_75%)] pointer-events-none"></div>
       )}
@@ -46,32 +88,28 @@ const ExperienceWeb: React.FC = () => {
             </div>
           ) : isPanther ? (
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#0e0f18] border border-[#7B2CFF]/50 shadow-[0_0_12px_rgba(123,44,255,0.25)] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-pulse"></span>
-                <span className="font-orbitron text-xs text-[#00E5FF] uppercase tracking-[0.25em]">
-                  Wakandan Royal Service Record
-                </span>
-              </div>
-              <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5F5F5] uppercase tracking-wider font-extrabold vibranium-text-glow">
-                Mission Timeline
+              <p className="font-mono text-xs text-[#00E5FF] uppercase tracking-[0.28em] mb-3">
+                Wakandan Deployment Records
+              </p>
+              <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5F5F5] uppercase tracking-wider font-extrabold">
+                Mission <span className="text-[#9A5CFF] drop-shadow-[0_0_20px_rgba(123,44,255,0.4)]">Timeline</span>
               </h3>
-              <p className="font-rajdhani text-[#A9B3C1] text-xl md:text-2xl font-bold mt-2 tracking-wide">
-                Strategic Deployments & Engineering Assignments
+              <div className="w-24 h-px bg-gradient-to-r from-transparent via-[#7B2CFF] to-[#00E5FF] mx-auto mt-4"></div>
+              <p className="font-rajdhani text-[#A7A5B5] text-xl md:text-2xl font-semibold mt-3 tracking-wide">
+                Strategic Deployments &amp; Engineering Assignments
               </p>
             </div>
           ) : isLantern ? (
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#05140d] border border-[#00FF66]/50 shadow-[0_0_12px_rgba(0,255,102,0.2)] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00FF66] animate-pulse"></span>
-                <span className="font-orbitron text-xs text-[#00FF66] uppercase tracking-[0.25em]">
-                  Corps Service Record
-                </span>
-              </div>
-              <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5FFF8] uppercase tracking-wider font-extrabold emerald-text-glow">
-                Mission Timeline
+              <p className="font-mono text-xs text-[#00FF66] uppercase tracking-[0.28em] mb-3">
+                Corps Mission Records
+              </p>
+              <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5FFF8] uppercase tracking-wider font-extrabold">
+                Mission <span className="text-[#00FF66] emerald-text-glow">Timeline</span>
               </h3>
-              <p className="font-rajdhani text-[#7CFFB2] text-xl md:text-2xl font-bold mt-2 tracking-wide">
-                Professional Deployments & Engineering Assignments
+              <div className="w-24 h-px bg-gradient-to-r from-transparent via-[#00FF66] to-transparent mx-auto mt-4"></div>
+              <p className="font-rajdhani text-[#A5B8AC] text-xl md:text-2xl font-semibold mt-3 tracking-wide">
+                Professional Deployments &amp; Engineering Assignments
               </p>
             </div>
           ) : (
@@ -97,9 +135,9 @@ const ExperienceWeb: React.FC = () => {
               isGotham
                 ? 'w-px h-full bg-gradient-to-b from-[#E50922] via-[#76000F] to-transparent shadow-[0_0_10px_rgba(229,9,34,0.45)]'
                 : isPanther
-                ? 'w-1.5 h-full bg-gradient-to-b from-[#7B2CFF] via-[#00E5FF] to-[#A9B3C1] opacity-60 shadow-[0_0_12px_rgba(123,44,255,0.6)]'
+                ? 'w-[2px] h-full bp-vibranium-beam'
                 : isLantern
-                ? 'w-1.5 h-full bg-gradient-to-b from-[#00FF66] via-[#7CFFB2] to-[#008F4C] opacity-50 shadow-[0_0_12px_rgba(0,255,102,0.5)]'
+                ? 'w-[2px] h-full gl-energy-beam'
                 : 'w-1.5 h-full bg-gradient-to-b from-[#FF375F] via-[#2A7FFF] to-[#FFDE00] opacity-40'
             }`}
           ></div>
@@ -110,9 +148,9 @@ const ExperienceWeb: React.FC = () => {
               isGotham
                 ? 'w-px bg-gradient-to-b from-[#E50922] via-[#76000F] to-transparent'
                 : isPanther
-                ? 'w-1 bg-gradient-to-b from-[#7B2CFF] via-[#00E5FF] to-[#A9B3C1] opacity-50'
+                ? 'w-[2px] bp-vibranium-beam'
                 : isLantern
-                ? 'w-1 bg-gradient-to-b from-[#00FF66] via-[#7CFFB2] to-[#008F4C] opacity-50'
+                ? 'w-[2px] gl-energy-beam'
                 : 'w-1 bg-gradient-to-b from-[#FF375F] via-[#2A7FFF] to-[#FFDE00] opacity-30'
             }`}
           ></div>
@@ -120,10 +158,13 @@ const ExperienceWeb: React.FC = () => {
           <div className="space-y-12 md:space-y-16">
             {EXPERIENCE_DATA.map((exp, idx) => {
               const isEven = idx % 2 === 0;
+              const isRevealed = Boolean(visibleMap[exp.id]);
               return (
                 <div
                   key={exp.id}
-                  className="relative flex flex-col md:flex-row items-center"
+                  data-exp-id={exp.id}
+                  ref={(el) => { itemRefs.current[idx] = el; }}
+                  className="relative flex flex-col md:flex-row items-center group"
                 >
                   {/* Left Column (Desktop) */}
                   <div
@@ -197,137 +238,135 @@ const ExperienceWeb: React.FC = () => {
                         </div>
                       </div>
                     ) : isPanther ? (
-                      /* Black Panther Card */
+                      /* Black Panther Vibranium Deployment Record Card */
                       <div
-                        className="group relative bg-[#0e0f18]/90 border border-[#7B2CFF]/40 p-6 md:p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-[#00E5FF] shadow-[0_0_20px_rgba(123,44,255,0.12)] hover:shadow-[0_0_35px_rgba(123,44,255,0.4)] backdrop-blur-sm cursor-default overflow-hidden"
+                        className={`bp-chamfer-frame transition-transform duration-500 hover:-translate-y-1 cursor-default ${
+                          isRevealed ? 'translate-y-0' : 'translate-y-2'
+                        }`}
                       >
-                        {/* Top Chevron Pattern Trim */}
-                        <div className="absolute top-0 left-0 w-full h-1 wakanda-chevron-strip opacity-70"></div>
+                        <div
+                          onMouseMove={handleCardPointerMove}
+                          className="bp-chamfer-inner p-6 md:p-8 text-left"
+                        >
+                          {/* Top Geometric Separator */}
+                          <div className="w-full h-px bg-gradient-to-r from-[#7B2CFF] via-[#00E5FF]/55 to-transparent mb-4"></div>
 
-                        {/* Corner Accents */}
-                        <div className="absolute top-0 right-0 w-6 h-6 pointer-events-none">
-                          <div className="absolute top-0 right-0 w-full h-0.5 bg-[#7B2CFF]"></div>
-                          <div className="absolute top-0 right-0 h-full w-0.5 bg-[#00E5FF]"></div>
-                        </div>
-                        <div className="absolute bottom-0 left-0 w-6 h-6 pointer-events-none">
-                          <div className="absolute bottom-0 left-0 w-full h-0.5 bg-[#00E5FF]/60"></div>
-                          <div className="absolute bottom-0 left-0 h-full w-0.5 bg-[#7B2CFF]/60"></div>
-                        </div>
-
-                        {/* Wakanda Mission Header Tag */}
-                        <div className={`flex items-center gap-2 mb-3 text-xs font-mono text-[#00E5FF] ${isEven ? 'md:justify-end' : 'md:justify-start'}`}>
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-pulse"></span>
-                          <span>ROYAL MISSION PROTOCOL // #{idx + 1}</span>
-                        </div>
-
-                        {/* Role */}
-                        <h4 className="font-orbitron text-2xl md:text-3xl font-bold text-[#7B2CFF] tracking-wide mb-2 group-hover:text-[#00E5FF] transition-colors leading-tight drop-shadow-[0_0_10px_rgba(123,44,255,0.4)]">
-                          {exp.role}
-                        </h4>
-
-                        {/* Company */}
-                        <p className="font-rajdhani text-2xl md:text-3xl font-bold text-[#F5F5F5] mb-4">
-                          {exp.company}
-                        </p>
-
-                        {/* Timeline */}
-                        <div className={`flex flex-wrap gap-2 items-center mb-3 ${isEven ? 'md:justify-end' : 'md:justify-start'}`}>
-                          <div className="inline-block bg-[#08090D] border border-[#7B2CFF]/60 px-3.5 py-1 rounded-lg shadow-[0_0_8px_rgba(123,44,255,0.25)]">
-                            <span className="font-orbitron text-sm md:text-base text-[#00E5FF] tracking-wider uppercase font-semibold">
-                              {exp.timeline}
+                          {/* Requested Metadata Labels */}
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.18em] mb-2.5 tabular-nums">
+                            <span className="text-[#A9B3C1]">
+                              Deployment Record <span aria-hidden="true" className="text-[#7B2CFF]">·</span> 0{idx + 1}
+                            </span>
+                            <span className="text-[#00E5FF]">
+                              System Status: Logged
                             </span>
                           </div>
-                          {exp.employmentType && (
-                            <span className="text-xs font-rajdhani font-bold uppercase bg-[#7B2CFF]/15 border border-[#7B2CFF]/40 text-[#A9B3C1] px-2.5 py-1 rounded tracking-wider">
-                              {exp.employmentType}
-                            </span>
+
+                          {/* Role */}
+                          <h4 className="font-orbitron text-2xl md:text-[1.85rem] font-bold text-[#F5F5F5] tracking-wide mb-1 group-hover:text-[#C09CFF] transition-colors leading-tight">
+                            {exp.role}
+                          </h4>
+
+                          {/* Company & Location */}
+                          <div className="flex flex-wrap items-center gap-2 font-rajdhani text-xl md:text-2xl font-semibold text-[#A7A5B5] mb-4">
+                            <span className="text-[#A9B3C1]">{exp.company}</span>
+                            {exp.location && (
+                              <>
+                                <span aria-hidden="true" className="text-[#7B2CFF]">·</span>
+                                <span className="text-[#A7A5B5] text-lg">{exp.location}</span>
+                              </>
+                            )}
+                          </div>
+
+                          {/* Timeline Metadata */}
+                          <div className="flex flex-wrap gap-2 items-center text-xs font-mono text-[#00E5FF] mb-4 pb-3 border-b border-[#7B2CFF]/25 tabular-nums">
+                            <span>{exp.timeline}</span>
+                            {exp.employmentType && (
+                              <>
+                                <span aria-hidden="true" className="text-[#A7A5B5]/50">·</span>
+                                <span className="text-[#A9B3C1] uppercase">{exp.employmentType}</span>
+                              </>
+                            )}
+                          </div>
+
+                          {exp.description && (
+                            <p className="text-base font-rajdhani text-[#F5F5F5]/88 mb-3 leading-relaxed">
+                              {exp.description}
+                            </p>
                           )}
-                        </div>
 
-                        {exp.description && (
-                          <p className="text-base font-rajdhani text-[#F5F5F5]/80 mb-3 leading-relaxed">
-                            {exp.description}
-                          </p>
-                        )}
-
-                        {exp.bulletPoints && exp.bulletPoints.length > 0 && (
-                          <ul className="space-y-2 text-sm md:text-base font-rajdhani text-[#F5F5F5]/75 text-left">
-                            {exp.bulletPoints.map((point, pIdx) => (
-                              <li key={pIdx} className="flex items-start gap-2">
-                                <span className="text-[#00E5FF] font-bold text-base">◆</span>
-                                <span>{point}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-
-                        <div className="mt-4 pt-3 border-t border-[#7B2CFF]/15 flex items-center justify-between text-[10px] font-mono text-[#A9B3C1]/60 uppercase tracking-widest">
-                          <span>CLEARANCE: LEVEL 5</span>
-                          <span className="text-[#00E5FF]">VIBRANIUM STATUS: NOMINAL</span>
+                          {exp.bulletPoints && exp.bulletPoints.length > 0 && (
+                            <ul className="space-y-2 text-sm md:text-base font-rajdhani text-[#A7A5B5] text-left">
+                              {exp.bulletPoints.map((point, pIdx) => (
+                                <li key={pIdx} className="flex items-start gap-2.5">
+                                  <span className="text-[#00E5FF] text-xs mt-1.5" aria-hidden="true">◆</span>
+                                  <span className="leading-snug">{point}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </div>
                       </div>
                     ) : isLantern ? (
-                      /* Green Lantern Card */
+                      /* Green Lantern Corps Mission Record Card */
                       <div
-                        className="group relative bg-[#071912]/90 border border-[#00FF66]/40 p-6 md:p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-[#00FF66] shadow-[0_0_20px_rgba(0,255,102,0.12)] hover:shadow-[0_0_35px_rgba(0,255,102,0.35)] backdrop-blur-sm cursor-default overflow-hidden"
+                        onMouseMove={handleCardPointerMove}
+                        className={`gl-construct-card gl-border-trace p-6 md:p-8 text-left transition-all duration-500 hover:-translate-y-1 cursor-default ${
+                          isRevealed ? 'border-[#00FF66]/45 shadow-[0_0_24px_rgba(0,255,102,0.1)] translate-y-0' : 'translate-y-2'
+                        }`}
                       >
-                        {/* Corner Accents */}
-                        <div className="absolute top-0 right-0 w-6 h-6 pointer-events-none">
-                          <div className="absolute top-0 right-0 w-full h-0.5 bg-[#00FF66]"></div>
-                          <div className="absolute top-0 right-0 h-full w-0.5 bg-[#00FF66]"></div>
-                        </div>
-
-                        {/* Oa Dispatch Header Tag */}
-                        <div className={`flex items-center gap-2 mb-3 text-xs font-mono text-[#00FF66] ${isEven ? 'md:justify-end' : 'md:justify-start'}`}>
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#00FF66] animate-ping"></span>
-                          <span>OA DISPATCH // LOG #{idx + 1}</span>
+                        {/* Requested Metadata Labels */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.18em] mb-2.5 tabular-nums">
+                          <span className="text-[#A5B8AC]">
+                            Mission Record <span aria-hidden="true" className="text-[#00FF66]">·</span> 0{idx + 1}
+                          </span>
+                          <span className="text-[#7CFFB2]">
+                            Deployment Status: Verified
+                          </span>
                         </div>
 
                         {/* Role */}
-                        <h4 className="font-orbitron text-2xl md:text-3xl font-bold text-[#00FF66] tracking-wide mb-2 group-hover:text-[#7CFFB2] transition-colors leading-tight drop-shadow-[0_0_10px_rgba(0,255,102,0.4)]">
+                        <h4 className="font-orbitron text-2xl md:text-[1.85rem] font-bold text-[#F5FFF8] tracking-wide mb-1 group-hover:text-[#00FF66] transition-colors leading-tight">
                           {exp.role}
                         </h4>
 
-                        {/* Company */}
-                        <p className="font-rajdhani text-2xl md:text-3xl font-bold text-[#F5FFF8] mb-4">
-                          {exp.company}
-                        </p>
+                        {/* Company & Location */}
+                        <div className="flex flex-wrap items-center gap-2 font-rajdhani text-xl md:text-2xl font-semibold text-[#A5B8AC] mb-4">
+                          <span className="text-[#F5FFF8]">{exp.company}</span>
+                          {exp.location && (
+                            <>
+                              <span aria-hidden="true" className="text-[#00FF66]">·</span>
+                              <span className="text-[#A5B8AC] text-lg">{exp.location}</span>
+                            </>
+                          )}
+                        </div>
 
-                        {/* Timeline */}
-                        <div className={`flex flex-wrap gap-2 items-center mb-3 ${isEven ? 'md:justify-end' : 'md:justify-start'}`}>
-                          <div className="inline-block bg-[#05140d] border border-[#00FF66]/60 px-3.5 py-1 rounded-lg shadow-[0_0_8px_rgba(0,255,102,0.2)]">
-                            <span className="font-orbitron text-sm md:text-base text-[#7CFFB2] tracking-wider uppercase font-semibold">
-                              {exp.timeline}
-                            </span>
-                          </div>
+                        {/* Timeline Metadata */}
+                        <div className="flex flex-wrap gap-2 items-center text-xs font-mono text-[#00FF66] mb-4 pb-3 border-b border-[#00FF66]/20 tabular-nums">
+                          <span>{exp.timeline}</span>
                           {exp.employmentType && (
-                            <span className="text-xs font-rajdhani font-bold uppercase bg-[#00FF66]/15 border border-[#00FF66]/40 text-[#00FF66] px-2.5 py-1 rounded tracking-wider">
-                              {exp.employmentType}
-                            </span>
+                            <>
+                              <span aria-hidden="true" className="text-[#A5B8AC]/50">·</span>
+                              <span className="text-[#A5B8AC] uppercase">{exp.employmentType}</span>
+                            </>
                           )}
                         </div>
 
                         {exp.description && (
-                          <p className="text-base font-rajdhani text-[#F5FFF8]/80 mb-3 leading-relaxed">
+                          <p className="text-base font-rajdhani text-[#F5FFF8]/88 mb-3 leading-relaxed">
                             {exp.description}
                           </p>
                         )}
 
                         {exp.bulletPoints && exp.bulletPoints.length > 0 && (
-                          <ul className="space-y-2 text-sm md:text-base font-rajdhani text-[#F5FFF8]/75 text-left">
+                          <ul className="space-y-2 text-sm md:text-base font-rajdhani text-[#A5B8AC] text-left">
                             {exp.bulletPoints.map((point, pIdx) => (
-                              <li key={pIdx} className="flex items-start gap-2">
-                                <span className="text-[#00FF66] font-bold text-base">◈</span>
-                                <span>{point}</span>
+                              <li key={pIdx} className="flex items-start gap-2.5">
+                                <span className="text-[#00FF66] text-xs mt-1.5" aria-hidden="true">◈</span>
+                                <span className="leading-snug">{point}</span>
                               </li>
                             ))}
                           </ul>
                         )}
-
-                        <div className="mt-4 pt-3 border-t border-[#00FF66]/15 flex items-center justify-between text-[10px] font-mono text-[#7CFFB2]/60 uppercase tracking-widest">
-                          <span>SECTOR: 2814</span>
-                          <span className="text-[#00FF66]">WILLPOWER COHESION: 100%</span>
-                        </div>
                       </div>
                     ) : (
                       /* Spider-Man Card with Comic Details */
@@ -399,41 +438,41 @@ const ExperienceWeb: React.FC = () => {
                   </div>
 
                   {/* Center Node / Dot (Desktop) */}
-                  <div className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full hidden md:flex items-center justify-center z-20 group-hover:scale-125 transition-transform ${
+                  <div className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center justify-center z-20 transition-all duration-300 group-hover:scale-115 ${
                     isGotham
-                      ? 'bg-[#050507] border border-[#E50922] shadow-[0_0_16px_rgba(229,9,34,0.65)]'
+                      ? 'w-8 h-8 rounded-full bg-[#050507] border border-[#E50922] shadow-[0_0_16px_rgba(229,9,34,0.65)]'
                       : isPanther
-                      ? 'bg-[#08090D] border-2 border-[#7B2CFF] shadow-[0_0_14px_rgba(123,44,255,0.8)]'
+                      ? `w-8 h-8 rotate-45 bg-[#08090D] border border-[#7B2CFF] ${isRevealed ? 'shadow-[0_0_16px_rgba(0,229,255,0.45),0_0_10px_rgba(123,44,255,0.65)]' : ''}`
                       : isLantern
-                      ? 'bg-[#050D0A] border-2 border-[#00FF66] shadow-[0_0_12px_rgba(0,255,102,0.8)]'
-                      : 'bg-[#0A0B1E] border-4 border-black'
+                      ? `w-8 h-8 rounded-full bg-[#050D0A] border border-[#00FF66] ${isRevealed ? 'shadow-[0_0_18px_rgba(0,255,102,0.65)]' : ''}`
+                      : 'w-8 h-8 rounded-full bg-[#0A0B1E] border-4 border-black'
                   }`}>
                     <div
-                      className={`w-3.5 h-3.5 rounded-full ${
+                      className={`w-3 h-3 ${
                         isGotham
-                          ? 'bg-[#E50922] shadow-[0_0_10px_#FF1738]'
+                          ? 'rounded-full bg-[#E50922] shadow-[0_0_10px_#FF1738] animate-pulse'
                           : isPanther
-                          ? 'bg-[#00E5FF] shadow-[0_0_8px_#00E5FF] animate-kimoyo'
+                          ? 'bg-[#00E5FF] shadow-[0_0_10px_#00E5FF]'
                           : isLantern
-                          ? 'bg-[#00FF66] shadow-[0_0_8px_#7CFFB2]'
-                          : isEven ? 'bg-[#FF375F]' : 'bg-[#2A7FFF]'
-                      } animate-pulse`}
+                          ? 'rounded-full bg-[#00FF66] shadow-[0_0_10px_#7CFFB2]'
+                          : isEven ? 'rounded-full bg-[#FF375F] animate-pulse' : 'rounded-full bg-[#2A7FFF] animate-pulse'
+                      }`}
                     ></div>
                   </div>
 
                   {/* Mobile Node Dot */}
-                  <div className={`absolute left-6 top-8 -translate-x-1/2 w-6 h-6 rounded-full md:hidden flex items-center justify-center z-20 ${
+                  <div className={`absolute left-6 top-8 -translate-x-1/2 md:hidden flex items-center justify-center z-20 ${
                     isGotham
-                      ? 'bg-[#050507] border border-[#E50922] shadow-[0_0_12px_rgba(229,9,34,0.65)]'
+                      ? 'w-6 h-6 rounded-full bg-[#050507] border border-[#E50922] shadow-[0_0_12px_rgba(229,9,34,0.65)]'
                       : isPanther
-                      ? 'bg-[#08090D] border-2 border-[#7B2CFF] shadow-[0_0_10px_rgba(123,44,255,0.8)]'
+                      ? 'w-6 h-6 rotate-45 bg-[#08090D] border border-[#7B2CFF] shadow-[0_0_10px_rgba(0,229,255,0.45)]'
                       : isLantern
-                      ? 'bg-[#050D0A] border-2 border-[#00FF66] shadow-[0_0_10px_rgba(0,255,102,0.8)]'
-                      : 'bg-[#0A0B1E] border-4 border-black'
+                      ? 'w-6 h-6 rounded-full bg-[#050D0A] border border-[#00FF66] shadow-[0_0_12px_rgba(0,255,102,0.6)]'
+                      : 'w-6 h-6 rounded-full bg-[#0A0B1E] border-4 border-black'
                   }`}>
-                    <div className={`w-2.5 h-2.5 rounded-full ${
-                      isGotham ? 'bg-[#E50922]' : isPanther ? 'bg-[#00E5FF]' : isLantern ? 'bg-[#00FF66]' : 'bg-[#FF375F]'
-                    } animate-pulse`}></div>
+                    <div className={`w-2 h-2 ${
+                      isGotham ? 'rounded-full bg-[#E50922] animate-pulse' : isPanther ? 'bg-[#00E5FF]' : isLantern ? 'rounded-full bg-[#00FF66]' : 'rounded-full bg-[#FF375F] animate-pulse'
+                    }`}></div>
                   </div>
 
                   {/* Empty Spacer Column for Desktop */}
@@ -448,22 +487,22 @@ const ExperienceWeb: React.FC = () => {
           </div>
         </div>
 
-        {/* Footer badge */}
+        {/* Footer attribution line */}
         <div className="mt-16 text-center">
-          <div className={`inline-flex items-center gap-3 px-5 py-2 rounded-xl backdrop-blur-sm ${
+          <div className={`inline-flex items-center gap-3 px-5 py-2 backdrop-blur-sm ${
             isGotham
               ? 'bg-[#100D12]/95 border border-[#38202A] text-[#A7A0A4] rounded-sm'
               : isPanther
-              ? 'bg-[#0e0f18]/80 border border-[#7B2CFF]/40 shadow-[0_0_15px_rgba(123,44,255,0.2)] text-[#A9B3C1]'
+              ? 'border-b border-[#7B2CFF]/40 text-[#A9B3C1]'
               : isLantern
-              ? 'bg-[#050D0A]/80 border border-[#00FF66]/40 shadow-[0_0_15px_rgba(0,255,102,0.15)] text-[#7CFFB2]'
-              : 'bg-black/40 border-2 border-white/10 text-[#F5F5F5]/70'
+              ? 'border-b border-[#00FF66]/35 text-[#A5B8AC]'
+              : 'rounded-xl bg-black/40 border-2 border-white/10 text-[#F5F5F5]/70'
           }`}>
             <span className={isGotham ? 'text-[#E50922] font-bold' : isPanther ? 'text-[#00E5FF] font-bold' : isLantern ? 'text-[#00FF66] font-bold' : 'text-[#FF375F] font-bold'}>
               {isGotham ? '▸' : isPanther ? '◆' : isLantern ? '◈' : '›'}
             </span>
-            <span className={isGotham ? 'font-mono text-xs uppercase tracking-wider text-[#F5F1F2]' : isPanther ? 'font-orbitron text-xs uppercase tracking-wider text-[#F5F5F5]' : isLantern ? 'font-orbitron text-xs uppercase tracking-wider text-[#F5FFF8]' : 'font-comic text-base tracking-wide'}>
-              {isGotham ? 'WAYNE ENTERPRISES // CLASSIFIED FIELD DEPLOYMENT LOG' : isPanther ? 'Wakanda Design Group // Vibranium Verified Service Record' : isLantern ? 'Sector 2814 Guardian // Verified Interstellar Record' : 'Dimension-hopping across production codebases'}
+            <span className={isGotham ? 'font-mono text-xs uppercase tracking-wider text-[#F5F1F2]' : isPanther ? 'font-mono text-xs uppercase tracking-[0.2em] text-[#A9B3C1]' : isLantern ? 'font-mono text-xs uppercase tracking-[0.2em] text-[#A5B8AC]' : 'font-comic text-base tracking-wide'}>
+              {isGotham ? 'WAYNE ENTERPRISES // CLASSIFIED FIELD DEPLOYMENT LOG' : isPanther ? 'Wakanda Design Group · Vibranium Deployment Log' : isLantern ? 'Sector 2814 · Corps Mission Archive' : 'Dimension-hopping across production codebases'}
             </span>
           </div>
         </div>

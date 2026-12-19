@@ -8,20 +8,29 @@ const EducationWeb: React.FC = () => {
   const isLantern = theme === 'green-lantern';
   const isPanther = theme === 'black-panther';
 
+  const handleCardPointerMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <section 
       id="education" 
       className={`py-24 px-6 md:px-12 relative overflow-hidden transition-colors duration-400 ${
-        isGotham ? 'bg-[#0A080B]' : isPanther ? 'bg-[#08090D] wakanda-grid' : isLantern ? 'bg-[#050D0A] construct-grid' : 'bg-[#0A0B1E]'
+        isGotham ? 'bg-[#0A080B]' : isPanther ? 'bp-section-primary bp-wakanda-lattice' : isLantern ? 'gl-section-primary' : 'bg-[#0A0B1E]'
       }`}
     >
+      {/* Seamless top section transition hairline */}
+      {isPanther && <div aria-hidden="true" className="bp-divider-top absolute top-0 left-0 right-0 h-px"></div>}
+      {isLantern && <div aria-hidden="true" className="gl-divider-top absolute top-0 left-0 right-0 h-px"></div>}
       {/* Background radial glow */}
       {isGotham ? (
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_50%,_rgba(229,9,34,0.07)_0%,_rgba(118,0,15,0.04)_45%,_transparent_70%)] pointer-events-none"></div>
       ) : isPanther ? (
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_50%,_rgba(123,44,255,0.08)_0%,_rgba(0,229,255,0.04)_50%,_transparent_70%)] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(ellipse_65%_55%_at_50%_50%,_rgba(123,44,255,0.1)_0%,_rgba(76,29,149,0.07)_38%,_rgba(0,229,255,0.04)_62%,_transparent_80%)] pointer-events-none"></div>
       ) : isLantern ? (
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_50%,_rgba(0,255,102,0.06)_0%,_transparent_70%)] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(ellipse_65%_55%_at_50%_50%,_rgba(0,255,102,0.08)_0%,_rgba(0,143,76,0.05)_45%,_transparent_78%)] pointer-events-none"></div>
       ) : (
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_50%,_rgba(42,127,255,0.05)_0%,_transparent_70%)] pointer-events-none"></div>
       )}
@@ -44,32 +53,28 @@ const EducationWeb: React.FC = () => {
           </div>
         ) : isPanther ? (
           <div className="mb-20 text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#0e0f18] border border-[#7B2CFF]/50 shadow-[0_0_12px_rgba(123,44,255,0.25)] mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF] animate-pulse"></span>
-              <span className="font-orbitron text-xs text-[#00E5FF] uppercase tracking-[0.25em]">
-                Birnin Zana Academy Archives
-              </span>
-            </div>
-            <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5F5F5] uppercase tracking-wider font-extrabold vibranium-text-glow">
-              Academic Timeline
+            <p className="font-mono text-xs text-[#00E5FF] uppercase tracking-[0.28em] mb-3">
+              Birnin Zana Academy Archives
+            </p>
+            <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5F5F5] uppercase tracking-wider font-extrabold">
+              Academic <span className="text-[#9A5CFF] drop-shadow-[0_0_20px_rgba(123,44,255,0.4)]">Timeline</span>
             </h3>
-            <p className="font-rajdhani text-[#A9B3C1] text-xl font-bold mt-2 tracking-wide">
-              Foundations of Computer Science & Algorithmic Excellence
+            <div className="w-24 h-px bg-gradient-to-r from-transparent via-[#7B2CFF] to-[#00E5FF] mx-auto mt-4"></div>
+            <p className="font-rajdhani text-[#A7A5B5] text-xl font-semibold mt-3 tracking-wide">
+              Foundations of Computer Science &amp; Algorithmic Excellence
             </p>
           </div>
         ) : isLantern ? (
           <div className="mb-20 text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-md bg-[#05140d] border border-[#00FF66]/50 shadow-[0_0_12px_rgba(0,255,102,0.2)] mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00FF66] animate-pulse"></span>
-              <span className="font-orbitron text-xs text-[#00FF66] uppercase tracking-[0.25em]">
-                Oa Academy Archives
-              </span>
-            </div>
-            <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5FFF8] uppercase tracking-wider font-extrabold emerald-text-glow">
-              Academic Timeline
+            <p className="font-mono text-xs text-[#00FF66] uppercase tracking-[0.28em] mb-3">
+              Oa Academy Archives
+            </p>
+            <h3 className="font-orbitron text-4xl sm:text-5xl md:text-6xl text-[#F5FFF8] uppercase tracking-wider font-extrabold">
+              Academic <span className="text-[#00FF66] emerald-text-glow">Timeline</span>
             </h3>
-            <p className="font-rajdhani text-[#7CFFB2] text-xl font-bold mt-2 tracking-wide">
-              Foundations of Computer Science & Algorithmic Willpower
+            <div className="w-24 h-px bg-gradient-to-r from-transparent via-[#00FF66] to-transparent mx-auto mt-4"></div>
+            <p className="font-rajdhani text-[#A5B8AC] text-xl font-semibold mt-3 tracking-wide">
+              Foundations of Computer Science &amp; Algorithmic Willpower
             </p>
           </div>
         ) : (
@@ -85,9 +90,9 @@ const EducationWeb: React.FC = () => {
               isGotham
                 ? 'w-px h-full bg-gradient-to-b from-[#E50922] via-[#76000F] to-transparent'
                 : isPanther
-                ? 'w-1 h-full bg-gradient-to-b from-[#7B2CFF] via-[#00E5FF] to-transparent opacity-40 shadow-[0_0_8px_#7B2CFF]'
+                ? 'w-[2px] h-full bp-vibranium-beam'
                 : isLantern
-                ? 'w-1 h-full bg-gradient-to-b from-[#00FF66] via-[#7CFFB2] to-transparent opacity-30 shadow-[0_0_8px_#00FF66]'
+                ? 'w-[2px] h-full gl-energy-beam'
                 : 'w-1 h-full bg-gradient-to-b from-[#FF375F] via-[#2A7FFF] to-transparent opacity-20'
             }`}
           ></div>
@@ -130,84 +135,79 @@ const EducationWeb: React.FC = () => {
                       </div>
                     </div>
                   ) : isPanther ? (
-                    /* Black Panther Education Card */
-                    <div className="relative bg-[#0e0f18]/90 border border-[#7B2CFF]/40 p-8 rounded-2xl shadow-[0_0_20px_rgba(123,44,255,0.12)] group-hover:border-[#00E5FF] group-hover:shadow-[0_0_35px_rgba(123,44,255,0.4)] transition-all duration-300 hover:-translate-y-2 backdrop-blur-sm cursor-default overflow-hidden">
-                      {/* Top Wakandan Chevron Trim */}
-                      <div className="absolute top-0 left-0 w-full h-1 wakanda-chevron-strip opacity-70"></div>
+                    /* Black Panther Education Card — connector sits outside clipped frame */
+                    <div className="relative group/card">
+                      <div className="bp-chamfer-frame hover:-translate-y-1">
+                        <div onMouseMove={handleCardPointerMove} className="bp-chamfer-inner p-8">
+                          <p className="font-mono text-[10px] text-[#00E5FF] uppercase tracking-[0.22em] mb-3">
+                            Birnin Zana Academic Registry
+                          </p>
 
-                      {/* Geometric Corner Accents */}
-                      <div className="absolute top-0 right-0 w-6 h-6 pointer-events-none">
-                        <div className="absolute top-0 right-0 w-full h-0.5 bg-[#7B2CFF]"></div>
-                        <div className="absolute top-0 right-0 h-full w-0.5 bg-[#00E5FF]"></div>
-                      </div>
-                      <div className="absolute bottom-0 left-0 w-6 h-6 pointer-events-none">
-                        <div className="absolute bottom-0 left-0 w-full h-0.5 bg-[#00E5FF]/60"></div>
-                        <div className="absolute bottom-0 left-0 h-full w-0.5 bg-[#7B2CFF]/60"></div>
-                      </div>
+                          <h4 className="font-orbitron text-2xl md:text-3xl font-bold text-[#F5F5F5] mb-2 group-hover:text-[#00E5FF] transition-colors duration-300">
+                            {edu.degree}
+                          </h4>
+                          <p className="font-rajdhani text-2xl font-bold text-[#A9B3C1] mb-4">
+                            {edu.institution}
+                          </p>
+                          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.16em] tabular-nums">
+                            <span className="text-[#F5F5F5]">{edu.period}</span>
+                            <span className="text-[#7B2CFF]">·</span>
+                            <span className="text-[#00E5FF] font-semibold">GPA {edu.gpa}</span>
+                          </div>
 
-                      <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#7B2CFF]/20 border border-[#7B2CFF]/40 text-[#00E5FF] text-[10px] font-mono uppercase tracking-widest mb-3">
-                        <span>BIRNIN ZANA ACADEMIC REGISTRY</span>
-                      </div>
-
-                      <h4 className="font-orbitron text-2xl md:text-3xl font-bold text-[#7B2CFF] mb-2 group-hover:text-[#00E5FF] transition-colors duration-300">
-                        {edu.degree}
-                      </h4>
-                      <p className="font-rajdhani text-2xl font-bold text-[#F5F5F5] mb-3">
-                        {edu.institution}
-                      </p>
-                      <p className="text-[#F5F5F5] font-orbitron font-bold tracking-wider uppercase text-xs bg-[#7B2CFF] inline-block px-3 py-1 rounded-md shadow-[0_0_10px_rgba(123,44,255,0.5)] border border-[#00E5FF]/40">
-                        {edu.period}
-                      </p>
-                      
-                      <div className="mt-4 text-[#A9B3C1] font-rajdhani text-base font-semibold">
-                        Cumulative Performance: <span className="text-[#00E5FF] font-bold">GPA {edu.gpa}</span>
+                          <div className="mt-5 pt-3 border-t border-[#7B2CFF]/25 flex items-center justify-between text-[10px] font-mono text-[#A7A5B5]/80 uppercase tracking-[0.2em]">
+                            <span>Vibranium Registry</span>
+                            <span className="text-[#00E5FF]">Honors Distinction</span>
+                          </div>
+                        </div>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-[#7B2CFF]/15 flex items-center justify-between text-[10px] font-mono text-[#A9B3C1]/60 uppercase tracking-widest">
-                        <span>BAST BLESSING EMBLEM</span>
-                        <span className="text-[#00E5FF]">HONORS DISTINCTION</span>
-                      </div>
-
-                      {/* Visual Connector Dot */}
-                      <div className="absolute top-1/2 -right-[3.75rem] w-6 h-6 bg-[#08090D] border-2 border-[#7B2CFF] rounded-full hidden md:flex items-center justify-center z-10 transition-transform duration-300 group-hover:scale-125 shadow-[0_0_10px_#7B2CFF]">
-                        <div className="w-2 h-2 bg-[#00E5FF] rounded-full animate-ping"></div>
+                      {/* Unclipped Diamond Vibranium Node */}
+                      <div
+                        className="absolute top-1/2 -right-[2.15rem] -translate-y-1/2 w-5 h-5 bg-[#08090D] border-2 border-[#7B2CFF] rotate-45 hidden md:flex items-center justify-center z-20 transition-all duration-300 group-hover:scale-125 group-hover:border-[#00E5FF] shadow-[0_0_12px_rgba(123,44,255,0.65)]"
+                        aria-hidden="true"
+                      >
+                        <div className="w-1.5 h-1.5 bg-[#00E5FF]"></div>
                       </div>
                     </div>
                   ) : isLantern ? (
-                    /* Green Lantern Education Card */
-                    <div className="relative bg-[#071912]/90 border border-[#00FF66]/40 p-8 rounded-2xl shadow-[0_0_20px_rgba(0,255,102,0.12)] group-hover:border-[#00FF66] group-hover:shadow-[0_0_35px_rgba(0,255,102,0.35)] transition-all duration-300 hover:-translate-y-2 backdrop-blur-sm cursor-default overflow-hidden">
-                      {/* Geometric Corner Accents */}
-                      <div className="absolute top-0 right-0 w-6 h-6 pointer-events-none">
-                        <div className="absolute top-0 right-0 w-full h-0.5 bg-[#00FF66]"></div>
-                        <div className="absolute top-0 right-0 h-full w-0.5 bg-[#00FF66]"></div>
+                    /* Green Lantern Education Card — connector sits outside clipped frame */
+                    <div className="relative group/card">
+                      <div onMouseMove={handleCardPointerMove} className="gl-construct-card gl-border-trace p-8 hover:-translate-y-1">
+                        {/* Hairline Corner Brackets */}
+                        <span className="absolute top-0 right-0 w-5 h-px bg-[#00FF66]/70 pointer-events-none" aria-hidden="true"></span>
+                        <span className="absolute top-0 right-0 h-5 w-px bg-[#00FF66]/70 pointer-events-none" aria-hidden="true"></span>
+                        <span className="absolute bottom-0 left-0 w-5 h-px bg-[#7CFFB2]/50 pointer-events-none" aria-hidden="true"></span>
+                        <span className="absolute bottom-0 left-0 h-5 w-px bg-[#7CFFB2]/50 pointer-events-none" aria-hidden="true"></span>
+
+                        <p className="font-mono text-[10px] text-[#7CFFB2] uppercase tracking-[0.22em] mb-3">
+                          Oa Citadel Scientific Archives
+                        </p>
+
+                        <h4 className="font-orbitron text-2xl md:text-3xl font-bold text-[#F5FFF8] mb-2 group-hover:text-[#00FF66] transition-colors duration-300">
+                          {edu.degree}
+                        </h4>
+                        <p className="font-rajdhani text-2xl font-bold text-[#A5B8AC] mb-4">
+                          {edu.institution}
+                        </p>
+                        <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.16em] tabular-nums">
+                          <span className="text-[#F5FFF8]">{edu.period}</span>
+                          <span className="text-[#008F4C]">·</span>
+                          <span className="text-[#00FF66] font-semibold">GPA {edu.gpa}</span>
+                        </div>
+
+                        <div className="mt-5 pt-3 border-t border-[#00FF66]/20 flex items-center justify-between text-[10px] font-mono text-[#A5B8AC]/80 uppercase tracking-[0.2em]">
+                          <span>Willpower &amp; Logic Core</span>
+                          <span className="text-[#00FF66]">Corps Commendation</span>
+                        </div>
                       </div>
 
-                      <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#00FF66]/15 border border-[#00FF66]/40 text-[#7CFFB2] text-[10px] font-mono uppercase tracking-widest mb-3">
-                        <span>OA CITADEL SCIENTIFIC ARCHIVES</span>
-                      </div>
-
-                      <h4 className="font-orbitron text-2xl md:text-3xl font-bold text-[#00FF66] mb-2 group-hover:text-[#7CFFB2] transition-colors duration-300">
-                        {edu.degree}
-                      </h4>
-                      <p className="font-rajdhani text-2xl font-bold text-[#F5FFF8] mb-3">
-                        {edu.institution}
-                      </p>
-                      <p className="text-[#050D0A] font-orbitron font-bold tracking-wider uppercase text-xs bg-[#00FF66] inline-block px-3 py-1 rounded-md shadow-[0_0_10px_rgba(0,255,102,0.4)]">
-                        {edu.period}
-                      </p>
-                      
-                      <div className="mt-4 text-[#7CFFB2] font-rajdhani text-base font-semibold">
-                        Cumulative Performance: <span className="text-[#00FF66] font-bold">GPA {edu.gpa}</span>
-                      </div>
-
-                      <div className="mt-4 pt-3 border-t border-[#00FF66]/15 flex items-center justify-between text-[10px] font-mono text-[#7CFFB2]/60 uppercase tracking-widest">
-                        <span>WILLPOWER & LOGIC CORE</span>
-                        <span className="text-[#00FF66]">CORPS COMMENDATION</span>
-                      </div>
-
-                      {/* Visual Connector Dot */}
-                      <div className="absolute top-1/2 -right-[3.75rem] w-6 h-6 bg-[#050D0A] border-2 border-[#00FF66] rounded-full hidden md:flex items-center justify-center z-10 transition-transform duration-300 group-hover:scale-125 shadow-[0_0_10px_#00FF66]">
-                        <div className="w-2 h-2 bg-[#00FF66] rounded-full animate-ping"></div>
+                      {/* Unclipped Emerald Energy Node */}
+                      <div
+                        className="absolute top-1/2 -right-[2.15rem] -translate-y-1/2 w-5 h-5 bg-[#050D0A] border-2 border-[#00FF66] rounded-full hidden md:flex items-center justify-center z-20 transition-all duration-300 group-hover:scale-125 shadow-[0_0_14px_rgba(0,255,102,0.7)]"
+                        aria-hidden="true"
+                      >
+                        <div className="w-2 h-2 bg-[#7CFFB2] rounded-full"></div>
                       </div>
                     </div>
                   ) : (
@@ -253,17 +253,26 @@ const EducationWeb: React.FC = () => {
                       CORE COURSEWORK // AUTHORIZED MODULES
                     </p>
                   )}
-                  <div className="flex flex-wrap gap-3 justify-center md:justify-start">
+                  {(isPanther || isLantern) && (
+                    <p
+                      className={`font-mono text-[11px] uppercase tracking-[0.22em] mb-3.5 text-center md:text-left ${
+                        isPanther ? 'text-[#A7A5B5]/85' : 'text-[#A5B8AC]/85'
+                      }`}
+                    >
+                      Core Coursework
+                    </p>
+                  )}
+                  <div className="flex flex-wrap gap-2.5 justify-center md:justify-start">
                     {edu.coursework.map((course, i) => (
                       <div
                         key={i}
-                        className={`px-4 py-2 transition-all duration-300 cursor-default ${
+                        className={`px-3.5 py-2 transition-all duration-200 cursor-default ${
                           isGotham
                             ? 'rounded-sm bg-[#100D12] border border-[#38202A] font-gotham-body text-sm font-medium text-[#A7A0A4] hover:border-[#E50922] hover:text-[#F5F1F2]'
                             : isPanther
-                            ? 'rounded-lg font-rajdhani text-sm font-semibold transform hover:scale-105 bg-[#0e0f18] border border-[#7B2CFF]/30 text-[#A9B3C1] hover:border-[#00E5FF] hover:text-[#00E5FF] hover:shadow-[0_0_12px_rgba(0,229,255,0.3)]'
+                            ? 'bg-[#11101B]/95 border border-[#7B2CFF]/35 font-rajdhani text-sm font-semibold text-[#F5F5F5]/90 hover:border-[#00E5FF]/80 hover:text-[#00E5FF] [clip-path:polygon(8px_0,100%_0,100%_calc(100%-8px),calc(100%-8px)_100%,0_100%,0_8px)]'
                             : isLantern
-                            ? 'rounded-lg font-rajdhani text-sm font-semibold transform hover:scale-105 bg-[#05140d] border border-[#00FF66]/30 text-[#F5FFF8]/80 hover:border-[#00FF66] hover:text-[#00FF66] hover:shadow-[0_0_12px_rgba(0,255,102,0.25)]'
+                            ? 'bg-[#0A1912]/95 border border-[#00FF66]/25 font-rajdhani text-sm font-semibold text-[#F5FFF8]/90 hover:border-[#00FF66]/75 hover:text-[#00FF66] [clip-path:polygon(7px_0,100%_0,100%_calc(100%-7px),calc(100%-7px)_100%,0_100%,0_7px)]'
                             : 'rounded-lg font-rajdhani text-sm font-semibold transform hover:scale-105 bg-black/60 border-2 border-black text-[#F5F5F5] hover:border-[#FF375F] hover:text-[#FFDE00] shadow-[3px_3px_0px_0px_#2A7FFF]'
                         }`}
                       >

@@ -16,13 +16,23 @@ const BackgroundWeb: React.FC<BackgroundWebProps> = ({ scroll }) => {
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [scrollY, setScrollY] = useState(0);
   const [glitch, setGlitch] = useState(false);
+  const [enablePointerGlow, setEnablePointerGlow] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setEnablePointerGlow(finePointer && !reducedMotion);
+    }
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
+      if (!enablePointerGlow) return;
       setCursorPos({ x: e.clientX, y: e.clientY });
       setOffset({
-        x: (e.clientX / window.innerWidth - 0.5) * 40,
-        y: (e.clientY / window.innerHeight - 0.5) * 40,
+        x: (e.clientX / window.innerWidth - 0.5) * 32,
+        y: (e.clientY / window.innerHeight - 0.5) * 32,
       });
     };
 
@@ -57,7 +67,7 @@ const BackgroundWeb: React.FC<BackgroundWebProps> = ({ scroll }) => {
       window.removeEventListener('scroll', handleWindowScroll);
       clearInterval(glitchInterval);
     };
-  }, [scroll, isLantern, isPanther, isGotham]);
+  }, [scroll, isLantern, isPanther, isGotham, enablePointerGlow]);
 
   // Spider-Man Multiverse Shards
   const spiderShards = useMemo(() => {
@@ -74,21 +84,24 @@ const BackgroundWeb: React.FC<BackgroundWebProps> = ({ scroll }) => {
     }));
   }, []);
 
-  // Green Lantern Hard-Light Construct Shards & Star Polygons
-  const lanternShards = useMemo(() => {
-    return Array.from({ length: 14 }).map((_, i) => ({
+  // Green Lantern Cosmic Concentric Orbital Rings (distinct from angular BP)
+  const lanternOrbits = useMemo(() => {
+    return [
+      { size: 460, top: 14, left: 68, dashed: true, opacity: 0.14 },
+      { size: 700, top: 48, left: 16, dashed: false, opacity: 0.08 },
+      { size: 920, top: 72, left: 78, dashed: true, opacity: 0.09 },
+    ];
+  }, []);
+
+  // Deterministic Distant Cosmic Stars for Green Lantern
+  const cosmicStars = useMemo(() => {
+    return Array.from({ length: 34 }).map((_, i) => ({
       id: i,
-      width: Math.random() * 220 + 80,
-      height: Math.random() * 220 + 80,
-      top: Math.random() * 100,
-      left: Math.random() * 100,
-      rotate: Math.random() * 360,
-      speed: Math.random() * 0.08 + 0.03,
-      // Emerald constructs with hard-light facets
-      color: i % 3 === 0 ? 'rgba(0, 255, 102, 0.07)' : i % 3 === 1 ? 'rgba(0, 143, 76, 0.08)' : 'rgba(124, 255, 178, 0.05)',
-      clipPath: i % 2 === 0
-        ? 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' // Hexagon
-        : 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)' // Diamond
+      top: (i * 17.3 + 5) % 98,
+      left: (i * 29.7 + 7) % 98,
+      size: i % 5 === 0 ? 2.5 : i % 3 === 0 ? 1.8 : 1.2,
+      color: i % 4 === 0 ? '#7CFFB2' : i % 2 === 0 ? '#00FF66' : '#F5FFF8',
+      opacity: i % 5 === 0 ? 0.55 : 0.25 + (i % 3) * 0.08,
     }));
   }, []);
 
@@ -196,26 +209,27 @@ const BackgroundWeb: React.FC<BackgroundWebProps> = ({ scroll }) => {
     /* ================= BLACK PANTHER / WAKANDA VIBRANIUM BACKGROUND ================= */
     return (
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#08090D] transition-colors duration-400">
-        {/* 1. LAYER: Vibranium Kinetic Energy Aurora Gradient */}
+        {/* 1. LAYER: Vibranium Layered Purple & Cyan Aurora */}
         <div 
-          className="absolute inset-0 opacity-60"
+          className="absolute inset-0 opacity-70"
           style={{
             background: `
-              radial-gradient(1000px circle at 50% ${25 + (scrollY * 0.02)}%, rgba(123, 44, 255, 0.18), transparent 70%),
-              radial-gradient(700px circle at 80% ${60 + (scrollY * 0.01)}%, rgba(0, 229, 255, 0.08), transparent 60%)
+              radial-gradient(1000px circle at 52% ${24 + (scrollY * 0.015)}%, rgba(123, 44, 255, 0.16), rgba(76, 29, 149, 0.12) 42%, transparent 72%),
+              radial-gradient(720px circle at 82% ${62 + (scrollY * 0.01)}%, rgba(0, 229, 255, 0.08), transparent 62%),
+              radial-gradient(640px circle at 18% 78%, rgba(76, 29, 149, 0.14), transparent 65%)
             `,
           }}
         ></div>
 
-        {/* 2. LAYER: Wakandan Geometric Weave & Triangular Lattice Grid */}
+        {/* 2. LAYER: Wakandan Geometric Diamond/Chevron Lattice */}
         <div 
-          className="absolute inset-0 opacity-35 wakanda-grid"
+          className="absolute inset-0 opacity-45 bp-wakanda-lattice"
           style={{
-            transform: `translate(${offset.x * 0.12}px, ${offset.y * 0.12}px)`,
+            transform: `translate(${offset.x * 0.1}px, ${offset.y * 0.1}px)`,
           }}
         ></div>
 
-        {/* 3. LAYER: Floating Vibranium Shards & Kinetic Teeth */}
+        {/* 3. LAYER: Subtle Floating Vibranium Shards */}
         {pantherShards.map((shard) => (
           <div
             key={shard.id}
@@ -227,48 +241,47 @@ const BackgroundWeb: React.FC<BackgroundWebProps> = ({ scroll }) => {
               left: `${shard.left}%`,
               backgroundColor: shard.color,
               clipPath: shard.clipPath,
-              transform: `translate(${offset.x * shard.speed}px, ${offset.y * shard.speed + (scrollY * shard.speed * -0.4)}px) rotate(${shard.rotate + (scrollY * 0.015)}deg)`,
-              border: '1px solid rgba(123, 44, 255, 0.22)',
-              boxShadow: '0 0 15px rgba(123, 44, 255, 0.08)',
-              backdropFilter: 'blur(1px)',
+              transform: `translate(${offset.x * shard.speed}px, ${offset.y * shard.speed + (scrollY * shard.speed * -0.35)}px) rotate(${shard.rotate + (scrollY * 0.012)}deg)`,
+              border: '1px solid rgba(123, 44, 255, 0.16)',
             }}
           />
         ))}
 
-        {/* 4. LAYER: Kinetic Nano-Quanta & Kimoyo Energy Beads */}
+        {/* 4. LAYER: Restrained Kinetic Quanta Particles */}
         <div className="absolute inset-0">
-          {Array.from({ length: 24 }).map((_, i) => (
+          {Array.from({ length: 18 }).map((_, i) => (
             <div
               key={i}
-              className="absolute rounded-full"
+              className="absolute rounded-full bp-kinetic-breathe"
               style={{
-                width: `${(i % 3) + 2}px`,
-                height: `${(i % 3) + 2}px`,
-                top: `${(i * 17) % 100}%`,
+                width: `${(i % 2) + 2}px`,
+                height: `${(i % 2) + 2}px`,
+                top: `${(i * 19) % 100}%`,
                 left: `${(i * 31) % 100}%`,
-                backgroundColor: i % 2 === 0 ? '#7B2CFF' : '#00E5FF',
-                opacity: 0.35 + (i % 5) * 0.1,
-                boxShadow: i % 2 === 0 ? '0 0 8px #7B2CFF' : '0 0 10px #00E5FF',
-                transform: `translateY(${Math.sin((scrollY + i * 85) * 0.01) * 16}px)`,
+                backgroundColor: i % 3 === 0 ? '#00E5FF' : i % 2 === 0 ? '#7B2CFF' : '#A9B3C1',
+                opacity: 0.35 + (i % 4) * 0.08,
+                animationDelay: `${(i * 0.35) % 4}s`,
               }}
             />
           ))}
         </div>
 
-        {/* 5. LAYER: Interactive Kinetic Pulse Glow at Cursor */}
-        <div 
-          className="absolute inset-0 z-10"
-          style={{
-            background: `
-              radial-gradient(750px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(123, 44, 255, 0.12), transparent 75%),
-              radial-gradient(350px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(0, 229, 255, 0.15), transparent 60%)
-            `,
-            mixBlendMode: 'plus-lighter'
-          }}
-        ></div>
+        {/* 5. LAYER: Interactive Kinetic Pulse Glow at Cursor (fine pointers only) */}
+        {enablePointerGlow && (
+          <div 
+            className="absolute inset-0 z-10"
+            style={{
+              background: `
+                radial-gradient(620px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(123, 44, 255, 0.09), transparent 72%),
+                radial-gradient(280px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(0, 229, 255, 0.07), transparent 60%)
+              `,
+              mixBlendMode: 'plus-lighter'
+            }}
+          ></div>
+        )}
 
-        {/* 6. LAYER: Metallic Vignette Border */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_transparent_25%,_rgba(8,9,13,0.9)_100%)]"></div>
+        {/* 6. LAYER: Deep Vignette Framing */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_transparent_24%,_rgba(8,9,13,0.92)_100%)]"></div>
       </div>
     );
   }
@@ -277,81 +290,90 @@ const BackgroundWeb: React.FC<BackgroundWebProps> = ({ scroll }) => {
     /* ================= GREEN LANTERN COSMIC BACKGROUND ================= */
     return (
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#050D0A] transition-colors duration-400">
-        {/* 1. LAYER: Deep Cosmic Energy Aurora Gradient */}
+        {/* 1. LAYER: Deep Emerald Cosmic Aurora */}
         <div 
-          className="absolute inset-0 opacity-60"
+          className="absolute inset-0 opacity-80"
           style={{
-            background: `radial-gradient(1200px circle at 50% ${30 + (scrollY * 0.02)}%, rgba(0, 143, 76, 0.18), transparent 70%)`,
-          }}
-        ></div>
-
-        {/* 2. LAYER: Coordinate Interstellar Grid */}
-        <div 
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(0, 255, 102, 0.07) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(0, 255, 102, 0.07) 1px, transparent 1px)
+            background: `
+              radial-gradient(1050px circle at 52% ${24 + (scrollY * 0.014)}%, rgba(0, 143, 76, 0.22), transparent 68%),
+              radial-gradient(720px circle at 80% 62%, rgba(0, 255, 102, 0.09), transparent 60%),
+              radial-gradient(600px circle at 18% 82%, rgba(0, 143, 76, 0.14), transparent 64%)
             `,
-            backgroundSize: '64px 64px',
-            transform: `translate(${offset.x * 0.15}px, ${offset.y * 0.15}px)`,
           }}
         ></div>
 
-        {/* 3. LAYER: Hard-Light Emerald Construct Polygons */}
-        {lanternShards.map((shard) => (
-          <div
-            key={shard.id}
-            className="absolute transition-transform duration-300"
-            style={{
-              width: `${shard.width}px`,
-              height: `${shard.height}px`,
-              top: `${shard.top}%`,
-              left: `${shard.left}%`,
-              backgroundColor: shard.color,
-              clipPath: shard.clipPath,
-              transform: `translate(${offset.x * shard.speed}px, ${offset.y * shard.speed + (scrollY * shard.speed * -0.4)}px) rotate(${shard.rotate + (scrollY * 0.01)}deg)`,
-              border: '1px solid rgba(0, 255, 102, 0.18)',
-              boxShadow: '0 0 15px rgba(0, 255, 102, 0.05)',
-              backdropFilter: 'blur(1px)',
-            }}
-          />
-        ))}
-
-        {/* 4. LAYER: Cosmic Emerald Dust / Quanta Particles */}
-        <div className="absolute inset-0">
-          {Array.from({ length: 24 }).map((_, i) => (
+        {/* 2. LAYER: Subtle Circular Energy Paths (distinct from Black Panther angular lattice) */}
+        <div className="absolute inset-0 overflow-hidden">
+          {lanternOrbits.map((ring, idx) => (
             <div
-              key={i}
-              className="absolute rounded-full"
+              key={idx}
+              className="absolute rounded-full -translate-x-1/2 -translate-y-1/2"
               style={{
-                width: `${(i % 3) + 2}px`,
-                height: `${(i % 3) + 2}px`,
-                top: `${(i * 19) % 100}%`,
-                left: `${(i * 29) % 100}%`,
-                backgroundColor: i % 2 === 0 ? '#00FF66' : '#7CFFB2',
-                opacity: 0.3 + (i % 5) * 0.1,
-                boxShadow: i % 2 === 0 ? '0 0 8px #00FF66' : '0 0 10px #7CFFB2',
-                transform: `translateY(${Math.sin((scrollY + i * 80) * 0.01) * 15}px)`,
+                width: `${ring.size}px`,
+                height: `${ring.size}px`,
+                top: `${ring.top}%`,
+                left: `${ring.left}%`,
+                border: `1px ${ring.dashed ? 'dashed' : 'solid'} rgba(0, 255, 102, ${ring.opacity})`,
+                transform: `translate(calc(-50% + ${offset.x * 0.08 * (idx + 1)}px), calc(-50% + ${offset.y * 0.08 * (idx + 1)}px))`,
               }}
             />
           ))}
         </div>
 
-        {/* 5. LAYER: Interactive Emerald Power-Ring Energy Glow at Cursor */}
-        <div 
-          className="absolute inset-0 z-10"
-          style={{
-            background: `
-              radial-gradient(800px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(0, 255, 102, 0.09), transparent 75%),
-              radial-gradient(400px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(124, 255, 178, 0.14), transparent 60%)
-            `,
-            mixBlendMode: 'plus-lighter'
-          }}
-        ></div>
+        {/* 3. LAYER: Subtle Distant Cosmic Stars & Glowing Points */}
+        <div className="absolute inset-0">
+          {cosmicStars.map((star) => (
+            <span
+              key={star.id}
+              className="absolute rounded-full"
+              style={{
+                width: `${star.size}px`,
+                height: `${star.size}px`,
+                top: `${star.top}%`,
+                left: `${star.left}%`,
+                backgroundColor: star.color,
+                opacity: star.opacity,
+                boxShadow: star.size > 2 ? `0 0 8px ${star.color}` : 'none',
+              }}
+            />
+          ))}
+        </div>
+
+        {/* 4. LAYER: Subtle Drifting Emerald Quanta */}
+        <div className="absolute inset-0">
+          {Array.from({ length: 16 }).map((_, i) => (
+            <div
+              key={i}
+              className="absolute rounded-full gl-core-breathe"
+              style={{
+                width: `${(i % 2) + 2}px`,
+                height: `${(i % 2) + 2}px`,
+                top: `${(i * 19 + 8) % 94}%`,
+                left: `${(i * 29 + 11) % 94}%`,
+                backgroundColor: i % 2 === 0 ? '#00FF66' : '#7CFFB2',
+                opacity: 0.25 + (i % 4) * 0.08,
+                animationDelay: `${(i * 0.4) % 4}s`,
+              }}
+            />
+          ))}
+        </div>
+
+        {/* 5. LAYER: Interactive Emerald Glow at Cursor (fine pointers only) */}
+        {enablePointerGlow && (
+          <div 
+            className="absolute inset-0 z-10"
+            style={{
+              background: `
+                radial-gradient(640px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(0, 255, 102, 0.08), transparent 72%),
+                radial-gradient(280px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(124, 255, 178, 0.1), transparent 60%)
+              `,
+              mixBlendMode: 'plus-lighter'
+            }}
+          ></div>
+        )}
 
         {/* 6. LAYER: Vignette border */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_transparent_20%,_rgba(5,13,10,0.85)_100%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_transparent_22%,_rgba(5,13,10,0.88)_100%)]"></div>
       </div>
     );
   }

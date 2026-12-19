@@ -10,11 +10,20 @@ const Hero: React.FC<HeroProps> = ({ scroll }) => {
   const { theme } = useTheme();
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [allowPointerParallax, setAllowPointerParallax] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setAllowPointerParallax(finePointer && !reducedMotion);
+    }
+  }, []);
+
+  useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      if (!sectionRef.current) return;
+      if (!allowPointerParallax || !sectionRef.current) return;
       const { left, top, width, height } = sectionRef.current.getBoundingClientRect();
       const x = (e.clientX - left) / width - 0.5;
       const y = (e.clientY - top) / height - 0.5;
@@ -47,7 +56,7 @@ const Hero: React.FC<HeroProps> = ({ scroll }) => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [scroll]);
+  }, [scroll, allowPointerParallax]);
 
   const isLantern = theme === 'green-lantern';
   const isPanther = theme === 'black-panther';
@@ -62,6 +71,18 @@ const Hero: React.FC<HeroProps> = ({ scroll }) => {
       delay: (i * 0.27) % 2.4,
       crimson: i % 3 === 0 || i % 7 === 0,
       opacity: i % 3 === 0 ? 0.5 : 0.22,
+    }));
+  }, []);
+
+  const lanternParticles = React.useMemo(() => {
+    return Array.from({ length: 16 }).map((_, i) => ({
+      id: i,
+      left: (i * 6.3 + 4) % 94,
+      top: 18 + ((i * 17) % 68),
+      size: i % 3 === 0 ? 4 : i % 2 === 0 ? 3 : 2,
+      duration: 4.5 + (i % 4) * 1.1,
+      delay: (i * 0.45) % 4,
+      bright: i % 3 === 0,
     }));
   }, []);
 
@@ -132,146 +153,228 @@ const Hero: React.FC<HeroProps> = ({ scroll }) => {
     );
   };
 
-  // Green Lantern Power Ring Construct Generator
+  // Green Lantern Abstract Power-Ring Energy Formation (pure original geometry, no logo/hand)
   const renderLanternConstruct = () => {
     return (
-      <div className="relative w-full h-full flex items-center justify-center animate-ring-pulse">
+      <div className="relative w-full h-full flex items-center justify-center">
+        {/* Outer Low-Opacity Concentric CSS Energy Paths */}
+        <div
+          aria-hidden="true"
+          className="absolute w-[94%] h-[94%] rounded-full border border-[#00FF66]/14 gl-spin-slow"
+          style={{ boxShadow: 'inset 0 0 70px rgba(0, 143, 76, 0.16)' }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute w-[76%] h-[76%] rounded-full border border-dashed border-[#7CFFB2]/22 gl-spin-reverse"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute w-[54%] h-[54%] rounded-full border border-[#00FF66]/26 gl-core-breathe"
+          style={{ boxShadow: '0 0 42px rgba(0, 255, 102, 0.12), inset 0 0 28px rgba(0, 255, 102, 0.08)' }}
+        />
         <svg
-          className="w-full h-full text-[#00FF66] opacity-75"
+          className="relative w-full h-full text-[#00FF66]"
           viewBox="0 0 500 500"
           fill="none"
-          stroke="currentColor"
+          aria-hidden="true"
         >
           <defs>
-            <radialGradient id="ringGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#00FF66" stopOpacity="0.4" />
-              <stop offset="40%" stopColor="#008F4C" stopOpacity="0.15" />
+            <radialGradient id="glCoreAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#7CFFB2" stopOpacity="0.4" />
+              <stop offset="22%" stopColor="#00FF66" stopOpacity="0.2" />
+              <stop offset="52%" stopColor="#008F4C" stopOpacity="0.12" />
               <stop offset="100%" stopColor="transparent" stopOpacity="0" />
             </radialGradient>
-            <filter id="emeraldBlur" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="8" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
           </defs>
 
-          {/* Core Ambient Glow */}
-          <circle cx="250" cy="250" r="220" fill="url(#ringGlow)" />
+          {/* Pulsing Emerald Aura */}
+          <circle cx="250" cy="250" r="228" fill="url(#glCoreAura)" />
 
-          {/* Outer Rotating Energy Construct Ring */}
-          <circle cx="250" cy="250" r="210" strokeWidth="1.5" strokeDasharray="8 12" className="opacity-50" />
-          <circle cx="250" cy="250" r="185" strokeWidth="2" strokeDasharray="30 15 10 15" className="opacity-70 animate-[spin_60s_linear_infinite]" />
-          
-          {/* Hexagonal Construct Shield */}
-          {[0, 60, 120, 180, 240, 300].map((deg) => {
-            const rad = (deg * Math.PI) / 180;
-            const x1 = 250 + 170 * Math.cos(rad);
-            const y1 = 250 + 170 * Math.sin(rad);
-            const radNext = ((deg + 60) * Math.PI) / 180;
-            const x2 = 250 + 170 * Math.cos(radNext);
-            const y2 = 250 + 170 * Math.sin(radNext);
-            return (
-              <line key={`hex-${deg}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#7CFFB2" strokeWidth="1.8" className="opacity-80" />
-            );
-          })}
+          {/* Outer Precision Ring & Coordinate Ticks */}
+          <g className="gl-spin-slow" style={{ transformOrigin: '250px 250px' }}>
+            <circle cx="250" cy="250" r="218" stroke="#00FF66" strokeWidth="1" strokeDasharray="4 16" strokeOpacity="0.42" />
+            <circle cx="250" cy="250" r="196" stroke="#7CFFB2" strokeWidth="1.2" strokeDasharray="62 34 12 34" strokeOpacity="0.48" />
+            {Array.from({ length: 12 }).map((_, i) => {
+              const rad = (i * 30 * Math.PI) / 180;
+              return (
+                <line
+                  key={`tick-${i}`}
+                  x1={250 + 206 * Math.cos(rad)}
+                  y1={250 + 206 * Math.sin(rad)}
+                  x2={250 + (i % 3 === 0 ? 226 : 216) * Math.cos(rad)}
+                  y2={250 + (i % 3 === 0 ? 226 : 216) * Math.sin(rad)}
+                  stroke={i % 3 === 0 ? '#7CFFB2' : '#00FF66'}
+                  strokeWidth={i % 3 === 0 ? '1.6' : '0.9'}
+                  strokeOpacity={i % 3 === 0 ? '0.68' : '0.35'}
+                />
+              );
+            })}
+          </g>
 
-          {/* Interstellar Coordinate Crosshairs */}
-          <line x1="250" y1="20" x2="250" y2="480" strokeWidth="0.8" strokeDasharray="4 6" className="opacity-40" />
-          <line x1="20" y1="250" x2="480" y2="250" strokeWidth="0.8" strokeDasharray="4 6" className="opacity-40" />
+          {/* Counter-Rotating Segmented Geometric Energy Arcs */}
+          <g className="gl-spin-reverse" style={{ transformOrigin: '250px 250px' }}>
+            <circle cx="250" cy="250" r="158" stroke="#00FF66" strokeWidth="2.2" strokeDasharray="88 46 30 46" strokeOpacity="0.58" />
+            <circle cx="250" cy="250" r="132" stroke="#7CFFB2" strokeWidth="1" strokeDasharray="18 14" strokeOpacity="0.42" />
+            <circle cx="250" cy="250" r="106" stroke="#008F4C" strokeWidth="3.5" strokeDasharray="54 28" strokeOpacity="0.52" />
+          </g>
 
-          {/* Concentric Energy Geometry */}
-          <circle cx="250" cy="250" r="130" strokeWidth="2.5" className="opacity-90" filter="url(#emeraldBlur)" />
-          <circle cx="250" cy="250" r="95" strokeWidth="1.5" strokeDasharray="6 8" className="opacity-60" />
+          {/* Inner Geometric Arc Segments */}
+          <g className="gl-orbit-mid" style={{ transformOrigin: '250px 250px' }}>
+            <path d="M 250 166 A 84 84 0 0 1 323 208" stroke="#7CFFB2" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.82" />
+            <path d="M 323 292 A 84 84 0 0 1 250 334" stroke="#00FF66" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.72" />
+            <path d="M 177 292 A 84 84 0 0 1 177 208" stroke="#7CFFB2" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.82" />
+          </g>
 
-          {/* Iconic Green Lantern Central Power Battery Emblem */}
-          <g transform="translate(175, 175) scale(1.25)" filter="url(#emeraldBlur)">
-            {/* Top Battery Bar */}
-            <rect x="25" y="15" width="70" height="8" rx="3" fill="#00FF66" />
-            {/* Bottom Battery Bar */}
-            <rect x="25" y="97" width="70" height="8" rx="3" fill="#00FF66" />
-            {/* Outer Circle */}
-            <circle cx="60" cy="60" r="34" stroke="#00FF66" strokeWidth="8" fill="none" />
-            {/* Inner Core Solid Light */}
-            <circle cx="60" cy="60" r="15" fill="#7CFFB2" />
+          {/* Orbiting Particles Along Circular Energy Paths */}
+          <g className="gl-orbit-fast" style={{ transformOrigin: '250px 250px' }}>
+            <circle cx="250" cy="54" r="3.6" fill="#7CFFB2" />
+            <circle cx="446" cy="250" r="2.8" fill="#00FF66" />
+            <circle cx="250" cy="446" r="3.2" fill="#7CFFB2" />
+            <circle cx="54" cy="250" r="2.4" fill="#00FF66" />
+          </g>
+          <g className="gl-orbit-mid" style={{ transformOrigin: '250px 250px' }}>
+            <circle cx="362" cy="138" r="2.8" fill="#7CFFB2" />
+            <circle cx="138" cy="362" r="2.8" fill="#00FF66" />
+          </g>
+
+          {/* Subtle Axis Guides */}
+          <line x1="250" y1="22" x2="250" y2="478" stroke="#00FF66" strokeWidth="0.6" strokeDasharray="3 10" strokeOpacity="0.22" />
+          <line x1="22" y1="250" x2="478" y2="250" stroke="#00FF66" strokeWidth="0.6" strokeDasharray="3 10" strokeOpacity="0.22" />
+
+          {/* Illuminated Central Energy Point */}
+          <circle cx="250" cy="250" r="56" stroke="#00FF66" strokeWidth="1.2" strokeOpacity="0.45" />
+          <circle cx="250" cy="250" r="34" stroke="#7CFFB2" strokeWidth="2.4" strokeOpacity="0.72" />
+          <g className="gl-core-breathe" style={{ transformOrigin: '250px 250px' }}>
+            <circle cx="250" cy="250" r="18" fill="#00FF66" fillOpacity="0.34" />
+            <circle cx="250" cy="250" r="9.5" fill="#7CFFB2" />
+            <circle cx="250" cy="250" r="4" fill="#F5FFF8" />
           </g>
         </svg>
       </div>
     );
   };
 
-  // Black Panther / Wakanda Vibranium Kinetic Construct Generator
+  // Black Panther / Wakanda Original Geometric Vibranium Core (no mask/character/logo)
   const renderPantherConstruct = () => {
     return (
-      <div className="relative w-full h-full flex items-center justify-center animate-vibranium-pulse">
+      <div className="relative w-full h-full flex items-center justify-center">
+        {/* Layered Symmetrical Diamond & Hex Frames */}
+        <div
+          aria-hidden="true"
+          className="absolute w-[84%] h-[84%] rotate-45 border border-[#7B2CFF]/24 bp-kinetic-breathe"
+          style={{ boxShadow: 'inset 0 0 64px rgba(76, 29, 149, 0.24)' }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute w-[62%] h-[62%] rotate-45 border border-[#00E5FF]/22"
+        />
         <svg
-          className="w-full h-full text-[#7B2CFF] opacity-80"
+          className="relative w-full h-full"
           viewBox="0 0 500 500"
           fill="none"
-          stroke="currentColor"
+          aria-hidden="true"
         >
           <defs>
-            <radialGradient id="vibraniumCoreGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#7B2CFF" stopOpacity="0.45" />
-              <stop offset="35%" stopColor="#5B18D6" stopOpacity="0.2" />
-              <stop offset="70%" stopColor="#00E5FF" stopOpacity="0.08" />
+            <radialGradient id="vibraniumCoreAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#7B2CFF" stopOpacity="0.38" />
+              <stop offset="32%" stopColor="#4C1D95" stopOpacity="0.24" />
+              <stop offset="66%" stopColor="#00E5FF" stopOpacity="0.08" />
               <stop offset="100%" stopColor="transparent" stopOpacity="0" />
             </radialGradient>
-            <filter id="vibraniumBlur" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="7" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
+            <linearGradient id="bpHexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#7B2CFF" stopOpacity="0.82" />
+              <stop offset="50%" stopColor="#A9B3C1" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#00E5FF" stopOpacity="0.78" />
+            </linearGradient>
           </defs>
 
-          {/* Core Ambient Glow */}
-          <circle cx="250" cy="250" r="230" fill="url(#vibraniumCoreGlow)" />
+          {/* Layered Vibranium Core Aura */}
+          <circle cx="250" cy="250" r="230" fill="url(#vibraniumCoreAura)" />
 
-          {/* Outer Geometric Chevron Ring */}
-          <circle cx="250" cy="250" r="215" strokeWidth="1.5" stroke="#7B2CFF" strokeDasharray="6 14" className="opacity-60" />
-          <circle cx="250" cy="250" r="190" strokeWidth="2" stroke="#00E5FF" strokeDasharray="24 16 8 16" className="opacity-70 animate-[spin_80s_linear_infinite]" />
-
-          {/* Wakandan Claw Necklace Triangles Ring */}
-          {Array.from({ length: 16 }).map((_, i) => {
-            const deg = (i * 360) / 16;
-            const rad = (deg * Math.PI) / 180;
-            const x = 250 + 170 * Math.cos(rad);
-            const y = 250 + 170 * Math.sin(rad);
-            return (
-              <polygon
-                key={`claw-${i}`}
-                points={`${x},${y} ${x - 6 * Math.sin(rad)},${y + 6 * Math.cos(rad)} ${x + 18 * Math.cos(rad)},${y + 18 * Math.sin(rad)}`}
-                fill="#7B2CFF"
-                stroke="#00E5FF"
-                strokeWidth="1"
-                className="opacity-80"
-              />
-            );
-          })}
-
-          {/* Kimoyo Telemetry Axis Lines */}
-          <line x1="250" y1="25" x2="250" y2="475" strokeWidth="0.8" stroke="#00E5FF" strokeDasharray="3 6" className="opacity-40" />
-          <line x1="25" y1="250" x2="475" y2="250" strokeWidth="0.8" stroke="#00E5FF" strokeDasharray="3 6" className="opacity-40" />
-
-          {/* Concentric Energy Geometry */}
-          <circle cx="250" cy="250" r="135" stroke="#7B2CFF" strokeWidth="2.5" className="opacity-85" filter="url(#vibraniumBlur)" />
-          <circle cx="250" cy="250" r="95" stroke="#00E5FF" strokeWidth="1.5" strokeDasharray="8 8" className="opacity-60" />
-
-          {/* Central Panther Mask Crest Emblem */}
-          <g transform="translate(195, 185) scale(2.3)" filter="url(#vibraniumBlur)">
-            {/* Outer Helmet Silhouette */}
-            <path
-              d="M4 4.5L6.5 7.5V11L4 14L8 20.5L12 22L16 20.5L20 14L17.5 11V7.5L20 4.5L16 5.5L12 3L8 5.5L4 4.5Z"
-              fill="#7B2CFF"
-              fillOpacity="0.4"
-              stroke="#00E5FF"
-              strokeWidth="1.2"
-              strokeLinejoin="round"
+          {/* Outer Rotating Hexagonal Structure */}
+          <g className="gl-spin-slow" style={{ transformOrigin: '250px 250px' }}>
+            <polygon
+              points="250,32 439,141 439,359 250,468 61,359 61,141"
+              stroke="url(#bpHexGrad)"
+              strokeWidth="1.4"
+              strokeOpacity="0.6"
             />
-            {/* Slanted Eyes */}
-            <path d="M7.5 10.5L10 12L7.5 12.5Z" fill="#00E5FF" />
-            <path d="M16.5 10.5L14 12L16.5 12.5Z" fill="#00E5FF" />
-            {/* Brow & Nose Bridge */}
-            <path d="M12 5V15" stroke="#A9B3C1" strokeWidth="0.8" />
-            <path d="M10 16L12 17.5L14 16" stroke="#00E5FF" strokeWidth="0.8" />
-            <path d="M9 8.5L12 9.5L15 8.5" stroke="#A9B3C1" strokeWidth="0.8" />
+            <polygon
+              points="250,58 416,154 416,346 250,442 84,346 84,154"
+              stroke="#7B2CFF"
+              strokeWidth="0.9"
+              strokeDasharray="16 12"
+              strokeOpacity="0.45"
+            />
+            {/* Animated Cyan Energy Segment Traveling Around Outer Hex */}
+            <polygon
+              points="250,32 439,141 439,359 250,468 61,359 61,141"
+              stroke="#00E5FF"
+              strokeWidth="2.2"
+              pathLength={160}
+              className="bp-dash-travel"
+            />
+          </g>
+
+          {/* Symmetrical Angular Node Connections */}
+          <g strokeLinecap="square">
+            <line x1="250" y1="32" x2="250" y2="178" stroke="#7B2CFF" strokeWidth="1" strokeOpacity="0.45" />
+            <line x1="250" y1="322" x2="250" y2="468" stroke="#7B2CFF" strokeWidth="1" strokeOpacity="0.45" />
+            <line x1="61" y1="141" x2="188" y2="214" stroke="#00E5FF" strokeWidth="1" strokeOpacity="0.38" />
+            <line x1="439" y1="141" x2="312" y2="214" stroke="#00E5FF" strokeWidth="1" strokeOpacity="0.38" />
+            <line x1="61" y1="359" x2="188" y2="286" stroke="#A9B3C1" strokeWidth="0.9" strokeOpacity="0.32" />
+            <line x1="439" y1="359" x2="312" y2="286" stroke="#A9B3C1" strokeWidth="0.9" strokeOpacity="0.32" />
+          </g>
+
+          {/* Counter-Rotating Inner Geometric Hex & Cyan Traveling Path */}
+          <g className="gl-spin-reverse" style={{ transformOrigin: '250px 250px' }}>
+            <polygon
+              points="250,104 376,177 376,323 250,396 124,323 124,177"
+              stroke="#7B2CFF"
+              strokeWidth="1.5"
+              strokeOpacity="0.72"
+            />
+            <polygon
+              points="250,104 376,177 376,323 250,396 124,323 124,177"
+              stroke="#00E5FF"
+              strokeWidth="2"
+              pathLength={160}
+              className="bp-dash-travel-slow"
+            />
+            <polygon
+              points="250,128 372,250 250,372 128,250"
+              stroke="#A9B3C1"
+              strokeWidth="0.9"
+              strokeOpacity="0.38"
+            />
+          </g>
+
+          {/* Central Layered Vibranium Hex Core */}
+          <g>
+            <polygon
+              points="250,168 321,209 321,291 250,332 179,291 179,209"
+              fill="#4C1D95"
+              fillOpacity="0.22"
+              stroke="#00E5FF"
+              strokeWidth="1.5"
+              strokeOpacity="0.72"
+            />
+            <polygon
+              points="250,196 297,223 297,277 250,304 203,277 203,223"
+              fill="#7B2CFF"
+              fillOpacity="0.28"
+              stroke="#A9B3C1"
+              strokeWidth="1"
+              strokeOpacity="0.6"
+            />
+            <g className="bp-kinetic-breathe" style={{ transformOrigin: '250px 250px' }}>
+              <polygon
+                points="250,224 273,237 273,263 250,276 227,263 227,237"
+                fill="#7B2CFF"
+              />
+              <circle cx="250" cy="250" r="7" fill="#00E5FF" />
+              <circle cx="250" cy="250" r="3" fill="#F5F5F5" />
+            </g>
           </g>
         </svg>
       </div>
@@ -401,16 +504,86 @@ const Hero: React.FC<HeroProps> = ({ scroll }) => {
   return (
     <section 
       ref={sectionRef}
-      className={`relative min-h-screen flex flex-col justify-center items-start px-6 md:px-20 pt-24 overflow-hidden transition-colors duration-400 ${
-        isPanther ? 'wakanda-grid' : isLantern ? 'construct-grid' : 'honeycomb'
+      className={`relative min-h-screen flex flex-col justify-center items-start px-6 md:px-20 pt-24 pb-16 overflow-hidden transition-colors duration-400 ${
+        isPanther ? 'bp-wakanda-lattice bp-section-primary' : isLantern ? 'gl-section-primary' : 'honeycomb'
       }`}
     >
+      {/* Green Lantern subtle horizontal energy waves & rising particles */}
+      {isLantern && (
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
+          <div
+            className="gl-wave-band absolute top-[28%] -left-[10%] w-[120%] h-px"
+            style={{ background: 'linear-gradient(90deg, transparent, rgba(0, 255, 102, 0.28), rgba(124, 255, 178, 0.4), transparent)' }}
+          />
+          <div
+            className="gl-wave-band absolute top-[62%] -left-[10%] w-[120%] h-px"
+            style={{
+              background: 'linear-gradient(90deg, transparent, rgba(0, 143, 76, 0.35), rgba(0, 255, 102, 0.26), transparent)',
+              animationDelay: '-6s',
+            }}
+          />
+          <div
+            className="gl-wave-band absolute top-[80%] -left-[10%] w-[120%] h-px"
+            style={{
+              background: 'linear-gradient(90deg, transparent, rgba(124, 255, 178, 0.22), transparent)',
+              animationDelay: '-10s',
+            }}
+          />
+          {lanternParticles.map((p) => (
+            <span
+              key={p.id}
+              className="gl-particle absolute rounded-full"
+              style={{
+                left: `${p.left}%`,
+                top: `${p.top}%`,
+                width: `${p.size}px`,
+                height: `${p.size}px`,
+                backgroundColor: p.bright ? '#7CFFB2' : '#00FF66',
+                boxShadow: p.bright ? '0 0 8px #7CFFB2' : '0 0 6px #00FF66',
+                animationDuration: `${p.duration}s`,
+                animationDelay: `-${p.delay}s`,
+              }}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Black Panther subtle symmetrical angular frame lines */}
+      {isPanther && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
+          <div
+            className="absolute inset-0 opacity-25"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(123, 44, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(123, 44, 255, 0.08) 1px, transparent 1px)',
+              backgroundSize: '72px 72px',
+            }}
+          />
+          <div
+            className="absolute top-20 right-6 md:right-16 w-28 h-28 border-t border-r border-[#7B2CFF]/45"
+            style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 0)' }}
+          />
+          <div
+            className="absolute bottom-8 left-6 md:left-16 w-24 h-24 border-b border-l border-[#00E5FF]/35"
+            style={{ clipPath: 'polygon(0 0, 0 100%, 100% 100%)' }}
+          />
+          <div
+            className="absolute top-[22%] left-0 right-0 h-px opacity-30"
+            style={{ background: 'linear-gradient(90deg, rgba(123,44,255,0.4), transparent 35%, transparent 65%, rgba(0,229,255,0.35))' }}
+          />
+        </div>
+      )}
+
       {/* Background Visual Pattern (Spidey Cobweb vs Green Lantern Ring vs Wakanda Vibranium Construct) */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110vw] h-[110vw] max-w-[1000px] max-h-[1000px] z-0 pointer-events-none transition-transform duration-300 ease-out"
+        className={`absolute top-1/2 z-0 pointer-events-none transition-transform duration-300 ease-out ${
+          isPanther || isLantern
+            ? 'left-1/2 lg:left-[68%] -translate-x-1/2 -translate-y-1/2 w-[95vw] h-[95vw] max-w-[760px] max-h-[760px]'
+            : 'left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110vw] h-[110vw] max-w-[1000px] max-h-[1000px]'
+        }`}
         style={{
-          transform: `translate(calc(-50% + ${mousePos.x * (isPanther ? 30 : isLantern ? 25 : 40)}px), calc(-50% + ${mousePos.y * (isPanther ? 30 : isLantern ? 25 : 40)}px))`,
-          opacity: isPanther ? 0.85 : isLantern ? 0.85 : 0.6,
+          transform: `translate(calc(-50% + ${mousePos.x * (isPanther ? 22 : isLantern ? 20 : 40)}px), calc(-50% + ${mousePos.y * (isPanther ? 22 : isLantern ? 20 : 40)}px))`,
+          opacity: isPanther ? 0.8 : isLantern ? 0.8 : 0.6,
         }}
       >
         <div className="w-full h-full">
@@ -426,174 +599,149 @@ const Hero: React.FC<HeroProps> = ({ scroll }) => {
       <div 
         className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${
           isPanther
-            ? 'bg-[radial-gradient(circle_at_45%_50%,_rgba(123,44,255,0.15)_0%,_rgba(0,229,255,0.06)_50%,_transparent_75%)]'
+            ? 'bg-[radial-gradient(circle_at_70%_48%,_rgba(123,44,255,0.2)_0%,_rgba(76,29,149,0.14)_34%,_rgba(0,229,255,0.06)_62%,_transparent_80%)]'
             : isLantern
-            ? 'bg-[radial-gradient(circle_at_45%_50%,_rgba(0,255,102,0.12)_0%,_transparent_75%)]'
+            ? 'bg-[radial-gradient(circle_at_68%_48%,_rgba(0,255,102,0.14)_0%,_rgba(0,143,76,0.1)_38%,_transparent_74%)]'
             : 'bg-[radial-gradient(circle_at_50%_50%,_rgba(255,55,95,0.08)_0%,_transparent_70%)]'
         }`}
-        style={{ opacity: 0.6 + Math.abs(mousePos.x) * 0.4 }}
+        style={{ opacity: 0.72 + Math.abs(mousePos.x) * 0.28 }}
       ></div>
+
+      {/* Legibility scrim on mobile/tablet where construct centers behind text */}
+      {(isPanther || isLantern) && (
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 pointer-events-none z-[2] ${
+            isPanther
+              ? 'bg-[linear-gradient(90deg,_rgba(8,9,13,0.88)_0%,_rgba(8,9,13,0.62)_52%,_rgba(8,9,13,0.18)_100%)]'
+              : 'bg-[linear-gradient(90deg,_rgba(5,13,10,0.88)_0%,_rgba(5,13,10,0.62)_52%,_rgba(5,13,10,0.16)_100%)]'
+          }`}
+        />
+      )}
 
       {/* Hero Content */}
       <div className="relative z-10 max-w-4xl">
         {isPanther ? (
           /* ================= BLACK PANTHER HERO ================= */
           <div>
-            {/* Top Diagnostics & Kimoyo Beads HUD */}
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-lg bg-[#0e0f18]/90 border border-[#7B2CFF]/60 shadow-[0_0_15px_rgba(123,44,255,0.3)]">
-                <span className="w-2 h-2 rounded-full bg-[#00E5FF] animate-ping"></span>
-                <h2 className="font-orbitron text-[#00E5FF] text-xs sm:text-sm md:text-base font-bold tracking-[0.25em] uppercase">
-                  Wakanda Forever · Vibranium Kinetic Core
-                </h2>
-              </div>
-
-              {/* Kimoyo 5-Bead Array Telemetry */}
-              <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0e0f18]/90 border border-[#7B2CFF]/40 text-[11px] font-mono text-[#A9B3C1]">
-                <span className="text-[#00E5FF] font-bold">KIMOYO:</span>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#7B2CFF] animate-kimoyo inline-block" title="Nanotech Weave"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#00E5FF] inline-block shadow-[0_0_6px_#00E5FF]" title="Kinetic Absorption"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#7B2CFF] inline-block" title="Stealth Cloak"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#00E5FF] inline-block shadow-[0_0_6px_#00E5FF]" title="Royal Talon Uplink"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#A9B3C1] inline-block" title="Bast Blessing"></span>
-                </div>
-                <span className="text-[#00E5FF] font-semibold ml-1">SYNC 100%</span>
+            {/* Requested Online Status Indicator */}
+            <div className="mb-6">
+              <div className="inline-flex items-center gap-2.5 border-b border-[#7B2CFF]/45 pb-1.5">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="bp-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[#00E5FF] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00E5FF]"></span>
+                </span>
+                <span className="font-mono text-[11px] sm:text-xs text-[#A9B3C1] tracking-[0.22em] uppercase">
+                  Wakanda Technology Network: <span className="text-[#00E5FF] font-semibold">Online</span>
+                </span>
               </div>
             </div>
 
-            {/* Akash Pratap Singh Illuminated Name */}
+            {/* Akash Pratap Singh — White & Metallic Silver with Purple Highlights */}
             <div className="my-2">
-              <h1 className="font-orbitron text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[#F5F5F5] uppercase tracking-tight vibranium-text-glow leading-none">
-                Akash
-              </h1>
-              <h1 className="font-orbitron text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[#7B2CFF] uppercase tracking-tight vibranium-text-glow leading-none mt-2 flex flex-wrap items-center gap-3">
-                <span>Pratap Singh</span>
-                <span className="text-[#00E5FF] text-3xl sm:text-5xl md:text-6xl inline-block drop-shadow-[0_0_12px_#00E5FF]">◆</span>
+              <h1 className="font-orbitron text-5xl sm:text-7xl md:text-8xl lg:text-[6.8rem] font-black uppercase tracking-tight leading-[0.95] [text-wrap:balance]">
+                <span className="block text-[#F5F5F5]">Akash</span>
+                <span className="block mt-2 text-[#A9B3C1]">
+                  Pratap{' '}
+                  <span className="text-[#9A5CFF] drop-shadow-[0_0_24px_rgba(123,44,255,0.45)]">
+                    Singh
+                  </span>
+                </span>
               </h1>
             </div>
 
-            {/* Wakandan Cinematic Headline */}
-            <p className="mt-6 font-rajdhani text-2xl md:text-3xl font-bold text-[#F5F5F5] flex flex-wrap gap-x-3 items-center">
-              Forging 
-              <span className="bg-[#7B2CFF] text-[#F5F5F5] px-3 py-0.5 rounded font-bold shadow-[0_0_18px_rgba(123,44,255,0.7)] border border-[#00E5FF]/40">
+            {/* Wakandan Headline */}
+            <p className="mt-6 font-rajdhani text-2xl md:text-3xl font-semibold text-[#F5F5F5] leading-snug max-w-2xl">
+              Forging{' '}
+              <span className="text-[#C09CFF] border-b border-[#7B2CFF] pb-0.5 font-bold">
                 Vibranium Nanotech
-              </span> 
-              into Scalable Microservices & Resilient AI
+              </span>{' '}
+              into Scalable Microservices &amp; Resilient AI
             </p>
 
-            {/* Vibranium Kinetic Absorption Gauge & Telemetry Strip */}
-            <div className="mt-6 p-3 rounded-xl bg-[#0e0f18]/90 border border-[#7B2CFF]/40 max-w-xl shadow-[0_0_15px_rgba(123,44,255,0.15)]">
-              <div className="flex items-center justify-between text-xs font-orbitron font-bold uppercase tracking-wider text-[#A9B3C1] mb-2">
-                <span className="flex items-center gap-2">
-                  <span className="text-[#7B2CFF]">◈</span>
-                  <span>Kinetic Energy Absorption</span>
-                </span>
-                <span className="text-[#00E5FF] font-mono">96.8% CHARGED</span>
-              </div>
-              {/* Kinetic Segmented Meter */}
-              <div className="w-full bg-[#161726] h-2.5 rounded-full overflow-hidden p-0.5 flex gap-1">
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#7B2CFF] to-[#00E5FF] rounded-sm"></div>
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#7B2CFF] to-[#00E5FF] rounded-sm"></div>
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#7B2CFF] to-[#00E5FF] rounded-sm"></div>
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#7B2CFF] to-[#00E5FF] rounded-sm animate-pulse"></div>
-              </div>
-              <div className="flex justify-between items-center text-[10px] font-mono text-[#A9B3C1]/70 uppercase tracking-widest mt-2">
-                <span>WDG LAB // BIRNIN ZANA</span>
-                <span className="text-[#00E5FF]">RADIAL SHOCKWAVE READY</span>
-              </div>
-            </div>
+            {/* Supporting Quote */}
+            <p className="mt-4 text-base sm:text-lg font-rajdhani text-[#A7A5B5] tracking-wide max-w-xl">
+              &ldquo;In times of crisis, the wise build bridges.&rdquo;
+            </p>
 
-            {/* Action Buttons */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+            {/* Action Controls */}
+            <div className="mt-9 flex flex-wrap gap-4 items-center">
               <button 
                 onClick={handleCtaClick}
-                className="group relative px-8 py-3.5 bg-[#7B2CFF] hover:bg-[#8F47FF] text-[#F5F5F5] font-orbitron font-bold text-lg rounded-xl shadow-[0_0_20px_rgba(123,44,255,0.6)] hover:shadow-[0_0_35px_rgba(0,229,255,0.8)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer flex items-center gap-3 border border-[#00E5FF]/50"
+                className="bp-cta-energy group relative px-8 py-3.5 bg-[#7B2CFF] hover:bg-[#8B47FF] text-[#F5F5F5] font-orbitron font-bold text-sm sm:text-base tracking-wider uppercase border border-[#00E5FF]/55 shadow-[0_0_24px_rgba(123,44,255,0.42)] hover:shadow-[0_0_32px_rgba(0,229,255,0.48)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer flex items-center gap-3 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090D]"
+                style={{ clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)' }}
               >
                 <span>Deploy Kinetic Systems</span>
-                <span className="group-hover:translate-x-1 transition-transform text-[#00E5FF]">⚡</span>
+                <span className="group-hover:translate-x-1 transition-transform text-[#00E5FF]" aria-hidden="true">→</span>
               </button>
 
-              <div className="flex items-center text-lg md:text-xl font-rajdhani text-[#A9B3C1] italic tracking-wide">
-                "In times of crisis, the wise build bridges."
-              </div>
+              <button
+                onClick={() => scrollToSection('#projects')}
+                className="px-6 py-3.5 bg-[#11101B]/85 hover:bg-[#171525] text-[#A9B3C1] hover:text-[#00E5FF] font-orbitron font-semibold text-xs sm:text-sm tracking-wider uppercase border border-[#7B2CFF]/40 hover:border-[#00E5FF]/65 transition-all duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                style={{ clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)' }}
+              >
+                View Research Archives
+              </button>
             </div>
           </div>
         ) : isLantern ? (
           /* ================= GREEN LANTERN HERO ================= */
           <div>
-            {/* Subtitle Oath & Sector Telemetry */}
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-lg bg-[#05140d]/90 border border-[#00FF66]/50 shadow-[0_0_15px_rgba(0,255,102,0.25)]">
-                <span className="w-2 h-2 rounded-full bg-[#00FF66] animate-ping"></span>
-                <h2 className="font-orbitron text-[#00FF66] text-xs sm:text-sm md:text-base font-bold tracking-[0.25em] uppercase">
-                  In brightest day, in blackest night
-                </h2>
-              </div>
-
-              {/* Sector 2814 Pill */}
-              <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#05140d]/90 border border-[#00FF66]/30 text-[11px] font-mono text-[#7CFFB2]">
-                <span className="text-[#00FF66] font-bold">SECTOR:</span>
-                <span>2814 (EARTH)</span>
-                <span className="text-[#00FF66] mx-1">|</span>
-                <span>FREQ: 520 THz</span>
+            {/* Requested Online Status Indicator */}
+            <div className="mb-6">
+              <div className="inline-flex items-center gap-2.5 border-b border-[#00FF66]/40 pb-1.5">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="gl-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[#00FF66] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00FF66]"></span>
+                </span>
+                <span className="font-mono text-[11px] sm:text-xs text-[#A5B8AC] tracking-[0.22em] uppercase">
+                  Green Lantern Protocol: <span className="text-[#00FF66] font-semibold">Online</span>
+                </span>
               </div>
             </div>
 
-            {/* Akash Pratap Singh Illuminated Name */}
+            {/* Akash Pratap Singh — White First Name, Emerald Emphasized Words */}
             <div className="my-2">
-              <h1 className="font-orbitron text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[#F5FFF8] uppercase tracking-tight emerald-text-glow leading-none">
-                Akash
-              </h1>
-              <h1 className="font-orbitron text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-[#00FF66] uppercase tracking-tight emerald-text-glow leading-none mt-2">
-                Pratap Singh
+              <h1 className="font-orbitron text-5xl sm:text-7xl md:text-8xl lg:text-[6.8rem] font-black uppercase tracking-tight leading-[0.95] [text-wrap:balance]">
+                <span className="block text-[#F5FFF8]">Akash</span>
+                <span className="block mt-2 text-[#00FF66] emerald-text-glow">
+                  Pratap Singh
+                </span>
               </h1>
             </div>
 
             {/* Cosmic Headline */}
-            <p className="mt-6 font-rajdhani text-2xl md:text-3xl font-bold text-[#F5FFF8] flex flex-wrap gap-x-3 items-center">
-              Channeling 
-              <span className="bg-[#00FF66] text-[#050D0A] px-3 py-0.5 rounded font-bold shadow-[0_0_15px_rgba(0,255,102,0.6)]">
+            <p className="mt-6 font-rajdhani text-2xl md:text-3xl font-semibold text-[#F5FFF8] leading-snug max-w-2xl">
+              Channeling{' '}
+              <span className="text-[#00FF66] border-b border-[#00FF66] pb-0.5 font-bold">
                 Willpower
-              </span> 
-              into Scalable Microservices & AI Constructs
+              </span>{' '}
+              into Scalable Microservices &amp; AI Constructs
             </p>
 
-            {/* Central Battery Willpower Gauge */}
-            <div className="mt-6 p-3 rounded-xl bg-[#05140d]/90 border border-[#00FF66]/40 max-w-xl shadow-[0_0_15px_rgba(0,255,102,0.15)]">
-              <div className="flex items-center justify-between text-xs font-orbitron font-bold uppercase tracking-wider text-[#7CFFB2] mb-2">
-                <span className="flex items-center gap-2">
-                  <span className="text-[#00FF66]">⚡</span>
-                  <span>Power Ring Construct Battery</span>
-                </span>
-                <span className="text-[#00FF66] font-mono">100% OPERATIONAL</span>
-              </div>
-              {/* Segmented Willpower Bar */}
-              <div className="w-full bg-[#0b2319] h-2.5 rounded-full overflow-hidden p-0.5 flex gap-1">
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#008F4C] to-[#00FF66] rounded-sm shadow-[0_0_6px_#00FF66]"></div>
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#008F4C] to-[#00FF66] rounded-sm shadow-[0_0_6px_#00FF66]"></div>
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#008F4C] to-[#00FF66] rounded-sm shadow-[0_0_6px_#00FF66]"></div>
-                <div className="h-full w-[24%] bg-gradient-to-r from-[#008F4C] to-[#7CFFB2] rounded-sm animate-pulse shadow-[0_0_10px_#7CFFB2]"></div>
-              </div>
-              <div className="flex justify-between items-center text-[10px] font-mono text-[#7CFFB2]/70 uppercase tracking-widest mt-2">
-                <span>OA CENTRAL CITADEL LINK</span>
-                <span className="text-[#00FF66]">CONSTRUCT MATRIX: HARD-LIGHT</span>
-              </div>
-            </div>
+            {/* Supporting Oath */}
+            <p className="mt-4 text-base sm:text-lg font-rajdhani text-[#A5B8AC] tracking-wide max-w-xl">
+              &ldquo;In brightest day, in blackest night — no evil shall escape my sight.&rdquo;
+            </p>
 
-            {/* Action Buttons */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+            {/* Action Controls */}
+            <div className="mt-9 flex flex-wrap gap-4 items-center">
               <button 
                 onClick={handleCtaClick}
-                className="group relative px-8 py-3.5 bg-[#00FF66] text-[#050D0A] font-orbitron font-bold text-lg rounded-xl shadow-[0_0_20px_rgba(0,255,102,0.5)] hover:shadow-[0_0_35px_rgba(124,255,178,0.85)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer flex items-center gap-3"
+                className="gl-cta-energy group relative px-8 py-3.5 bg-[#00FF66] hover:bg-[#7CFFB2] text-[#050D0A] font-orbitron font-bold text-sm sm:text-base tracking-wider uppercase shadow-[0_0_24px_rgba(0,255,102,0.34)] hover:shadow-[0_0_32px_rgba(124,255,178,0.6)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer flex items-center gap-3 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CFFB2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050D0A]"
+                style={{ clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)' }}
               >
                 <span>Activate Ring Construct</span>
-                <span className="group-hover:translate-x-1 transition-transform">⚡</span>
+                <span className="group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
               </button>
 
-              <div className="flex items-center text-lg md:text-xl font-rajdhani text-[#7CFFB2] italic tracking-wide">
-                "No evil shall escape my sight."
-              </div>
+              <button
+                onClick={() => scrollToSection('#projects')}
+                className="px-6 py-3.5 bg-[#0A1912]/85 hover:bg-[#0E241A] text-[#A5B8AC] hover:text-[#00FF66] font-orbitron font-semibold text-xs sm:text-sm tracking-wider uppercase border border-[#00FF66]/30 hover:border-[#00FF66]/70 transition-all duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7CFFB2]"
+                style={{ clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)' }}
+              >
+                View Construct Archives
+              </button>
             </div>
           </div>
         ) : (

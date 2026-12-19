@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import LocomotiveScroll from 'locomotive-scroll';
 import { useTheme } from '../context/ThemeContext';
 import ThemeSwitcher from './ThemeSwitcher';
@@ -40,6 +40,46 @@ const Navbar: React.FC<NavbarProps> = ({ scroll }) => {
   const isLantern = theme === 'green-lantern';
   const isPanther = theme === 'black-panther';
   const isGotham = theme === 'batman-crimson';
+  const [activeSection, setActiveSection] = useState<string>('');
+
+  useEffect(() => {
+    if (!isLantern && !isPanther) {
+      setActiveSection('');
+      return;
+    }
+    const sectionIds = ['experience', 'skills', 'projects', 'education'];
+    const handleTopCheck = () => {
+      if (window.scrollY < 260) {
+        setActiveSection('');
+      }
+    };
+    window.addEventListener('scroll', handleTopCheck, { passive: true });
+
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      return () => window.removeEventListener('scroll', handleTopCheck);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target.id) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: '-32% 0px -52% 0px', threshold: 0.01 }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleTopCheck);
+    };
+  }, [isLantern, isPanther]);
 
   return (
     <nav
@@ -47,9 +87,9 @@ const Navbar: React.FC<NavbarProps> = ({ scroll }) => {
         isGotham
           ? 'bg-[#050507]/88 border-b border-[#38202A] shadow-[0_6px_30px_rgba(0,0,0,0.85)]'
           : isPanther
-          ? 'bg-[#08090D]/90 border-b border-[#7B2CFF]/40 shadow-[0_4px_25px_rgba(123,44,255,0.18)]'
+          ? 'bg-[#08090D]/88 border-b border-[#7B2CFF]/25 shadow-[0_6px_28px_rgba(123,44,255,0.14)]'
           : isLantern
-          ? 'bg-[#050D0A]/90 border-b border-[#00FF66]/40 shadow-[0_4px_25px_rgba(0,255,102,0.15)]'
+          ? 'bg-[#050D0A]/88 border-b border-[#00FF66]/25 shadow-[0_6px_28px_rgba(0,255,102,0.12)]'
           : 'bg-[#0A0B1E]/90 border-b-4 border-black'
       }`}
     >
@@ -70,42 +110,40 @@ const Navbar: React.FC<NavbarProps> = ({ scroll }) => {
             </span>
           </div>
         ) : isPanther ? (
-          <div className="flex items-center gap-2.5 bg-[#0e0f18]/90 border-2 border-[#7B2CFF] px-4 py-1.5 rounded-xl shadow-[0_0_15px_rgba(123,44,255,0.35)] group-hover:shadow-[0_0_25px_rgba(0,229,255,0.6)] group-hover:border-[#00E5FF] group-hover:scale-105 transition-all">
-            {/* Wakandan Panther Mask Emblem */}
+          <div className="flex items-center gap-2.5 bg-[#11101B]/95 border border-[#7B2CFF]/45 px-4 py-1.5 [clip-path:polygon(10px_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%,0_10px)] shadow-[0_0_16px_rgba(123,44,255,0.18)] group-hover:border-[#00E5FF] group-hover:shadow-[0_0_20px_rgba(0,229,255,0.28)] transition-all">
+            {/* Abstract Wakandan Geometric Chevron Crest */}
             <svg
-              className="w-5 h-5 text-[#00E5FF] animate-pulse"
+              className="w-5 h-5 text-[#00E5FF]"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <path d="M4 4.5L6.5 7.5V11L4 14L8 20.5L12 22L16 20.5L20 14L17.5 11V7.5L20 4.5L16 5.5L12 3L8 5.5L4 4.5Z" fill="#7B2CFF" fillOpacity="0.3" />
-              <path d="M7.5 10.5L10 12L7.5 12.5Z" fill="#00E5FF" />
-              <path d="M16.5 10.5L14 12L16.5 12.5Z" fill="#00E5FF" />
-              <path d="M12 6V15" />
+              <polygon points="12,2.5 20.5,7.5 20.5,16.5 12,21.5 3.5,16.5 3.5,7.5" stroke="#7B2CFF" fill="#4C1D95" fillOpacity="0.25" />
+              <path d="M7.5 11.5L12 6.5L16.5 11.5" stroke="#00E5FF" />
+              <path d="M9 15L12 12L15 15" stroke="#A9B3C1" />
             </svg>
-            <span className="font-orbitron text-lg font-bold text-[#F5F5F5] tracking-widest uppercase">
+            <span className="font-orbitron text-base md:text-lg font-bold text-[#F5F5F5] tracking-widest uppercase">
               Akash.<span className="text-[#00E5FF]">Wakanda</span>()
             </span>
           </div>
         ) : isLantern ? (
-          <div className="flex items-center gap-2.5 bg-[#05140d]/90 border-2 border-[#00FF66] px-4 py-1.5 rounded-xl shadow-[0_0_15px_rgba(0,255,102,0.4)] group-hover:shadow-[0_0_25px_rgba(0,255,102,0.7)] group-hover:scale-105 transition-all">
-            {/* Green Lantern Battery SVG Icon */}
+          <div className="flex items-center gap-2.5 bg-[#0A1912]/95 border border-[#00FF66]/40 px-4 py-1.5 [clip-path:polygon(9px_0,100%_0,100%_calc(100%-9px),calc(100%-9px)_100%,0_100%,0_9px)] shadow-[0_0_14px_rgba(0,255,102,0.16)] group-hover:border-[#00FF66] group-hover:shadow-[0_0_20px_rgba(0,255,102,0.3)] transition-all">
+            {/* Original Abstract Concentric Energy Core */}
             <svg
-              className="w-5 h-5 text-[#00FF66] animate-pulse"
+              className="w-5 h-5 text-[#00FF66]"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
+              aria-hidden="true"
             >
-              <line x1="5" y1="4" x2="19" y2="4" />
-              <line x1="5" y1="20" x2="19" y2="20" />
-              <circle cx="12" cy="12" r="7" />
-              <circle cx="12" cy="12" r="3" fill="#00FF66" />
+              <circle cx="12" cy="12" r="9.2" stroke="#008F4C" strokeWidth="1.4" strokeDasharray="3.5 2.5" />
+              <circle cx="12" cy="12" r="6" stroke="#00FF66" strokeWidth="1.7" />
+              <circle cx="12" cy="12" r="2.2" fill="#7CFFB2" />
             </svg>
-            <span className="font-orbitron text-lg font-bold text-[#F5FFF8] tracking-widest uppercase">
+            <span className="font-orbitron text-base md:text-lg font-bold text-[#F5FFF8] tracking-widest uppercase">
               Akash.<span className="text-[#00FF66]">Corps</span>()
             </span>
           </div>
@@ -128,35 +166,45 @@ const Navbar: React.FC<NavbarProps> = ({ scroll }) => {
           { label: "Skills", target: "#skills" },
           { label: "Projects", target: "#projects" },
           { label: "Education", target: "#education" },
-        ].map((item) => (
-          <a
-            key={item.label}
-            href={item.target}
-            onClick={(e) => handleScroll(e, item.target)}
-            className={`transition-all duration-300 relative group uppercase whitespace-nowrap shrink-0 ${
-              isGotham
-                ? 'font-gotham-body text-xs font-semibold tracking-[0.22em] text-[#A7A0A4] hover:text-[#F5F1F2]'
-                : isPanther
-                ? 'font-rajdhani text-lg font-bold tracking-widest text-[#F5F5F5]/80 hover:text-[#00E5FF]'
-                : isLantern
-                ? 'font-rajdhani text-lg font-bold tracking-widest text-[#F5FFF8]/80 hover:text-[#00FF66]'
-                : 'font-comic text-xl tracking-wider split-hover'
-            }`}
-          >
-            {item.label}
-            <span
-              className={`absolute -bottom-1 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${
+        ].map((item) => {
+          const isActive = (isPanther || isLantern) && activeSection === item.target;
+          return (
+            <a
+              key={item.label}
+              href={item.target}
+              onClick={(e) => handleScroll(e, item.target)}
+              aria-current={isActive ? 'location' : undefined}
+              className={`transition-all duration-300 relative group uppercase whitespace-nowrap shrink-0 rounded-sm ${
                 isGotham
-                  ? 'bg-[#E50922] shadow-[0_0_8px_#FF1738]'
+                  ? 'font-gotham-body text-xs font-semibold tracking-[0.22em] text-[#A7A0A4] hover:text-[#F5F1F2]'
                   : isPanther
-                  ? 'bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]'
+                  ? `font-rajdhani text-lg font-bold tracking-widest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] ${
+                      isActive ? 'text-[#00E5FF] drop-shadow-[0_0_8px_rgba(0,229,255,0.45)]' : 'text-[#F5F5F5]/82 hover:text-[#00E5FF]'
+                    }`
                   : isLantern
-                  ? 'bg-[#00FF66] shadow-[0_0_8px_#00FF66]'
-                  : 'bg-[#FFDE00]'
+                  ? `font-rajdhani text-lg font-bold tracking-widest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF66] ${
+                      isActive ? 'text-[#00FF66] drop-shadow-[0_0_8px_rgba(0,255,102,0.45)]' : 'text-[#F5FFF8]/82 hover:text-[#00FF66]'
+                    }`
+                  : 'font-comic text-xl tracking-wider split-hover'
               }`}
-            ></span>
-          </a>
-        ))}
+            >
+              {item.label}
+              <span
+                className={`absolute -bottom-1 left-0 h-0.5 transition-all duration-300 ${
+                  isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                } ${
+                  isGotham
+                    ? 'bg-[#E50922] shadow-[0_0_8px_#FF1738]'
+                    : isPanther
+                    ? 'bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]'
+                    : isLantern
+                    ? 'bg-[#00FF66] shadow-[0_0_8px_#00FF66]'
+                    : 'bg-[#FFDE00]'
+                }`}
+              ></span>
+            </a>
+          );
+        })}
       </div>
 
       {/* Right Actions: Theme Switcher & Social Links */}
@@ -198,9 +246,9 @@ const Navbar: React.FC<NavbarProps> = ({ scroll }) => {
               isGotham
                 ? 'bg-[#100D12]/90 border border-[#38202A] shadow-[0_0_15px_rgba(0,0,0,0.75)] group-hover:border-[#A3152A]'
                 : isPanther
-                ? 'bg-[#0e0f18]/85 border border-[#7B2CFF]/40 shadow-[0_0_15px_rgba(123,44,255,0.2)] group-hover:border-[#00E5FF]'
+                ? 'bg-[#11101B]/85 border border-[#7B2CFF]/25 shadow-[0_0_15px_rgba(123,44,255,0.14)] group-hover:border-[#00E5FF]/60'
                 : isLantern
-                ? 'bg-[#05140d]/80 border border-[#00FF66]/30 shadow-[0_0_15px_rgba(0,255,102,0.15)] group-hover:border-[#00FF66]'
+                ? 'bg-[#0A1912]/80 border border-[#00FF66]/25 shadow-[0_0_15px_rgba(0,255,102,0.12)] group-hover:border-[#00FF66]/65'
                 : 'bg-black/40 border-2 border-[#F5F5F5]/20 shadow-[0px_0px_20px_rgba(42,127,255,0.1)] group-hover:border-[#FF375F]/50'
             }`}
           >
@@ -214,9 +262,9 @@ const Navbar: React.FC<NavbarProps> = ({ scroll }) => {
                 isGotham
                   ? 'text-[#A7A0A4] hover:text-[#FF1738] hover:drop-shadow-[0_0_8px_rgba(229,9,34,0.7)]'
                   : isPanther
-                  ? 'text-[#F5F5F5]/70 hover:text-[#00E5FF] hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.8)]'
+                  ? 'text-[#F5F5F5]/75 hover:text-[#00E5FF] hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]'
                   : isLantern
-                  ? 'text-[#F5FFF8]/70 hover:text-[#00FF66] hover:drop-shadow-[0_0_8px_rgba(0,255,102,0.8)]'
+                  ? 'text-[#F5FFF8]/75 hover:text-[#00FF66] hover:drop-shadow-[0_0_8px_rgba(0,255,102,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF66]'
                   : 'text-[#F5F5F5]/70 hover:text-white'
               }`}
             >
@@ -239,9 +287,9 @@ const Navbar: React.FC<NavbarProps> = ({ scroll }) => {
                 isGotham
                   ? 'text-[#A7A0A4] hover:text-[#FF1738] hover:drop-shadow-[0_0_8px_rgba(229,9,34,0.7)]'
                   : isPanther
-                  ? 'text-[#F5F5F5]/70 hover:text-[#00E5FF] hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.8)]'
+                  ? 'text-[#F5F5F5]/75 hover:text-[#00E5FF] hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]'
                   : isLantern
-                  ? 'text-[#F5FFF8]/70 hover:text-[#7CFFB2] hover:drop-shadow-[0_0_8px_rgba(124,255,178,0.8)]'
+                  ? 'text-[#F5FFF8]/75 hover:text-[#7CFFB2] hover:drop-shadow-[0_0_8px_rgba(124,255,178,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF66]'
                   : 'text-[#F5F5F5]/70 hover:text-white'
               }`}
             >
@@ -260,9 +308,9 @@ const Navbar: React.FC<NavbarProps> = ({ scroll }) => {
                 isGotham
                   ? 'text-[#A7A0A4] hover:text-[#FF1738] hover:drop-shadow-[0_0_8px_rgba(229,9,34,0.7)]'
                   : isPanther
-                  ? 'text-[#F5F5F5]/70 hover:text-[#00E5FF] hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.8)]'
+                  ? 'text-[#F5F5F5]/75 hover:text-[#00E5FF] hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]'
                   : isLantern
-                  ? 'text-[#F5FFF8]/70 hover:text-[#00FF66] hover:drop-shadow-[0_0_8px_rgba(0,255,102,0.8)]'
+                  ? 'text-[#F5FFF8]/75 hover:text-[#00FF66] hover:drop-shadow-[0_0_8px_rgba(0,255,102,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF66]'
                   : 'text-[#F5F5F5]/70 hover:text-white'
               }`}
             >
@@ -281,9 +329,9 @@ const Navbar: React.FC<NavbarProps> = ({ scroll }) => {
                 isGotham
                   ? 'text-[#A7A0A4] hover:text-[#FF1738] hover:drop-shadow-[0_0_8px_rgba(229,9,34,0.7)]'
                   : isPanther
-                  ? 'text-[#F5F5F5]/70 hover:text-[#00E5FF] hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.8)]'
+                  ? 'text-[#F5F5F5]/75 hover:text-[#00E5FF] hover:drop-shadow-[0_0_8px_rgba(0,229,255,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]'
                   : isLantern
-                  ? 'text-[#F5FFF8]/70 hover:text-[#00FF66] hover:drop-shadow-[0_0_8px_rgba(0,255,102,0.8)]'
+                  ? 'text-[#F5FFF8]/75 hover:text-[#00FF66] hover:drop-shadow-[0_0_8px_rgba(0,255,102,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF66]'
                   : 'text-[#F5F5F5]/70 hover:text-white'
               }`}
             >

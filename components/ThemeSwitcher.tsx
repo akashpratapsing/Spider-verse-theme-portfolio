@@ -94,16 +94,11 @@ export const ThemeSwitcher: React.FC = () => {
             className={className}
             viewBox="0 0 24 24"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="2.3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
             aria-hidden="true"
           >
-            <line x1="5" y1="4" x2="19" y2="4" strokeWidth="2.5" />
-            <line x1="5" y1="20" x2="19" y2="20" strokeWidth="2.5" />
-            <circle cx="12" cy="12" r="7" />
-            <circle cx="12" cy="12" r="3" fill="currentColor" />
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.4" strokeDasharray="3.5 2.5" strokeOpacity="0.8" />
+            <circle cx="12" cy="12" r="6" stroke="currentColor" strokeWidth="1.8" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
           </svg>
         );
       case 'black-panther':
@@ -113,20 +108,15 @@ export const ThemeSwitcher: React.FC = () => {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="1.75"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            {/* Outer Panther Helmet / Mask Contour */}
-            <path d="M4 4.5L6.5 7.5V11L4 14L8 20.5L12 22L16 20.5L20 14L17.5 11V7.5L20 4.5L16 5.5L12 3L8 5.5L4 4.5Z" fill="currentColor" fillOpacity="0.15" />
-            {/* Slanted Sleek Panther Eyes */}
-            <path d="M7.5 10.5L10 12L7.5 12.5Z" fill="currentColor" />
-            <path d="M16.5 10.5L14 12L16.5 12.5Z" fill="currentColor" />
-            {/* Vibranium Nose Ridge & Brow Accents */}
-            <path d="M12 6V15" />
-            <path d="M10 16L12 17.5L14 16" />
-            <path d="M9 8.5L12 9.5L15 8.5" />
+            <polygon points="12,2.5 20.5,7.2 20.5,16.8 12,21.5 3.5,16.8 3.5,7.2" fill="currentColor" fillOpacity="0.14" />
+            <path d="M7.5 11.2L12 7L16.5 11.2" />
+            <path d="M9.2 15L12 12.2L14.8 15" />
+            <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
           </svg>
         );
       case 'batman-crimson':
@@ -177,11 +167,11 @@ export const ThemeSwitcher: React.FC = () => {
           isGotham
             ? 'rounded-lg bg-[#0A080B]/95 border border-[#38202A] text-[#F5F1F2] shadow-[0_0_18px_rgba(229,9,34,0.2)] hover:shadow-[0_0_24px_rgba(229,9,34,0.4)] hover:border-[#E50922] focus-visible:ring-[#E50922]'
             : isPanther
-            ? 'rounded-full bg-[#0c0d14]/90 border-2 border-[#7B2CFF]/70 text-[#F5F5F5] shadow-[0_0_15px_rgba(123,44,255,0.35)] hover:shadow-[0_0_25px_rgba(0,229,255,0.5)] hover:border-[#00E5FF] focus-visible:ring-[#00E5FF]'
+            ? '[clip-path:polygon(8px_0,100%_0,100%_calc(100%-8px),calc(100%-8px)_100%,0_100%,0_8px)] bg-[#11101B]/95 border border-[#7B2CFF]/55 text-[#F5F5F5] shadow-[0_0_15px_rgba(123,44,255,0.22)] hover:shadow-[0_0_22px_rgba(0,229,255,0.38)] hover:border-[#00E5FF] focus-visible:ring-[#00E5FF]'
             : isLantern
-            ? 'rounded-full bg-[#05140d]/90 border-2 border-[#00FF66]/70 text-[#F5FFF8] shadow-[0_0_15px_rgba(0,255,102,0.3)] hover:shadow-[0_0_25px_rgba(0,255,102,0.6)] hover:border-[#00FF66] focus-visible:ring-[#00FF66]'
+            ? 'rounded-full bg-[#0A1912]/95 border border-[#00FF66]/55 text-[#F5FFF8] shadow-[0_0_15px_rgba(0,255,102,0.2)] hover:shadow-[0_0_22px_rgba(0,255,102,0.45)] hover:border-[#00FF66] focus-visible:ring-[#00FF66]'
             : 'rounded-full bg-[#151735] border-2 border-black text-white shadow-[3px_3px_0px_0px_#FF375F] hover:shadow-[4px_4px_0px_0px_#FFDE00] hover:translate-x-[-1px] hover:translate-y-[-1px] focus-visible:ring-[#FFDE00]'
-        } ${isOpen ? (isGotham ? 'ring-1 ring-[#E50922] border-[#E50922]' : isPanther ? 'ring-2 ring-[#00E5FF] shadow-[0_0_20px_rgba(0,229,255,0.6)]' : isLantern ? 'ring-2 ring-[#00FF66] shadow-[0_0_20px_rgba(0,255,102,0.7)]' : 'translate-x-[1px] translate-y-[1px] shadow-[1px_1px_0px_0px_#FF375F]') : ''}`}
+        } ${isOpen ? (isGotham ? 'ring-1 ring-[#E50922] border-[#E50922]' : isPanther ? 'border-[#00E5FF] shadow-[0_0_20px_rgba(0,229,255,0.45)]' : isLantern ? 'ring-1 ring-[#00FF66] shadow-[0_0_20px_rgba(0,255,102,0.5)]' : 'translate-x-[1px] translate-y-[1px] shadow-[1px_1px_0px_0px_#FF375F]') : ''}`}
       >
         {/* Dynamic Superhero Icon with background halo */}
         <span
@@ -244,18 +234,12 @@ export const ThemeSwitcher: React.FC = () => {
           />
         </svg>
 
-        {/* Glowing live construct ripple for Lantern / Vibranium pulse for Panther */}
+        {/* Subtle active indicator dot for Lantern & Panther */}
         {isLantern && (
-          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00FF66] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#00FF66]"></span>
-          </span>
+          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#00FF66] shadow-[0_0_6px_#00FF66] ml-0.5"></span>
         )}
         {isPanther && (
-          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00E5FF] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#7B2CFF]"></span>
-          </span>
+          <span aria-hidden="true" className="w-1.5 h-1.5 rotate-45 bg-[#00E5FF] shadow-[0_0_6px_#00E5FF] ml-0.5"></span>
         )}
       </button>
 

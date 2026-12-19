@@ -45,7 +45,18 @@
         --primary-emerald: #00FF66;
         --deep-green: #008F4C;
         --energy-glow: #7CFFB2;
-        --theme-border: #00FF66;
+        --theme-border: rgba(0, 255, 102, 0.25);
+        --gl-bg: #050D0A;
+        --gl-bg-secondary: #081610;
+        --gl-surface: #0A1912;
+        --gl-surface-elevated: #0E241A;
+        --gl-primary: #00FF66;
+        --gl-deep: #008F4C;
+        --gl-glow: #7CFFB2;
+        --gl-text: #F5FFF8;
+        --gl-text-muted: #A5B8AC;
+        --gl-border: rgba(0, 255, 102, 0.25);
+        --gl-border-strong: rgba(0, 255, 102, 0.65);
       }
 
       :root[data-theme="black-panther"] {
@@ -54,7 +65,19 @@
         --primary-vibranium: #7B2CFF;
         --energy-cyan: #00E5FF;
         --metallic-silver: #A9B3C1;
-        --theme-border: #7B2CFF;
+        --theme-border: rgba(123, 44, 255, 0.25);
+        --bp-bg: #08090D;
+        --bp-bg-secondary: #0D0B16;
+        --bp-surface: #11101B;
+        --bp-surface-elevated: #171525;
+        --bp-primary: #7B2CFF;
+        --bp-deep: #4C1D95;
+        --bp-cyan: #00E5FF;
+        --bp-silver: #A9B3C1;
+        --bp-text: #F5F5F5;
+        --bp-text-muted: #A7A5B5;
+        --bp-border: rgba(123, 44, 255, 0.25);
+        --bp-border-cyan: rgba(0, 229, 255, 0.58);
       }
 
       :root[data-theme="batman-crimson"] {
@@ -312,6 +335,364 @@
         100% { transform: translateY(100%); }
       }
 
+      /* ================= SCOPED GREEN LANTERN REFINEMENTS ================= */
+      @keyframes gl-spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes gl-spin-reverse {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes gl-particle-rise {
+        0% {
+          transform: translate3d(0, 12px, 0) scale(0.75);
+          opacity: 0;
+        }
+        20% { opacity: 0.72; }
+        80% { opacity: 0.55; }
+        100% {
+          transform: translate3d(0, -64px, 0) scale(1.05);
+          opacity: 0;
+        }
+      }
+      @keyframes gl-scan-sweep {
+        0% { transform: translate3d(0, -130%, 0); opacity: 0; }
+        20% { opacity: 0.85; }
+        80% { opacity: 0.65; }
+        100% { transform: translate3d(0, 320%, 0); opacity: 0; }
+      }
+      @keyframes gl-beam-pulse {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 0.95; }
+      }
+      @keyframes gl-beam-flow {
+        0% { transform: translate3d(0, -18%, 0); opacity: 0; }
+        18% { opacity: 1; }
+        82% { opacity: 1; }
+        100% { transform: translate3d(0, 118%, 0); opacity: 0; }
+      }
+      @keyframes gl-wave-drift {
+        0% { transform: translate3d(-6%, 0, 0); opacity: 0.25; }
+        50% { transform: translate3d(6%, 0, 0); opacity: 0.5; }
+        100% { transform: translate3d(-6%, 0, 0); opacity: 0.25; }
+      }
+      @keyframes gl-core-breathe {
+        0%, 100% { transform: scale(1); opacity: 0.82; }
+        50% { transform: scale(1.08); opacity: 1; }
+      }
+      @keyframes gl-beacon-ping {
+        0% { transform: scale(1); opacity: 0.8; }
+        75%, 100% { transform: scale(2.2); opacity: 0; }
+      }
+
+      .gl-spin-slow { animation: gl-spin-slow 72s linear infinite; }
+      .gl-spin-reverse { animation: gl-spin-reverse 52s linear infinite; }
+      .gl-orbit-fast { animation: gl-spin-slow 24s linear infinite; }
+      .gl-orbit-mid { animation: gl-spin-reverse 34s linear infinite; }
+      .gl-core-breathe { animation: gl-core-breathe 4.4s ease-in-out infinite; }
+      .gl-wave-band { animation: gl-wave-drift 14s ease-in-out infinite; will-change: transform, opacity; }
+      .gl-beacon-ring { animation: gl-beacon-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+      .gl-particle {
+        animation: gl-particle-rise ease-in-out infinite;
+        will-change: transform, opacity;
+      }
+
+      .gl-section-primary {
+        background: linear-gradient(180deg, #050D0A 0%, #06120D 100%);
+      }
+      .gl-section-secondary {
+        background: linear-gradient(180deg, #081610 0%, #06130D 52%, #050D0A 100%);
+      }
+      .gl-divider-top {
+        background: linear-gradient(90deg, transparent 0%, rgba(0, 255, 102, 0.26) 50%, transparent 100%);
+      }
+
+      .gl-construct-card {
+        position: relative;
+        background: linear-gradient(180deg, rgba(10, 25, 18, 0.92) 0%, rgba(6, 17, 12, 0.96) 100%);
+        border: 1px solid rgba(0, 255, 102, 0.25);
+        clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+      }
+      .gl-construct-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          360px circle at var(--mx, 50%) var(--my, 15%),
+          rgba(0, 255, 102, 0.12) 0%,
+          rgba(0, 143, 76, 0.05) 40%,
+          transparent 72%
+        );
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      .gl-construct-card:hover,
+      .gl-construct-card:focus-within {
+        border-color: rgba(0, 255, 102, 0.65);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 255, 102, 0.14);
+      }
+      .gl-construct-card:hover::before,
+      .gl-construct-card:focus-within::before {
+        opacity: 1;
+      }
+
+      .gl-border-trace {
+        position: relative;
+        overflow: hidden;
+      }
+      .gl-border-trace::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #00FF66, #7CFFB2, transparent);
+        transform: translateX(-100%);
+        transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+      .gl-border-trace:hover::after,
+      .gl-border-trace:focus-within::after {
+        transform: translateX(100%);
+      }
+
+      .gl-holo-scan {
+        position: relative;
+        overflow: hidden;
+      }
+      .gl-holo-scan::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 36%;
+        background: linear-gradient(180deg, transparent 0%, rgba(0, 255, 102, 0.12) 55%, rgba(124, 255, 178, 0.3) 92%, transparent 100%);
+        transform: translate3d(0, -130%, 0);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .group:hover .gl-holo-scan::after,
+      .group:focus-within .gl-holo-scan::after {
+        animation: gl-scan-sweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .gl-energy-beam {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(180deg, rgba(0, 255, 102, 0.12) 0%, rgba(0, 255, 102, 0.7) 30%, rgba(124, 255, 178, 0.85) 52%, rgba(0, 143, 76, 0.72) 78%, rgba(0, 255, 102, 0.1) 100%);
+        box-shadow: 0 0 12px rgba(0, 255, 102, 0.35);
+        animation: gl-beam-pulse 4.5s ease-in-out infinite;
+      }
+      .gl-energy-beam::after {
+        content: "";
+        position: absolute;
+        left: -2px;
+        right: -2px;
+        top: 0;
+        height: 22%;
+        background: linear-gradient(180deg, transparent 0%, #7CFFB2 50%, transparent 100%);
+        animation: gl-beam-flow 4.8s ease-in-out infinite;
+      }
+
+      .gl-cta-energy {
+        position: relative;
+        overflow: hidden;
+      }
+      .gl-cta-energy::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+        transform: translate3d(-140%, 0, 0) skewX(-20deg);
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+      .gl-cta-energy:hover::after,
+      .gl-cta-energy:focus-visible::after {
+        transform: translate3d(280%, 0, 0) skewX(-20deg);
+      }
+
+      .gl-contact-ring {
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      }
+      .gl-contact-zone:hover .gl-contact-ring,
+      .gl-contact-zone:focus-within .gl-contact-ring {
+        transform: scale(1.06);
+        opacity: 0.9;
+      }
+
+      /* ================= SCOPED BLACK PANTHER REFINEMENTS ================= */
+      @keyframes bp-kinetic-breathe {
+        0%, 100% { opacity: 0.45; transform: scale(1); }
+        50% { opacity: 0.82; transform: scale(1.04); }
+      }
+      @keyframes bp-holo-sweep {
+        0% { transform: translate3d(-120%, 0, 0) skewX(-18deg); opacity: 0; }
+        25% { opacity: 0.58; }
+        75% { opacity: 0.45; }
+        100% { transform: translate3d(220%, 0, 0) skewX(-18deg); opacity: 0; }
+      }
+      @keyframes bp-dash-travel {
+        from { stroke-dashoffset: 160; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes bp-beam-flow {
+        0% { transform: translate3d(0, -18%, 0); opacity: 0; }
+        18% { opacity: 1; }
+        82% { opacity: 1; }
+        100% { transform: translate3d(0, 118%, 0); opacity: 0; }
+      }
+      @keyframes bp-beacon-ping {
+        0% { transform: scale(1); opacity: 0.8; }
+        75%, 100% { transform: scale(2.2); opacity: 0; }
+      }
+
+      .bp-kinetic-breathe {
+        animation: bp-kinetic-breathe 5.2s ease-in-out infinite;
+        will-change: transform, opacity;
+      }
+      .bp-dash-travel {
+        stroke-dasharray: 18 142;
+        animation: bp-dash-travel 6s linear infinite;
+      }
+      .bp-dash-travel-slow {
+        stroke-dasharray: 24 136;
+        animation: bp-dash-travel 9s linear infinite reverse;
+      }
+      .bp-beacon-ring {
+        animation: bp-beacon-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+
+      .bp-section-primary {
+        background: linear-gradient(180deg, #08090D 0%, #0A0912 100%);
+      }
+      .bp-section-secondary {
+        background: linear-gradient(180deg, #0D0B16 0%, #0A0912 55%, #08090D 100%);
+      }
+      .bp-divider-top {
+        background: linear-gradient(90deg, transparent 0%, rgba(123, 44, 255, 0.35) 35%, rgba(0, 229, 255, 0.28) 65%, transparent 100%);
+      }
+
+      .bp-wakanda-lattice {
+        background-image:
+          linear-gradient(135deg, rgba(123, 44, 255, 0.05) 25%, transparent 25%),
+          linear-gradient(225deg, rgba(76, 29, 149, 0.065) 25%, transparent 25%),
+          linear-gradient(315deg, rgba(0, 229, 255, 0.025) 25%, transparent 25%),
+          linear-gradient(45deg, rgba(123, 44, 255, 0.035) 25%, transparent 25%);
+        background-size: 64px 64px;
+        background-position: 0 0, 32px 0, 32px -32px, 0 32px;
+      }
+
+      .bp-chamfer-frame {
+        position: relative;
+        padding: 1px;
+        clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+        background: linear-gradient(135deg, rgba(123, 44, 255, 0.62) 0%, rgba(76, 29, 149, 0.35) 46%, rgba(169, 179, 193, 0.2) 66%, rgba(0, 229, 255, 0.34) 100%);
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.28s ease, filter 0.28s ease;
+      }
+      .bp-chamfer-frame:hover,
+      .bp-chamfer-frame:focus-within {
+        background: linear-gradient(135deg, #7B2CFF 0%, #5B21B6 38%, #00E5FF 100%);
+        filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+      }
+      .bp-chamfer-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+        background: linear-gradient(180deg, rgba(17, 16, 27, 0.96) 0%, rgba(13, 11, 22, 0.98) 100%);
+      }
+      .bp-chamfer-inner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          360px circle at var(--mx, 50%) var(--my, 15%),
+          rgba(123, 44, 255, 0.14) 0%,
+          rgba(0, 229, 255, 0.06) 42%,
+          transparent 72%
+        );
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      .bp-chamfer-frame:hover .bp-chamfer-inner::before,
+      .bp-chamfer-frame:focus-within .bp-chamfer-inner::before {
+        opacity: 1;
+      }
+
+      .bp-holo-sheen {
+        position: relative;
+        overflow: hidden;
+      }
+      .bp-holo-sheen::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent 0%, rgba(123, 44, 255, 0.15) 45%, rgba(0, 229, 255, 0.22) 60%, transparent 100%);
+        transform: translate3d(-120%, 0, 0) skewX(-18deg);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .group:hover .bp-holo-sheen::after,
+      .group:focus-within .bp-holo-sheen::after {
+        animation: bp-holo-sweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .bp-vibranium-beam {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(180deg, rgba(123, 44, 255, 0.16) 0%, #7B2CFF 28%, #4C1D95 54%, #00E5FF 82%, rgba(0, 229, 255, 0.12) 100%);
+        box-shadow: 0 0 12px rgba(123, 44, 255, 0.4);
+      }
+      .bp-vibranium-beam::after {
+        content: "";
+        position: absolute;
+        left: -2px;
+        right: -2px;
+        top: 0;
+        height: 22%;
+        background: linear-gradient(180deg, transparent 0%, #00E5FF 50%, transparent 100%);
+        animation: bp-beam-flow 5.2s ease-in-out infinite;
+      }
+
+      .bp-cta-energy {
+        position: relative;
+        overflow: hidden;
+      }
+      .bp-cta-energy::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.38), transparent);
+        transform: translate3d(-140%, 0, 0) skewX(-20deg);
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+      .bp-cta-energy:hover::after,
+      .bp-cta-energy:focus-visible::after {
+        transform: translate3d(280%, 0, 0) skewX(-20deg);
+      }
+
+      .bp-contact-pulse {
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      }
+      .bp-contact-zone:hover .bp-contact-pulse,
+      .bp-contact-zone:focus-within .bp-contact-pulse {
+        transform: scale(1.06);
+        opacity: 0.95;
+      }
+
       /* Reduced Motion Accessibility */
       @media (prefers-reduced-motion: reduce) {
         .animate-ring-pulse,
@@ -320,10 +701,43 @@
         .animate-crimson-emblem,
         .crimson-rain-streak,
         .animate-float-slow,
+        .animate-kimoyo,
+        .gl-spin-slow,
+        .gl-spin-reverse,
+        .gl-orbit-fast,
+        .gl-orbit-mid,
+        .gl-core-breathe,
+        .gl-wave-band,
+        .gl-beacon-ring,
+        .gl-particle,
+        .gl-energy-beam,
+        .bp-kinetic-breathe,
+        .bp-dash-travel,
+        .bp-dash-travel-slow,
+        .bp-beacon-ring,
         .glitch::before,
         .glitch::after,
         .grain::before {
           animation: none !important;
+          transition: none !important;
+        }
+        .gl-energy-beam::after,
+        .bp-vibranium-beam::after,
+        .gl-cta-energy::after,
+        .bp-cta-energy::after,
+        .group:hover .gl-holo-scan::after,
+        .group:hover .bp-holo-sheen::after,
+        .gl-border-trace::after {
+          animation: none !important;
+          transition: none !important;
+          opacity: 0 !important;
+        }
+        .gl-construct-card,
+        .gl-construct-card::before,
+        .bp-chamfer-frame,
+        .bp-chamfer-inner::before,
+        .gl-contact-ring,
+        .bp-contact-pulse {
           transition: none !important;
         }
       }
